@@ -14,19 +14,73 @@
   <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
-  <style>
-    /* ============ TOKENS — CRIMSON SUN DESIGN SYSTEM ============ */
-    :root {
-      --bg: #080405; --bg2: #0d0508; --panel: rgba(30,10,18,.55);
-      --ink: #f6f1e8; --ink2: #c6b7ac; --ink3: #8d7b72;
-      --crim: #800f2f; --scar: #c02747; --burg: #4a0a1e; --burn: #6e1423;
-      --gold: #d4a24e; --champ: #f2d492; --amber: #e8a05a;
-      --violet: #800f2f; --blue: #5f8bff;
-      --crd: rgba(128,15,47,.5);
-      --line: rgba(226,170,160,.11); --line2: rgba(226,170,160,.24);
-      --e: cubic-bezier(.22,1,.36,1); --e2: cubic-bezier(.7,0,.2,1);
-      --fd: 'Cinzel', serif; --fb: 'Manrope', sans-serif; --fm: 'JetBrains Mono', monospace; --fj: 'Shippori Mincho', serif;
-    }
+<script>
+  (function() {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+</script>
+<style>
+  /* ============ TOKENS — CRIMSON SUN DESIGN SYSTEM (DUAL THEME) ============ */
+  :root, [data-theme="dark"] {
+    --bg: #080405; --bg2: #0d0508; --panel: rgba(30,10,18,.55);
+    --ink: #f6f1e8; --ink2: #c6b7ac; --ink3: #8d7b72;
+    --crim: #800f2f; --scar: #c02747; --burg: #4a0a1e; --burn: #6e1423;
+    --gold: #d4a24e; --champ: #f2d492; --amber: #e8a05a;
+    --violet: #800f2f; --blue: #5f8bff;
+    --crd: rgba(128,15,47,.5);
+    --line: rgba(226,170,160,.11); --line2: rgba(226,170,160,.24);
+    --e: cubic-bezier(.22,1,.36,1); --e2: cubic-bezier(.7,0,.2,1);
+    --fd: 'Cinzel', serif; --fb: 'Manrope', sans-serif; --fm: 'JetBrains Mono', monospace; --fj: 'Shippori Mincho', serif;
+    --card-bg: rgba(26,9,15,.6);
+    --nav-bg: rgba(16,7,10,.42);
+    --nav-scrolled: rgba(12,5,7,.72);
+    --nav-shadow: 0 14px 44px rgba(0,0,0,.42);
+    --toolbar-bg: rgba(26,9,15,.5);
+    --tab-bg: rgba(16,7,10,.4);
+    --search-bg: rgba(12,5,7,.75);
+    --brand-grad: linear-gradient(180deg,#f9f2e8,#c2a89e);
+    --title-grad: linear-gradient(180deg,#fff4ec 18%,#bfaaa0);
+    --mmenu-bg: rgba(10,4,6,.86);
+    --modal-bg: rgba(16,7,10,.95);
+    --sh-sm: 0 4px 20px rgba(0,0,0,.4);
+    --sh-lg: 0 20px 50px rgba(0,0,0,.6);
+    --vignette-bg: radial-gradient(125% 95% at 50% 8%,transparent 42%,rgba(2,1,1,.55) 100%);
+    --m1-bg: radial-gradient(circle,rgba(150,30,55,.10),transparent 65%);
+    --m2-bg: radial-gradient(circle,rgba(210,120,60,.07),transparent 65%);
+    --m3-bg: radial-gradient(circle,rgba(110,15,40,.09),transparent 65%);
+  }
+
+  [data-theme="light"] {
+    --bg:#fdfbf7; --bg2:#f5efe4; --panel:rgba(255,253,248,.85);
+    --ink:#2b1d1a; --ink2:#5d4d47; --ink3:#86756e;
+    --crim:#800f2f; --scar:#c02747; --burg:#5a0a22; --burn:#6e1423;
+    --gold:#a5762a; --champ:#8a612a; --amber:#b26a2a;
+    --violet:#800f2f; --blue:#5f8bff;
+    --crd:rgba(128,15,47,.5);
+    --line:rgba(70,40,35,.1); --line2:rgba(70,40,35,.22);
+    --card-bg: #ffffff;
+    --nav-bg: rgba(255,253,248,.7);
+    --nav-scrolled: rgba(255,253,248,.86);
+    --nav-shadow: 0 10px 34px rgba(95,55,40,.08),inset 0 1px 0 rgba(255,255,255,.8);
+    --toolbar-bg: rgba(255,253,248,.8);
+    --tab-bg: rgba(255,255,255,.7);
+    --search-bg: rgba(255,255,255,.9);
+    --brand-grad: linear-gradient(180deg,#3d2b25,#241713);
+    --title-grad: linear-gradient(180deg,#2e211e 18%,#5c4b44);
+    --mmenu-bg: rgba(252,248,241,.92);
+    --modal-bg: #ffffff;
+    --sh-sm: 0 1px 2px rgba(80,45,35,.05),0 8px 24px rgba(100,55,40,.06);
+    --sh-lg: 0 24px 60px rgba(120,45,45,.13),0 4px 14px rgba(90,50,40,.07);
+    --vignette-bg: radial-gradient(125% 95% at 50% 8%,transparent 48%,rgba(110,55,40,.07) 100%);
+    --m1-bg: radial-gradient(circle,rgba(255,185,120,.20),transparent 65%);
+    --m2-bg: radial-gradient(circle,rgba(224,110,110,.13),transparent 65%);
+    --m3-bg: radial-gradient(circle,rgba(255,215,160,.22),transparent 65%);
+  }
+
+  body, #nav, #mmenu, .proj-card, .toolbar, .tab-btn, .search-box input, .modal-content {
+    transition: background-color .5s var(--e), border-color .5s var(--e), color .5s var(--e), box-shadow .5s var(--e);
+  }
 
     @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -194,15 +248,110 @@
     .c-btn { font-family: var(--fm); font-size: 10px; letter-spacing: 0.22em; color: var(--ink2); background: rgba(128,15,47,0.15); border: 1px solid rgba(128,15,47,0.4); padding: 0.8rem 1.4rem; border-radius: 999px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s; }
     .c-btn:hover { background: rgba(128,15,47,.35); color: var(--champ); border-color: rgba(230,170,110,.6); box-shadow: 0 0 20px rgba(128,15,47,0.35); }
 
-    /* Ascend Button */
-    #toTop { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--fm); font-size: 9px; letter-spacing: .3em; color: var(--ink2); border: 1px solid var(--line); border-radius: 999px; padding: .7rem 1.2rem; transition: .4s; }
-    #toTop:hover { color: var(--champ); border-color: rgba(200,50,80,.55); background: rgba(128,15,47,.1); }
-    #toTop svg { width: 12px; height: 12px; }
+    /* ============ LIGHT THEME OVERRIDES & TOGGLE ============ */
+    [data-theme="light"] body::before {
+      opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='124'%3E%3Cg fill='none' stroke='%23a03040' stroke-opacity='.55'%3E%3Cpath d='M36 62L36 8M36 62L60 47M36 62L60 77M36 62L36 116M36 62L12 77M36 62L12 47'/%3E%3Cpath d='M36 8L60 47L60 77L36 116L12 77L12 47Z'/%3E%3Ccircle cx='36' cy='62' r='9'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .mist .m1 { background: var(--m1-bg); }
+    .mist .m2 { background: var(--m2-bg); }
+    .mist .m3 { background: var(--m3-bg); }
+    .vignette { background: var(--vignette-bg); }
+    [data-theme="light"] #cglow {
+      mix-blend-mode: normal;
+      background: radial-gradient(circle,rgba(255,190,120,.10),rgba(235,130,90,.05) 40%,transparent 70%);
+    }
 
-    /* Footer */
-    footer { border-top: 1px solid var(--line); padding: 2.2rem 0; font-family: var(--fm); font-size: 9px; letter-spacing: .26em; color: var(--ink3); margin-top: 5rem; }
-    footer .foot-in { width: min(1200px, 90%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
-    footer a { color: var(--scar); text-decoration: none; }
+    #nav { background: var(--nav-bg); border-color: var(--line); box-shadow: var(--nav-shadow); }
+    #nav.scrolled { background: var(--nav-scrolled); border-color: var(--line2); }
+    .b-v { background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    [data-theme="light"] .nav-links a:hover, [data-theme="light"] .nav-links a.active { color: var(--ink); }
+    #mmenu { background: var(--mmenu-bg); }
+    [data-theme="light"] .mm-link:hover { color: var(--ink); }
+
+    /* Theme Toggle Component */
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-family: var(--fm);
+      font-size: 9.5px;
+      letter-spacing: .2em;
+      color: var(--ink2);
+      padding: .38rem .75rem;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.06);
+      cursor: pointer;
+      transition: all .35s var(--e);
+    }
+    [data-theme="light"] .theme-btn {
+      background: rgba(128,15,47,.06);
+      border-color: rgba(70,40,35,.18);
+      color: var(--ink);
+    }
+    .theme-btn:hover {
+      border-color: var(--crim);
+      color: var(--crim);
+    }
+    .theme-btn .tb-icon {
+      display: grid;
+      place-items: center;
+      width: 13px;
+      height: 13px;
+    }
+    .theme-btn .tb-icon svg {
+      width: 13px;
+      height: 13px;
+    }
+    [data-theme="light"] .tb-icon.moon { display: none; }
+    [data-theme="light"] .tb-icon.sun { display: grid; }
+    [data-theme="dark"] .tb-icon.sun { display: none; }
+    [data-theme="dark"] .tb-icon.moon { display: grid; }
+
+    .m-theme-btn {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      font-family: var(--fm);
+      font-size: 10px;
+      letter-spacing: .24em;
+      color: var(--ink2);
+      padding: .8rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      margin-top: 1.5rem;
+      width: fit-content;
+      transition: all .35s var(--e);
+    }
+    .m-theme-btn:hover { border-color: var(--crim); color: var(--crim); }
+
+    .page-title { background: var(--title-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .toolbar { background: var(--toolbar-bg); border-color: var(--line); box-shadow: var(--sh-sm); }
+    .tab-btn { background: var(--tab-bg); border-color: var(--line); color: var(--ink3); }
+    [data-theme="light"] .tab-btn:hover, [data-theme="light"] .tab-btn.active { color: var(--crim); background: rgba(128,15,47,.1); border-color: rgba(128,15,47,.4); box-shadow: 0 0 16px rgba(128,15,47,.15); }
+    .search-box input { background: var(--search-bg); border-color: var(--line); color: var(--ink); }
+
+    .proj-card { background: var(--card-bg); border-color: var(--line); box-shadow: var(--sh-sm); }
+    [data-theme="light"] .proj-card:hover { border-color: rgba(154,32,58,.3); box-shadow: var(--sh-lg); }
+    [data-theme="light"] .p-thumb { background: #f1e9dd; }
+    [data-theme="light"] .p-thumb img { filter: grayscale(.2) sepia(.18) hue-rotate(-14deg) saturate(1.12) contrast(1.03) brightness(1.02); }
+    [data-theme="light"] .p-badge { background: rgba(255,253,248,.78); border-color: var(--line); color: var(--ink2); }
+    [data-theme="light"] .p-tagline { color: var(--crim); }
+    [data-theme="light"] .btn-case { background: rgba(128,15,47,.08); border-color: rgba(128,15,47,.3); color: var(--crim); }
+    [data-theme="light"] .btn-case:hover { background: var(--crim); color: #fff; border-color: var(--crim); }
+
+    .case-overlay { background: var(--vignette-bg); }
+    .case-box { background: var(--card-bg); border-color: var(--line); box-shadow: var(--sh-lg); }
+    [data-theme="light"] .c-title { color: var(--ink); }
+    [data-theme="light"] .c-grid { background: var(--bg2); border-color: var(--line); }
+    [data-theme="light"] .c-feats li { background: var(--bg); border-color: var(--line); }
+    [data-theme="light"] .c-btn { background: rgba(128,15,47,.08); border-color: rgba(128,15,47,.3); color: var(--crim); }
+    [data-theme="light"] .c-btn:hover { background: var(--crim); color: #fff; }
+
+    footer { border-top: 1px solid var(--line); }
+    #toTop { border-color: var(--line); color: var(--ink2); }
+    [data-theme="light"] #toTop:hover { color: var(--crim); border-color: rgba(128,15,47,.5); background: #fff; box-shadow: 0 6px 16px rgba(128,15,47,.1); }
 
     @media (max-width: 880px) {
       .nav-links, .nav-status { display: none; }
@@ -238,6 +387,11 @@
       <a href="index.html#experience">EXPERIENCE</a>
       <a href="index.html#contact">CONTACT</a>
     </nav>
+    <button id="themeToggle" class="theme-btn mono" aria-label="Toggle light/dark theme">
+      <span class="tb-icon sun"><i data-lucide="sun"></i></span>
+      <span class="tb-icon moon"><i data-lucide="moon"></i></span>
+      <span class="tb-label">LIGHT</span>
+    </button>
     <div class="nav-status mono"><b></b>OPEN TO WORK</div>
     <button id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
   </header>
@@ -255,6 +409,11 @@
       <a class="mm-link" href="index.html#experience"><span>06</span>EXPERIENCE</a>
       <a class="mm-link" href="index.html#contact"><span>07</span>CONTACT</a>
     </nav>
+    <button id="mThemeToggle" class="m-theme-btn mono" aria-label="Toggle theme">
+      <span class="tb-icon sun"><i data-lucide="sun"></i></span>
+      <span class="tb-icon moon"><i data-lucide="moon"></i></span>
+      <span class="m-tb-txt">SWITCH TO DARK MODE</span>
+    </button>
   </div>
 
   <!-- ======= MAIN CONTENT ======= -->
@@ -756,6 +915,42 @@
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
+
+    /* ================= THEME SYSTEM ================= */
+    function initThemeSystem() {
+      const toggleBtns = [document.getElementById('themeToggle'), document.getElementById('mThemeToggle')].filter(Boolean);
+      
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+        
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'light' ? '#fdfbf7' : '#080405');
+        }
+        
+        toggleBtns.forEach(btn => {
+          const label = btn.querySelector('.tb-label');
+          if (label) label.textContent = theme === 'light' ? 'LIGHT' : 'DARK';
+          const mTxt = btn.querySelector('.m-tb-txt');
+          if (mTxt) mTxt.textContent = theme === 'light' ? 'SWITCH TO DARK MODE' : 'SWITCH TO LIGHT MODE';
+        });
+        
+        if (window.lucide) lucide.createIcons();
+      }
+
+      const currentTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('theme') || 'light';
+      applyTheme(currentTheme);
+
+      toggleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme') || 'light';
+          const next = cur === 'light' ? 'dark' : 'light';
+          applyTheme(next);
+        });
+      });
+    }
+    initThemeSystem();
 
     // Initial Render
     renderCards();
