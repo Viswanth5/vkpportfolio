@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080405">
+  <title>VISWANTH — Declassified Projects & Missions</title>
+  <meta name="description" content="Explore the full portfolio of AI/ML systems, spatial intelligence engines, generative AI frameworks, and full-stack software built by Viswanth Kanthapandiyan.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    /* ============ TOKENS — CRIMSON SUN DESIGN SYSTEM ============ */
+    :root {
+      --bg: #080405; --bg2: #0d0508; --panel: rgba(30,10,18,.55);
+      --ink: #f6f1e8; --ink2: #c6b7ac; --ink3: #8d7b72;
+      --crim: #800f2f; --scar: #c02747; --burg: #4a0a1e; --burn: #6e1423;
+      --gold: #d4a24e; --champ: #f2d492; --amber: #e8a05a;
+      --violet: #800f2f; --blue: #5f8bff;
+      --crd: rgba(128,15,47,.5);
+      --line: rgba(226,170,160,.11); --line2: rgba(226,170,160,.24);
+      --e: cubic-bezier(.22,1,.36,1); --e2: cubic-bezier(.7,0,.2,1);
+      --fd: 'Cinzel', serif; --fb: 'Manrope', sans-serif; --fm: 'JetBrains Mono', monospace; --fj: 'Shippori Mincho', serif;
+    }
+
+    @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; background: var(--bg); color: var(--ink); font-family: var(--fb); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    body { min-height: 100vh; overflow-x: hidden; position: relative; background: var(--bg); }
+    body.lock { overflow: hidden; }
+
+    ::selection{background:rgba(128,15,47,.45);color:#fff5ef}
+    ::-webkit-scrollbar{width:10px}
+    ::-webkit-scrollbar-track{background:#080405}
+    ::-webkit-scrollbar-thumb{background:#3a1420;border-radius:8px;border:2px solid #080405}
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { background: none; border: none; color: inherit; font: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 1px solid rgba(224,90,110,.7); outline-offset: 3px; border-radius: 4px; }
+    .mono { font-family: var(--fm); }
+    .font-j { font-family: var(--fj); }
+    .wrap { width: min(1200px, 90%); margin: 0 auto; }
+    .au { background: linear-gradient(100deg,#e8667f 0%,#c02747 55%,#8f1233 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Asanoha Star Lattice Pattern */
+    body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='124'%3E%3Cg fill='none' stroke='%23c8505f' stroke-opacity='.55'%3E%3Cpath d='M36 62L36 8M36 62L60 47M36 62L60 77M36 62L36 116M36 62L12 77M36 62L12 47'/%3E%3Cpath d='M36 8L60 47L60 77L36 116L12 77L12 47Z'/%3E%3Ccircle cx='36' cy='62' r='9'/%3E%3C/g%3E%3C/svg%3E"); }
+
+    /* Atmosphere & Canvases */
+    .mist { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .mist i { position: absolute; border-radius: 50%; filter: blur(75px); }
+    .mist .m1 { width: 58vw; height: 58vw; left: -14vw; top: -12vw; background: radial-gradient(circle, rgba(150,30,55,.10), transparent 65%); animation: drift1 46s ease-in-out infinite alternate; }
+    .mist .m2 { width: 52vw; height: 52vw; right: -16vw; top: 26vh; background: radial-gradient(circle, rgba(210,120,60,.07), transparent 65%); animation: drift2 58s ease-in-out infinite alternate; }
+    .mist .m3 { width: 46vw; height: 46vw; left: 22vw; bottom: -18vw; background: radial-gradient(circle, rgba(110,15,40,.09), transparent 65%); animation: drift1 70s ease-in-out infinite alternate-reverse; }
+    @keyframes drift1 { to { transform: translate(9vw, 6vh) scale(1.12); } }
+    @keyframes drift2 { to { transform: translate(-7vw, -5vh) scale(.92); } }
+
+    #dust { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    #sparks { position: fixed; inset: 0; pointer-events: none; z-index: 86; }
+    .vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(125% 95% at 50% 8%, transparent 42%, rgba(2,1,1,.55) 100%); }
+    #cglow { position: fixed; top: 0; left: 0; width: 520px; height: 520px; z-index: 92; pointer-events: none; border-radius: 50%;
+      background: radial-gradient(circle, rgba(220,80,90,.06), rgba(180,40,60,.03) 40%, transparent 70%);
+      mix-blend-mode: screen; opacity: 1; transform: translate3d(-50%, -50%, 0); will-change: transform; }
+    .grain { position: fixed; inset: -60%; z-index: 95; pointer-events: none; opacity: .05;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+      animation: grain 9s steps(10) infinite; }
+    @keyframes grain { 0%,100%{transform:translate(0,0)}10%{transform:translate(-2%,1.6%)}20%{transform:translate(1.8%,-2%)}30%{transform:translate(-1.2%,-1.4%)}40%{transform:translate(2%,1.2%)}50%{transform:translate(-1.8%,2%)}60%{transform:translate(1.4%,1.6%)}70%{transform:translate(-2%,-1%)}80%{transform:translate(1%,2.2%)}90%{transform:translate(-1.4%,-1.8%)} }
+
+    /* Side Status Rails */
+    .rail { position: fixed; top: 50%; z-index: 20; writing-mode: vertical-rl; font-family: var(--fm); font-size: 9px; letter-spacing: 0.38em; color: var(--ink3); user-select: none; }
+    .rail.l { left: 18px; transform: translateY(-50%) rotate(180deg); }
+    .rail.r { right: 18px; transform: translateY(-50%); }
+    .rail b { color: var(--scar); font-weight: 400; opacity: .9; }
+    @media (max-width: 1180px) { .rail { display: none; } }
+
+    /* Nav Header */
+    #nav { position: fixed; top: 18px; left: 50%; transform: translate(-50%, 0); z-index: 40; width: min(960px, 94%); height: 58px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 1.4rem; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(16,7,10,.42); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+      box-shadow: 0 14px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,230,220,.045);
+      transition: background .5s, border-color .5s; }
+    #nav.scrolled { background: rgba(12,5,7,.72); border-color: rgba(226,170,160,.2); }
+    .brand { display: flex; align-items: baseline; gap: 4px; }
+    .b-v { font-family: var(--fd); font-weight: 700; font-size: 1.35rem; background: linear-gradient(180deg,#f9f2e8,#c2a89e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .b-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--scar); box-shadow: 0 0 8px var(--scar); }
+
+    .nav-links { display: flex; gap: .15rem; }
+    .nav-links a { position: relative; font-family: var(--fm); font-size: 10.5px; letter-spacing: .18em; color: var(--ink3); padding: .6rem .85rem; border-radius: 999px; transition: color .35s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--champ); }
+    .nav-links a::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 3px; height: 3px; background: var(--scar); transform: translateX(-50%) rotate(45deg) scale(0); transition: transform .35s var(--e); }
+    .nav-links a.active::after { transform: translateX(-50%) rotate(45deg) scale(1); }
+
+    .nav-status { display: flex; align-items: center; gap: .55rem; font-size: 9px; letter-spacing: .26em; color: var(--ink3); }
+    .nav-status b { width: 5px; height: 5px; border-radius: 50%; background: var(--scar); box-shadow: 0 0 8px var(--scar); animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+    #menuBtn { display: none; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; place-items: center; color: var(--ink2); }
+    #menuBtn svg { width: 16px; height: 16px; }
+
+    /* Mobile Menu */
+    #mmenu { position: fixed; inset: 0; z-index: 45; background: rgba(10,4,6,.86); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      display: flex; flex-direction: column; justify-content: center; padding: 0 9%; opacity: 0; visibility: hidden; transition: opacity .55s var(--e), visibility 0s .55s; }
+    #mmenu.open { opacity: 1; visibility: visible; transition: opacity .55s var(--e); }
+    #mClose { position: absolute; top: 24px; right: 24px; width: 44px; height: 44px; border: 1px solid var(--line2); border-radius: 50%; display: grid; place-items: center; color: var(--ink2); }
+    #mClose svg { width: 18px; height: 18px; }
+    .mm-jp { position: absolute; right: 9%; top: 12%; writing-mode: vertical-rl; font-family: var(--fj); font-size: 1.1rem; letter-spacing: .6em; color: var(--ink3); }
+    .mm-link { display: flex; align-items: baseline; gap: 1.2rem; font-family: var(--fd); font-weight: 600; font-size: clamp(1.9rem,7.5vw,3rem); color: var(--ink2); padding: .55rem 0; transition: color .3s; }
+    .mm-link span { font-family: var(--fm); font-size: 10px; letter-spacing: .3em; color: var(--scar); }
+    .mm-link:hover { color: #fff; }
+
+    /* Page Container */
+    main { position: relative; z-index: 10; padding-top: 140px; padding-bottom: 120px; }
+    .page-head { margin-bottom: 3.5rem; text-align: center; }
+    .page-eyebrow { font-family: var(--fm); font-size: 10px; letter-spacing: 0.38em; color: var(--scar); margin-bottom: 0.9rem; display: inline-flex; align-items: center; gap: 0.6rem; }
+    .page-eyebrow .jp { font-family: var(--fj); font-size: 1rem; opacity: 0.9; }
+    .page-title { font-family: var(--fd); font-weight: 600; font-size: clamp(2.3rem, 5.5vw, 4.1rem); letter-spacing: 0.04em; line-height: 1.1; background: linear-gradient(180deg, #f7f2ea 18%, #d6c9bd); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 1rem; }
+    .page-desc { font-size: 10.5px; letter-spacing: 0.28em; color: var(--ink3); max-width: 64ch; margin: 0 auto; line-height: 1.8; font-family: var(--fm); }
+
+    /* Toolbar & Search */
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 3.5rem; background: rgba(26,9,15,.5); border: 1px solid var(--line); border-radius: 999px; padding: 0.8rem 1.4rem; backdrop-filter: blur(16px); }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tab-btn { font-family: var(--fm); font-size: 9.5px; letter-spacing: 0.18em; color: var(--ink3); background: rgba(16,7,10,.4); border: 1px solid var(--line); padding: 0.55rem 1.1rem; border-radius: 999px; cursor: pointer; transition: all 0.35s var(--e); }
+    .tab-btn:hover, .tab-btn.active { color: var(--champ); background: rgba(128,15,47,.22); border-color: rgba(200,50,80,.5); box-shadow: 0 0 16px rgba(128,15,47,.3); }
+
+    .search-box { position: relative; flex: 1; max-width: 320px; min-width: 240px; }
+    .search-box input { width: 100%; font-family: var(--fm); font-size: 10.5px; letter-spacing: 0.12em; color: var(--ink); background: rgba(12,5,7,.75); border: 1px solid var(--line); border-radius: 999px; padding: 0.6rem 1rem 0.6rem 2.4rem; outline: none; transition: border-color 0.3s; }
+    .search-box input:focus { border-color: rgba(200,50,80,.6); box-shadow: 0 0 16px rgba(128,15,47,.25); }
+    .search-box svg { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--ink3); }
+
+    /* Projects Grid */
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 2.2rem; }
+    .proj-card { position: relative; isolation: isolate; border-radius: 20px; border: 1px solid var(--line); background: rgba(26,9,15,.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.45s var(--e), border-color 0.45s, box-shadow 0.45s; }
+    .proj-card>*{ position: relative; z-index: 2; }
+    .proj-card::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(240px at var(--mx,50%) var(--my,50%), rgba(216,70,90,.1), transparent 70%); opacity: 0; transition: opacity .5s; }
+    .proj-card::after { content: ""; position: absolute; inset: -1px; z-index: 3; border-radius: 21px; padding: 1px; pointer-events: none;
+      background: conic-gradient(from var(--a), transparent 0 66%, rgba(255,170,110,.9) 78%, rgba(192,39,71,.9) 85%, transparent 93%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      opacity: 0; transition: opacity .5s; }
+    .proj-card:hover { transform: translateY(-8px); border-color: rgba(200,50,80,.35); box-shadow: 0 30px 70px rgba(0,0,0,0.55), 0 0 34px rgba(128,15,47,.12); }
+    .proj-card:hover::before, .proj-card:hover::after { opacity: 1; }
+    .proj-card:hover::after { animation: rot 3.2s linear infinite; }
+    @keyframes rot { to { --a: 360deg; } }
+
+    .p-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; border-bottom: 1px solid var(--line); background: #0d0507; }
+    .p-thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.9) sepia(.35) hue-rotate(-35deg) saturate(1.7) contrast(1.05) brightness(.78); transition: transform 0.8s var(--e), filter 0.6s; }
+    .proj-card:hover .p-thumb img { transform: scale(1.06); filter: grayscale(.6) sepia(.32) hue-rotate(-33deg) saturate(1.55) contrast(1.06) brightness(.86); }
+    .p-thumb-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,6,8,.05) 40%, rgba(8,4,5,.72)); }
+    
+    .p-badge { position: absolute; top: 1rem; left: 1rem; font-family: var(--fm); font-size: 8.5px; letter-spacing: 0.22em; color: var(--ink2); background: rgba(16,7,10,.6); border: 1px solid var(--line); padding: 0.4rem 0.8rem; border-radius: 999px; backdrop-filter: blur(8px); display: flex; align-items: center; gap: 0.4rem; }
+    .p-badge b { width: 5px; height: 5px; border-radius: 50%; background: var(--scar); box-shadow: 0 0 6px var(--scar); animation: pulse 2.2s infinite; }
+
+    .p-content { padding: 1.8rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .p-num { font-family: var(--fm); font-size: 9.5px; letter-spacing: 0.32em; color: var(--scar); margin-bottom: 0.4rem; }
+    .p-title { font-family: var(--fd); font-weight: 600; font-size: 1.45rem; letter-spacing: 0.03em; color: var(--ink); line-height: 1.3; margin-bottom: 0.4rem; }
+    .p-tagline { font-family: var(--fj); font-size: 0.88rem; color: var(--gold); margin-bottom: 1rem; }
+    .p-desc { font-weight: 300; font-size: 0.88rem; line-height: 1.7; color: var(--ink2); margin-bottom: 1.4rem; }
+
+    .p-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.6rem; }
+    .p-tech span { font-family: var(--fm); font-size: 8.5px; letter-spacing: 0.14em; color: var(--ink3); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.65rem; }
+
+    .p-actions { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 1.1rem; gap: 0.6rem; }
+    .btn-link { font-family: var(--fm); font-size: 9px; letter-spacing: 0.18em; color: var(--ink2); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; transition: color 0.3s; }
+    .btn-link:hover { color: var(--champ); }
+    .btn-case { font-family: var(--fm); font-size: 9.5px; letter-spacing: 0.2em; color: var(--champ); background: rgba(128,15,47,0.15); border: 1px solid rgba(128,15,47,0.45); padding: 0.5rem 0.9rem; border-radius: 999px; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .btn-case:hover { background: rgba(128,15,47,.35); color: #fff; border-color: rgba(230,170,110,.6); box-shadow: 0 0 18px rgba(128,15,47,0.4); }
+
+    /* Case Study Overlay Drawer */
+    .case-overlay { position: fixed; inset: 0; z-index: 100; background: radial-gradient(130% 100% at 50% 0%,#120709,#070404 62%); backdrop-filter: blur(24px); display: grid; place-items: center; padding: 2rem; opacity: 0; visibility: hidden; transition: opacity 0.4s var(--e), visibility 0s 0.4s; }
+    .case-overlay.open { opacity: 1; visibility: visible; transition: opacity 0.4s var(--e); }
+    .case-box { position: relative; width: min(850px, 94vw); max-height: 85vh; background: #0d0507; border: 1px solid rgba(200,50,80,0.35); border-radius: 24px; padding: 2.5rem; overflow-y: auto; box-shadow: 0 30px 90px rgba(0,0,0,0.85); }
+    .case-close { position: absolute; top: 1.4rem; right: 1.4rem; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--ink2); display: grid; place-items: center; cursor: pointer; transition: color 0.3s, border-color 0.3s; }
+    .case-close:hover { color: var(--champ); border-color: rgba(200,50,80,.5); }
+
+    .c-crumb { font-family: var(--fm); font-size: 10px; letter-spacing: 0.3em; color: var(--scar); margin-bottom: 0.5rem; }
+    .c-title { font-family: var(--fd); font-size: 2.2rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; }
+    .c-tagline { font-family: var(--fj); font-size: 1.05rem; color: var(--gold); margin-bottom: 1.8rem; }
+    
+    .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; background: rgba(26,9,15,0.6); border: 1px solid var(--line); padding: 1.4rem; border-radius: 16px; }
+    .c-block h4 { font-family: var(--fm); font-size: 10px; letter-spacing: 0.25em; color: var(--scar); margin-bottom: 0.4rem; }
+    .c-block p { font-size: 0.9rem; line-height: 1.7; color: var(--ink2); font-weight: 300; }
+
+    .c-feats { margin-bottom: 2rem; }
+    .c-feats h4 { font-family: var(--fm); font-size: 10px; letter-spacing: 0.25em; color: var(--scar); margin-bottom: 0.8rem; }
+    .c-feats ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.6rem; }
+    .c-feats li { font-size: 0.88rem; color: var(--ink2); display: flex; align-items: center; gap: 0.6rem; background: rgba(16,7,10,0.5); padding: 0.6rem 0.9rem; border-radius: 10px; border: 1px solid var(--line); }
+    .c-feats li i { width: 14px; height: 14px; color: var(--scar); flex: none; }
+
+    .c-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .c-btn { font-family: var(--fm); font-size: 10px; letter-spacing: 0.22em; color: var(--ink2); background: rgba(128,15,47,0.15); border: 1px solid rgba(128,15,47,0.4); padding: 0.8rem 1.4rem; border-radius: 999px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s; }
+    .c-btn:hover { background: rgba(128,15,47,.35); color: var(--champ); border-color: rgba(230,170,110,.6); box-shadow: 0 0 20px rgba(128,15,47,0.35); }
+
+    /* Ascend Button */
+    #toTop { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--fm); font-size: 9px; letter-spacing: .3em; color: var(--ink2); border: 1px solid var(--line); border-radius: 999px; padding: .7rem 1.2rem; transition: .4s; }
+    #toTop:hover { color: var(--champ); border-color: rgba(200,50,80,.55); background: rgba(128,15,47,.1); }
+    #toTop svg { width: 12px; height: 12px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 2.2rem 0; font-family: var(--fm); font-size: 9px; letter-spacing: .26em; color: var(--ink3); margin-top: 5rem; }
+    footer .foot-in { width: min(1200px, 90%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    footer a { color: var(--scar); text-decoration: none; }
+
+    @media (max-width: 880px) {
+      .nav-links, .nav-status { display: none; }
+      #menuBtn { display: grid; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .c-grid { grid-template-columns: 1fr; }
+      .toolbar { flex-direction: column; align-items: stretch; border-radius: 20px; }
+      .search-box { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Atmosphere -->
+  <div class="mist" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="cglow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <span class="rail l" aria-hidden="true">VISWANTH — DECLASSIFIED MISSIONS</span>
+  <span class="rail r" aria-hidden="true"><b>日</b> · MMXXVI</span>
+
+  <!-- ======= NAV ======= -->
+  <header id="nav">
+    <a class="brand" href="index.html#home"><span class="b-v">VK</span><span class="b-dot"></span></a>
+    <nav class="nav-links">
+      <a href="index.html#home">HOME</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#skills">SKILLS</a>
+      <a href="projects.html" class="active">PROJECTS</a>
+      <a href="achievements.html">ACHIEVEMENTS</a>
+      <a href="index.html#experience">EXPERIENCE</a>
+      <a href="index.html#contact">CONTACT</a>
+    </nav>
+    <div class="nav-status mono"><b></b>OPEN TO WORK</div>
+    <button id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+  </header>
+
+  <!-- ======= MOBILE MENU ======= -->
+  <div id="mmenu" data-lenis-prevent>
+    <button id="mClose" aria-label="Close menu"><i data-lucide="x"></i></button>
+    <span class="mm-jp font-j">日の呼吸</span>
+    <nav style="margin-top:2rem">
+      <a class="mm-link" href="index.html#home"><span>01</span>HOME</a>
+      <a class="mm-link" href="index.html#about"><span>02</span>ABOUT</a>
+      <a class="mm-link" href="index.html#skills"><span>03</span>SKILLS</a>
+      <a class="mm-link" href="projects.html" style="color:var(--champ)"><span>04</span>PROJECTS</a>
+      <a class="mm-link" href="achievements.html"><span>05</span>ACHIEVEMENTS</a>
+      <a class="mm-link" href="index.html#experience"><span>06</span>EXPERIENCE</a>
+      <a class="mm-link" href="index.html#contact"><span>07</span>CONTACT</a>
+    </nav>
+  </div>
+
+  <!-- ======= MAIN CONTENT ======= -->
+  <main>
+    <div class="wrap">
+      <header class="page-head">
+        <div class="page-eyebrow"><span class="jp font-j">任務</span> <i data-lucide="folder-git-2"></i> MISSION FILES ARCHIVE</div>
+        <h1 class="page-title">ALL DECLASSIFIED PROJECTS</h1>
+        <p class="page-desc">Explore complete architecture specifications, source repositories, live deployments, and case studies for my AI/ML applications and high-performance software systems.</p>
+      </header>
+
+      <!-- Toolbar / Filters -->
+      <div class="toolbar">
+        <div class="filter-tabs">
+          <button class="tab-btn magnetic active" data-mag=".2" data-cat="all">ALL (8)</button>
+          <button class="tab-btn magnetic" data-mag=".2" data-cat="aiml">AI / ML</button>
+          <button class="tab-btn magnetic" data-mag=".2" data-cat="fullstack">FULL-STACK</button>
+          <button class="tab-btn magnetic" data-mag=".2" data-cat="genai">GENERATIVE AI</button>
+          <button class="tab-btn magnetic" data-mag=".2" data-cat="cv">COMPUTER VISION</button>
+        </div>
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="searchInput" placeholder="Search projects, tech, features...">
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="proj-grid" id="projGrid">
+        <!-- JS injects 8 full project cards -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Case Study Drawer Modal -->
+  <div class="case-overlay" data-lenis-prevent id="caseModal" aria-hidden="true">
+    <div class="case-box" data-lenis-prevent>
+      <button class="case-close" id="caseClose" aria-label="Close modal"><i data-lucide="x"></i></button>
+      <div class="c-crumb" id="cmNum">MISSION 01</div>
+      <h2 class="c-title" id="cmTitle">AURA-NEXUS</h2>
+      <div class="c-tagline" id="cmTagline">Autonomous Agentic AI Infrastructure</div>
+
+      <div class="c-grid">
+        <div class="c-block">
+          <h4>THE PROBLEM</h4>
+          <p id="cmProblem">Complex enterprise workflows struggle with rigid rule-based automation that breaks when encountering unstructured edge cases.</p>
+        </div>
+        <div class="c-block">
+          <h4>THE SOLUTION</h4>
+          <p id="cmSolution">An autonomous multi-agent swarm operating with contextual tool-use, self-correcting prompt evaluation, and real-time execution graphs.</p>
+        </div>
+      </div>
+
+      <div class="c-feats">
+        <h4>KEY ARCHITECTURAL FEATURES</h4>
+        <ul id="cmFeats">
+          <!-- JS injects feature list -->
+        </ul>
+      </div>
+
+      <div class="c-links">
+        <a href="#" target="_blank" rel="noopener" class="c-btn" id="cmGh"><i data-lucide="github"></i> GITHUB REPOSITORY</a>
+        <a href="#" target="_blank" rel="noopener" class="c-btn" id="cmLive"><i data-lucide="external-link"></i> LIVE DEMO ENVIRONMENT</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>VISWANTH KANTHAPANDIYAN &copy; 2026 · <a href="index.html#home">RETURN TO MAIN HOMEPAGE</a></span>
+      <button id="toTop" class="magnetic" data-mag=".3"><i data-lucide="arrow-up"></i>ASCEND TO TOP</button>
+    </div>
+  </footer>
+
+  <script>
+    const PROJECTS_DATA = [
+      {
+        id: "01",
+        title: "AURA-NEXUS",
+        tagline: "Autonomous Agentic AI Infrastructure",
+        cat: "aiml",
+        status: "PRODUCTION READY",
+        img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+        desc: "Enterprise multi-agent orchestration framework with real-time tool execution, zero-trust security context, and self-correcting neural feedback loops.",
+        problem: "Enterprise workflows break when encountering unstructured multi-step tasks requiring heterogeneous data sources.",
+        solution: "Built a swarm of specialized LLM agents with dynamic DAG planning, isolated tool execution sandboxes, and stateful memory persistence.",
+        tech: ["Python", "PyTorch", "LangChain", "FastAPI", "Redis", "Docker"],
+        feats: [
+          "Dynamic DAG-based agent workflow graph execution",
+          "Sub-50ms vector semantic memory indexing via Redis",
+          "Zero-trust tool execution isolation with telemetry logging",
+          "Self-correcting prompt retry & error recovery loops"
+        ],
+        gh: "https://github.com/viswanth",
+        live: "https://aura-nexus.dev"
+      },
+      {
+        id: "02",
+        title: "SYNAPSE-VISION",
+        tagline: "Real-Time Spatial Intelligence Engine",
+        cat: "cv",
+        status: "60 FPS DEPLOYED",
+        img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+        desc: "Edge-deployed multi-camera computer vision system with 60FPS object tracking, depth estimation, and threat anomaly detection.",
+        problem: "Traditional surveillance video feeds require manual monitoring and introduce high processing latency on high-resolution streams.",
+        solution: "Engineered a CUDA-optimized TensorRT pipeline achieving 60 FPS multi-stream spatial tracking and instant anomaly alerts.",
+        tech: ["C++", "CUDA", "TensorRT", "OpenCV", "YOLOv8", "WebRTC"],
+        feats: [
+          "Multi-camera synchronous spatial tracking at 60 FPS",
+          "Zero-copy GPU frame buffer processing",
+          "Monocular depth estimation and 3D bounding box projection",
+          "Low-bandwidth WebRTC streaming telemetry"
+        ],
+        gh: "https://github.com/viswanth",
+        live: "https://synapse-vision.dev"
+      },
+      {
+        id: "03",
+        title: "NEURAL-DRAFT",
+        tagline: "Generative AI CAD & Blueprint Synthesizer",
+        cat: "genai",
+        status: "BETA ENGINE",
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+        desc: "Multimodal LLM + Diffusion pipeline converting natural language specifications into interactive 3D SVG engineering schematics.",
+        problem: "Architects and mechanical engineers spend hours converting conceptual specs into parametric CAD wireframes.",
+        solution: "Created a fine-tuned multimodal generative transformer that translates natural text prompts directly into layered vector SVGs and 3D mesh files.",
+        tech: ["Python", "Diffusers", "Three.js", "React", "TailwindCSS"],
+        feats: [
+          "Natural language to 3D parametric blueprint conversion",
+          "Interactive WebGL 3D preview with exploding assembly view",
+          "Exportable DXF, SVG, and OBJ CAD format support",
+          "Fine-tuned latent diffusion model tailored for engineering geometry"
+        ],
+        gh: "https://github.com/viswanth",
+        live: "https://neural-draft.dev"
+      },
+      {
+        id: "04",
+        title: "QUANT-FLOW",
+        tagline: "High-Frequency Algorithmic Trading Platform",
+        cat: "fullstack",
+        status: "LIVE ENGINE",
+        img: "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80",
+        desc: "Ultra-low latency Rust-powered quantitative analytics engine with real-time risk simulation and sentiment signal processing.",
+        problem: "High-frequency market microstructure arbitrage requires microsecond execution speeds and continuous risk surface recalibration.",
+        solution: "Wrote a lock-free asynchronous Rust trading core coupled with a FinBERT NLP sentiment analysis pipeline.",
+        tech: ["Rust", "Python", "FinBERT", "WebSockets", "TimescaleDB", "React"],
+        feats: [
+          "Sub-100 microsecond order book tick parsing",
+          "Real-time Monte Carlo risk simulation across asset portfolios",
+          "FinBERT news sentiment alpha signal generation",
+          "Interactive Canvas candlestick chart with custom indicators"
+        ],
+        gh: "https://github.com/viswanth",
+        live: "https://quant-flow.dev"
+      },
+      {
+        id: "05",
+        title: "HYPER-GRAPH",
+        tagline: "Distributed Knowledge Graph & RAG Engine",
+        cat: "aiml",
+        status: "OPEN SOURCE",
+        img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+        desc: "Sub-millisecond vector indexing platform leveraging hybrid graph-RAG retrieval for dynamic enterprise memory.",
+        problem: "Standard vector search engines suffer from semantic hallucination and fail to track relational entity hierarchies.",
+        solution: "Combined graph database entity traversals with dense vector embeddings to form a hybrid GraphRAG retrieval engine.",
+        tech: ["Python", "Neo4j", "Qdrant", "FastAPI", "GraphQL"],
+        feats: [
+          "Hybrid GraphRAG merging vector similarity with entity graphs",
+          "Sub-millisecond vector lookup over 10M+ embeddings",
+          "Automated entity extraction and relationship disambiguation",
+          "GraphQL interface for flexible knowledge graph queries"
+        ],
+        gh: "https://github.com/viswanth",
+        live: "https://hyper-graph.dev"
+      },
+      {
+        id: "06",
+        title: "VOX-PLASMA",
+        tagline: "Ultra-Low Latency Neural Speech Synthesizer",
+        cat: "genai",
+        status: "REALTIME STREAMING",
+        img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",
+        desc: "Real-time streaming voice cloning and emotional text-to-speech engine built for interactive conversational AI agents.",
+        problem: "Conversational voice agents suffer from high latency pauses (>1.5s) making interactive dialogue feel unnatural.",
+        solution: "Developed a streaming neural vocoder generating 24kHz audio chunks with under 150ms time-to-first-audio byte.",
+        tech: ["Python", "PyTorch", "ONNX Runtime", "WebAudio API"],
+        feats: [
+          "Sub-150ms time-to-first-audio latency",
+          "Zero-shot 3-second voice cloning capability",
+          "Controllable emotional prosody and speech rate",
+          "WebAudio API streaming player integration"
+        ],
+        gh: "https://github.com/viswanth",
+        live: "https://vox-plasma.dev"
+      },
+      {
+        id: "07",
+        title: "OMNI-VISION 3D",
+        tagline: "Implicit Neural Radiance Field (NeRF) Suite",
+        cat: "cv",
+        status: "RESEARCH ENGINE",
+        img: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=800&q=80",
+        desc: "WebGL-accelerated 3D reconstruction system converting sparse multi-angle video frames into volumetric 3D Gaussian splats.",
+        problem: "Creating high-fidelity 3D assets from real-world objects traditionally requires expensive LIDAR scanners.",
+        solution: "Built a 3D Gaussian Splatting engine that renders photorealistic volumetric 3D scenes directly in web browser viewports.",
+        tech: ["Python", "CUDA", "WebGL", "Three.js", "PyTorch"],
+        feats: [
+          "Real-time 60 FPS WebGL 3D Gaussian Splat rendering",
+          "Sparse video frame camera pose estimation (COLMAP integration)",
+          "Sub-minute neural radiance scene training",
+          "Interactive camera path generation & rendering export"
+        ],
+        gh: "https://github.com/viswanth",
+        live: "https://omni-vision.dev"
+      },
+      {
+        id: "08",
+        title: "CYBER-SHIELD AI",
+        tagline: "Autonomous Network Threat Prevention Suite",
+        cat: "fullstack",
+        status: "ACTIVE SECURITY",
+        img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80",
+        desc: "Self-healing anomaly detection framework observing kernel-level telemetry and isolating zero-day exploits in real time.",
+        problem: "Zero-day network exploits bypass traditional signature-based firewalls before security teams can patch them.",
+        solution: "Engineered an eBPF kernel event listener coupled with an unsupervised isolation forest anomaly detector.",
+        tech: ["eBPF", "C", "Python", "Go", "Grafana", "Kubernetes"],
+        feats: [
+          "eBPF kernel probe telemetry monitoring with zero overhead",
+          "Unsupervised anomaly detection for zero-day exploit isolation",
+          "Automated micro-segmentation and IP quarantine rules",
+          "Real-time Grafana dashboard integration"
+        ],
+        gh: "https://github.com/viswanth",
+        live: "https://cyber-shield.dev"
+      }
+    ];
+
+    const projGrid = document.getElementById('projGrid');
+    const searchInput = document.getElementById('searchInput');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const modal = document.getElementById('caseModal');
+    const caseClose = document.getElementById('caseClose');
+
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    function renderCards() {
+      const filtered = PROJECTS_DATA.filter(item => {
+        const matchesCat = currentCategory === 'all' || item.cat === currentCategory;
+        const text = (item.title + ' ' + item.tagline + ' ' + item.desc + ' ' + item.tech.join(' ')).toLowerCase();
+        const matchesSearch = text.includes(searchQuery.toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        projGrid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 4rem 1rem; color: var(--ink3); font-family: var(--fm);">
+            <i data-lucide="folder-x" style="width:36px; height:36px; margin-bottom:1rem; opacity:0.5;"></i>
+            <p>NO PROJECTS MATCHED YOUR SEARCH FILTER.</p>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      projGrid.innerHTML = filtered.map(item => `
+        <div class="proj-card">
+          <div class="p-thumb">
+            <img src="${item.img}" alt="${item.title}">
+            <div class="p-thumb-overlay"></div>
+            <span class="p-badge"><b></b> ${item.status}</span>
+          </div>
+
+          <div class="p-content">
+            <div>
+              <div class="p-num">MISSION ${item.id}</div>
+              <h3 class="p-title">${item.title}</h3>
+              <div class="p-tagline">${item.tagline}</div>
+              <p class="p-desc">${item.desc}</p>
+            </div>
+
+            <div>
+              <div class="p-tech">
+                ${item.tech.map(t => `<span>${t}</span>`).join('')}
+              </div>
+
+              <div class="p-actions">
+                <a href="${item.gh}" target="_blank" rel="noopener" class="btn-link">
+                  <i data-lucide="github"></i> CODE
+                </a>
+                <a href="${item.live}" target="_blank" rel="noopener" class="btn-link">
+                  <i data-lucide="external-link"></i> DEMO
+                </a>
+                <button class="btn-case" onclick="openCaseModal('${item.id}')">
+                  CASE STUDY <i data-lucide="arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+
+      // Card Spotlight Hover Tracking
+      document.querySelectorAll('.proj-card').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+
+    // Modal Case Study Logic
+    window.openCaseModal = function(id) {
+      const item = PROJECTS_DATA.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('cmNum').textContent = 'MISSION ' + item.id + ' — ' + item.status;
+      document.getElementById('cmTitle').textContent = item.title;
+      document.getElementById('cmTagline').textContent = item.tagline;
+      document.getElementById('cmProblem').textContent = item.problem;
+      document.getElementById('cmSolution').textContent = item.solution;
+      document.getElementById('cmFeats').innerHTML = item.feats.map(f => `
+        <li><i data-lucide="check-circle"></i> ${f}</li>
+      `).join('');
+      document.getElementById('cmGh').href = item.gh;
+      document.getElementById('cmLive').href = item.live;
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      if (window.lenis) window.lenis.stop();
+      document.body.classList.add('lock');
+      if (window.lucide) lucide.createIcons();
+    };
+
+    caseClose.addEventListener('click', () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      if (window.lenis) window.lenis.start();
+      document.body.classList.remove('lock');
+    });
+
+    // Nav scrolled & Mobile menu
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mmenu = document.getElementById('mmenu');
+    const mClose = document.getElementById('mClose');
+    if (menuBtn) menuBtn.addEventListener('click', () => mmenu.classList.add('open'));
+    if (mClose) mClose.addEventListener('click', () => mmenu.classList.remove('open'));
+
+    // Category Tabs
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.cat;
+        renderCards();
+      });
+    });
+
+    // Search Input
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    // Smooth Scroll Engine
+    if (window.Lenis) {
+      window.lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    }
+
+    // Magnetic Buttons Physics
+    const finePointer = matchMedia('(pointer: fine)').matches;
+    if (finePointer) {
+      document.querySelectorAll('.magnetic').forEach(el => {
+        const str = parseFloat(el.dataset.mag) || 0.3;
+        el.style.transition = 'transform .55s cubic-bezier(.22,1,.36,1)';
+        el.addEventListener('mousemove', e => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left - r.width / 2) * str;
+          const y = (e.clientY - r.top - r.height / 2) * str;
+          el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        });
+        el.addEventListener('mouseleave', () => { el.style.transform = 'translate(0,0)'; });
+      });
+    }
+
+    // Ascend To Top
+    const toTopBtn = document.getElementById('toTop');
+    if (toTopBtn) {
+      toTopBtn.addEventListener('click', () => {
+        if (window.lenis) window.lenis.scrollTo(0, { duration: 1.2 });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    /* ================= SPARKS ENGINE ================= */
+    const scv = document.getElementById('sparks'), sx2 = scv.getContext('2d');
+    let SW = innerWidth, SH = innerHeight, sparks = [], sxDone = true;
+    function sizeSparks() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      SW = innerWidth; SH = innerHeight;
+      scv.width = SW * dpr; scv.height = SH * dpr;
+      sx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    sizeSparks();
+    window.addEventListener('resize', sizeSparks);
+
+    function addSpark(x, y) {
+      if (sparks.length > 140) return;
+      const c = ['255,200,130', '255,150,90', '225,70,90'][Math.random() * 3 | 0];
+      sparks.push({
+        x, y,
+        vx: (Math.random() - .5) * 2.2, vy: -(.4 + Math.random() * 1.8),
+        life: 1, dec: .018 + Math.random() * .03,
+        r: .6 + Math.random() * 1.5, c
+      });
+    }
+    function burst(x, y, n) { for (let i = 0; i < n; i++) addSpark(x + (Math.random() - .5) * 12, y + (Math.random() - .5) * 8); }
+    function drawSparks() {
+      if (!sparks.length) { if (!sxDone) { sx2.clearRect(0, 0, SW, SH); sxDone = true; } return; }
+      sx2.clearRect(0, 0, SW, SH); sxDone = false;
+      sx2.globalCompositeOperation = 'lighter';
+      sparks = sparks.filter(s => {
+        s.life -= s.dec;
+        if (s.life <= 0) return false;
+        s.x += s.vx + (Math.random() - .5) * .6;
+        s.y += s.vy; s.vy -= .02;
+        const a = s.life;
+        sx2.strokeStyle = `rgba(${s.c},${(a * .5).toFixed(3)})`;
+        sx2.lineWidth = 1;
+        sx2.beginPath(); sx2.moveTo(s.x, s.y);
+        sx2.lineTo(s.x - s.vx * 3.2, s.y - s.vy * 3.2); sx2.stroke();
+        sx2.fillStyle = `rgba(${s.c},${a.toFixed(3)})`;
+        sx2.beginPath(); sx2.arc(s.x, s.y, s.r, 0, Math.PI * 2); sx2.fill();
+        return true;
+      });
+      sx2.globalCompositeOperation = 'source-over';
+    }
+    const HOT = '.btn-link,.btn-case,.tab-btn,#toTop,.c-btn,.nav-links a,.mm-link,.proj-card';
+    document.addEventListener('pointermove', e => {
+      if (!finePointer) return;
+      if (e.target.closest && e.target.closest(HOT) && Math.random() < .4) addSpark(e.clientX, e.clientY);
+    }, { passive: true });
+    document.addEventListener('click', e => {
+      if (!finePointer) return;
+      if (e.target.closest && e.target.closest(HOT)) burst(e.clientX, e.clientY, 10);
+    }, { passive: true });
+
+    /* ================= DUST CANVAS ENGINE ================= */
+    const dustCv = document.getElementById('dust');
+    const dCtx = dustCv.getContext('2d');
+    let dW = innerWidth, dH = innerHeight;
+    function sizeDust() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      dW = innerWidth; dH = innerHeight;
+      dustCv.width = dW * dpr; dustCv.height = dH * dpr;
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    sizeDust();
+    window.addEventListener('resize', sizeDust);
+
+    const motes = Array.from({ length: 60 }, () => ({
+      x: Math.random() * dW, y: Math.random() * dH,
+      r: Math.random() * 1.5, vy: 0.1 + Math.random() * 0.3
+    }));
+
+    let mx = innerWidth / 2, my = innerHeight / 2, gx = mx, gy = my;
+    const glowEl = document.getElementById('cglow');
+    if (finePointer) {
+      window.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    }
+
+    function loop(t) {
+      if (window.lenis) window.lenis.raf(t);
+      drawSparks();
+
+      dCtx.clearRect(0, 0, dW, dH);
+      dCtx.globalCompositeOperation = 'lighter';
+      dCtx.fillStyle = 'rgba(216, 60, 80, 0.35)';
+      for (const m of motes) {
+        m.y -= m.vy;
+        if (m.y < 0) m.y = dH;
+        dCtx.beginPath(); dCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2); dCtx.fill();
+      }
+      dCtx.globalCompositeOperation = 'source-over';
+
+      if (finePointer && glowEl) {
+        gx += (mx - gx) * 0.09;
+        gy += (my - gy) * 0.09;
+        glowEl.style.transform = `translate3d(${(gx - 260).toFixed(1)}px, ${(gy - 260).toFixed(1)}px, 0)`;
+      }
+
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    // Initial Render
+    renderCards();
+  </script>
+</body>
+</html>

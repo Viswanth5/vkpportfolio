@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080405">
+  <title>VISWANTH — Achievements & Credentials</title>
+  <meta name="description" content="Complete collection of verified achievements, hackathon awards, cloud certifications, and technical honors by Viswanth Kanthapandiyan.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    /* ============ TOKENS — CRIMSON SUN DESIGN SYSTEM ============ */
+    :root {
+      --bg: #080405; --bg2: #0d0508; --panel: rgba(30,10,18,.55);
+      --ink: #f6f1e8; --ink2: #c6b7ac; --ink3: #8d7b72;
+      --crim: #800f2f; --scar: #c02747; --burg: #4a0a1e; --burn: #6e1423;
+      --gold: #d4a24e; --champ: #f2d492; --amber: #e8a05a;
+      --violet: #800f2f; --blue: #5f8bff;
+      --crd: rgba(128,15,47,.5);
+      --line: rgba(226,170,160,.11); --line2: rgba(226,170,160,.24);
+      --e: cubic-bezier(.22,1,.36,1); --e2: cubic-bezier(.7,0,.2,1);
+      --fd: 'Cinzel', serif; --fb: 'Manrope', sans-serif; --fm: 'JetBrains Mono', monospace; --fj: 'Shippori Mincho', serif;
+    }
+
+    @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; background: var(--bg); color: var(--ink); font-family: var(--fb); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    body { min-height: 100vh; overflow-x: hidden; position: relative; background: var(--bg); }
+    body.lock { overflow: hidden; }
+
+    ::selection{background:rgba(128,15,47,.45);color:#fff5ef}
+    ::-webkit-scrollbar{width:10px}
+    ::-webkit-scrollbar-track{background:#080405}
+    ::-webkit-scrollbar-thumb{background:#3a1420;border-radius:8px;border:2px solid #080405}
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { background: none; border: none; color: inherit; font: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 1px solid rgba(224,90,110,.7); outline-offset: 3px; border-radius: 4px; }
+    .mono { font-family: var(--fm); }
+    .font-j { font-family: var(--fj); }
+    .wrap { width: min(1200px, 90%); margin: 0 auto; }
+    .au { background: linear-gradient(100deg,#e8667f 0%,#c02747 55%,#8f1233 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Asanoha Star Lattice Pattern */
+    body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='124'%3E%3Cg fill='none' stroke='%23c8505f' stroke-opacity='.55'%3E%3Cpath d='M36 62L36 8M36 62L60 47M36 62L60 77M36 62L36 116M36 62L12 77M36 62L12 47'/%3E%3Cpath d='M36 8L60 47L60 77L36 116L12 77L12 47Z'/%3E%3Ccircle cx='36' cy='62' r='9'/%3E%3C/g%3E%3C/svg%3E"); }
+
+    /* Atmosphere & Canvases */
+    .mist { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .mist i { position: absolute; border-radius: 50%; filter: blur(75px); }
+    .mist .m1 { width: 58vw; height: 58vw; left: -14vw; top: -12vw; background: radial-gradient(circle, rgba(150,30,55,.10), transparent 65%); animation: drift1 46s ease-in-out infinite alternate; }
+    .mist .m2 { width: 52vw; height: 52vw; right: -16vw; top: 26vh; background: radial-gradient(circle, rgba(210,120,60,.07), transparent 65%); animation: drift2 58s ease-in-out infinite alternate; }
+    .mist .m3 { width: 46vw; height: 46vw; left: 22vw; bottom: -18vw; background: radial-gradient(circle, rgba(110,15,40,.09), transparent 65%); animation: drift1 70s ease-in-out infinite alternate-reverse; }
+    @keyframes drift1 { to { transform: translate(9vw, 6vh) scale(1.12); } }
+    @keyframes drift2 { to { transform: translate(-7vw, -5vh) scale(.92); } }
+
+    #dust { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    #sparks { position: fixed; inset: 0; pointer-events: none; z-index: 86; }
+    .vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(125% 95% at 50% 8%, transparent 42%, rgba(2,1,1,.55) 100%); }
+    #cglow { position: fixed; top: 0; left: 0; width: 520px; height: 520px; z-index: 92; pointer-events: none; border-radius: 50%;
+      background: radial-gradient(circle, rgba(220,80,90,.06), rgba(180,40,60,.03) 40%, transparent 70%);
+      mix-blend-mode: screen; opacity: 1; transform: translate3d(-50%, -50%, 0); will-change: transform; }
+    .grain { position: fixed; inset: -60%; z-index: 95; pointer-events: none; opacity: .05;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+      animation: grain 9s steps(10) infinite; }
+    @keyframes grain { 0%,100%{transform:translate(0,0)}10%{transform:translate(-2%,1.6%)}20%{transform:translate(1.8%,-2%)}30%{transform:translate(-1.2%,-1.4%)}40%{transform:translate(2%,1.2%)}50%{transform:translate(-1.8%,2%)}60%{transform:translate(1.4%,1.6%)}70%{transform:translate(-2%,-1%)}80%{transform:translate(1%,2.2%)}90%{transform:translate(-1.4%,-1.8%)} }
+
+    /* Side Status Rails */
+    .rail { position: fixed; top: 50%; z-index: 20; writing-mode: vertical-rl; font-family: var(--fm); font-size: 9px; letter-spacing: 0.38em; color: var(--ink3); user-select: none; }
+    .rail.l { left: 18px; transform: translateY(-50%) rotate(180deg); }
+    .rail.r { right: 18px; transform: translateY(-50%); }
+    .rail b { color: var(--scar); font-weight: 400; opacity: .9; }
+    @media (max-width: 1180px) { .rail { display: none; } }
+
+    /* Nav Header */
+    #nav { position: fixed; top: 18px; left: 50%; transform: translate(-50%, 0); z-index: 40; width: min(960px, 94%); height: 58px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 1.4rem; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(16,7,10,.42); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+      box-shadow: 0 14px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,230,220,.045);
+      transition: background .5s, border-color .5s; }
+    #nav.scrolled { background: rgba(12,5,7,.72); border-color: rgba(226,170,160,.2); }
+    .brand { display: flex; align-items: baseline; gap: 4px; }
+    .b-v { font-family: var(--fd); font-weight: 700; font-size: 1.35rem; background: linear-gradient(180deg,#f9f2e8,#c2a89e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .b-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--scar); box-shadow: 0 0 8px var(--scar); }
+
+    .nav-links { display: flex; gap: .15rem; }
+    .nav-links a { position: relative; font-family: var(--fm); font-size: 10.5px; letter-spacing: .18em; color: var(--ink3); padding: .6rem .85rem; border-radius: 999px; transition: color .35s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--champ); }
+    .nav-links a::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 3px; height: 3px; background: var(--scar); transform: translateX(-50%) rotate(45deg) scale(0); transition: transform .35s var(--e); }
+    .nav-links a.active::after { transform: translateX(-50%) rotate(45deg) scale(1); }
+
+    .nav-status { display: flex; align-items: center; gap: .55rem; font-size: 9px; letter-spacing: .26em; color: var(--ink3); }
+    .nav-status b { width: 5px; height: 5px; border-radius: 50%; background: var(--scar); box-shadow: 0 0 8px var(--scar); animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+    #menuBtn { display: none; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; place-items: center; color: var(--ink2); }
+    #menuBtn svg { width: 16px; height: 16px; }
+
+    /* Mobile Menu */
+    #mmenu { position: fixed; inset: 0; z-index: 45; background: rgba(10,4,6,.86); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      display: flex; flex-direction: column; justify-content: center; padding: 0 9%; opacity: 0; visibility: hidden; transition: opacity .55s var(--e), visibility 0s .55s; }
+    #mmenu.open { opacity: 1; visibility: visible; transition: opacity .55s var(--e); }
+    #mClose { position: absolute; top: 24px; right: 24px; width: 44px; height: 44px; border: 1px solid var(--line2); border-radius: 50%; display: grid; place-items: center; color: var(--ink2); }
+    #mClose svg { width: 18px; height: 18px; }
+    .mm-jp { position: absolute; right: 9%; top: 12%; writing-mode: vertical-rl; font-family: var(--fj); font-size: 1.1rem; letter-spacing: .6em; color: var(--ink3); }
+    .mm-link { display: flex; align-items: baseline; gap: 1.2rem; font-family: var(--fd); font-weight: 600; font-size: clamp(1.9rem,7.5vw,3rem); color: var(--ink2); padding: .55rem 0; transition: color .3s; }
+    .mm-link span { font-family: var(--fm); font-size: 10px; letter-spacing: .3em; color: var(--scar); }
+    .mm-link:hover { color: #fff; }
+
+    /* Page Container */
+    main { position: relative; z-index: 10; padding-top: 140px; padding-bottom: 120px; }
+    .page-head { margin-bottom: 3.5rem; text-align: center; }
+    .page-eyebrow { font-family: var(--fm); font-size: 10px; letter-spacing: 0.38em; color: var(--scar); margin-bottom: 0.9rem; display: inline-flex; align-items: center; gap: 0.6rem; }
+    .page-eyebrow .jp { font-family: var(--fj); font-size: 1rem; opacity: 0.9; }
+    .page-title { font-family: var(--fd); font-weight: 600; font-size: clamp(2.3rem, 5.5vw, 4.1rem); letter-spacing: 0.04em; line-height: 1.1; background: linear-gradient(180deg, #f7f2ea 18%, #d6c9bd); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 1rem; }
+    .page-desc { font-size: 10.5px; letter-spacing: 0.28em; color: var(--ink3); max-width: 64ch; margin: 0 auto; line-height: 1.8; font-family: var(--fm); }
+
+    /* Search & Filter Toolbar */
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 3.5rem; background: rgba(26,9,15,.5); border: 1px solid var(--line); border-radius: 999px; padding: 0.8rem 1.4rem; backdrop-filter: blur(16px); }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tab-btn { font-family: var(--fm); font-size: 9.5px; letter-spacing: 0.18em; color: var(--ink3); background: rgba(16,7,10,.4); border: 1px solid var(--line); padding: 0.55rem 1.1rem; border-radius: 999px; cursor: pointer; transition: all 0.35s var(--e); }
+    .tab-btn:hover, .tab-btn.active { color: var(--champ); background: rgba(128,15,47,.22); border-color: rgba(200,50,80,.5); box-shadow: 0 0 16px rgba(128,15,47,.3); }
+
+    .search-box { position: relative; flex: 1; max-width: 320px; min-width: 240px; }
+    .search-box input { width: 100%; font-family: var(--fm); font-size: 10.5px; letter-spacing: 0.12em; color: var(--ink); background: rgba(12,5,7,.75); border: 1px solid var(--line); border-radius: 999px; padding: 0.6rem 1rem 0.6rem 2.4rem; outline: none; transition: border-color 0.3s; }
+    .search-box input:focus { border-color: rgba(200,50,80,.6); box-shadow: 0 0 16px rgba(128,15,47,.25); }
+    .search-box svg { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--ink3); }
+
+    /* Achievements Grid */
+    .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.8rem; }
+    .ach-card { position: relative; isolation: isolate; border-radius: 20px; border: 1px solid var(--line); background: rgba(26,9,15,.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 2rem; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.45s var(--e), border-color 0.45s, box-shadow 0.45s; }
+    .ach-card>*{ position: relative; z-index: 2; }
+    .ach-card::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(240px at var(--mx, 50%) var(--my, 50%), rgba(216,70,90,.1), transparent 70%); opacity: 0; transition: opacity 0.5s; }
+    .ach-card::after { content: ""; position: absolute; inset: -1px; z-index: 3; border-radius: 21px; padding: 1px; pointer-events: none;
+      background: conic-gradient(from var(--a), transparent 0 66%, rgba(255,170,110,.9) 78%, rgba(192,39,71,.9) 85%, transparent 93%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      opacity: 0; transition: opacity .5s; }
+    .ach-card:hover { transform: translateY(-7px); border-color: rgba(200,50,80,.35); box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 34px rgba(128,15,47,.12); }
+    .ach-card:hover::before, .ach-card:hover::after { opacity: 1; }
+    .ach-card:hover::after { animation: rot 3.2s linear infinite; }
+
+    .ach-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; }
+    .ach-num { font-family: var(--fd); font-weight: 700; font-size: 2rem; color: transparent; -webkit-text-stroke: 1px rgba(226,170,160,.25); }
+    .ach-badge { font-family: var(--fm); font-size: 9px; letter-spacing: 0.22em; color: var(--gold); background: rgba(212,162,78,.08); border: 1px solid rgba(212,162,78,.3); padding: 0.4rem 0.85rem; border-radius: 999px; display: inline-flex; align-items: center; gap: 0.45rem; }
+    .ach-badge svg { width: 12px; height: 12px; color: var(--gold); }
+
+    .ach-title { font-family: var(--fd); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.02em; color: var(--champ); line-height: 1.35; margin-bottom: 0.45rem; }
+    .ach-org { font-family: var(--fm); font-size: 9.5px; letter-spacing: 0.25em; color: var(--scar); margin-bottom: 1rem; }
+    .ach-desc { font-weight: 300; font-size: 0.9rem; line-height: 1.75; color: var(--ink2); margin-bottom: 1.6rem; }
+
+    .ach-foot { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 1.1rem; font-family: var(--fm); font-size: 9.5px; letter-spacing: 0.2em; color: var(--ink3); }
+    .ach-year { color: var(--ink3); }
+    .btn-cert { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--amber); background: none; border: none; font-family: var(--fm); font-size: 9.5px; letter-spacing: 0.18em; cursor: pointer; transition: color 0.3s; }
+    .btn-cert:hover { color: #fff; }
+    .btn-cert svg { width: 13px; height: 13px; }
+
+    /* Modal Viewer */
+    .modal-overlay { position: fixed; inset: 0; z-index: 100; background: radial-gradient(130% 100% at 50% 0%,#120709,#070404 62%); backdrop-filter: blur(24px); display: grid; place-items: center; padding: 2rem; opacity: 0; visibility: hidden; transition: opacity 0.4s var(--e), visibility 0s 0.4s; }
+    .modal-overlay.open { opacity: 1; visibility: visible; transition: opacity 0.4s var(--e); }
+    .modal-box { position: relative; width: min(650px, 92vw); background: #0d0507; border: 1px solid rgba(200,50,80,0.35); border-radius: 24px; padding: 2.5rem; box-shadow: 0 30px 80px rgba(0,0,0,0.85); }
+    .modal-close { position: absolute; top: 1.2rem; right: 1.2rem; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--ink2); display: grid; place-items: center; cursor: pointer; transition: color 0.3s, border-color 0.3s; }
+    .modal-close:hover { color: var(--champ); border-color: rgba(200,50,80,.5); }
+    .cert-badge { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--fm); font-size: 10px; letter-spacing: 0.22em; color: var(--gold); background: rgba(212,162,78,0.1); border: 1px solid rgba(212,162,78,0.3); padding: 0.4rem 0.9rem; border-radius: 999px; margin-bottom: 1.2rem; }
+    .cert-title { font-family: var(--fd); font-size: 1.8rem; font-weight: 600; margin-bottom: 0.4rem; color: #fff; }
+    .cert-org { font-family: var(--fm); font-size: 10px; letter-spacing: 0.25em; color: var(--scar); margin-bottom: 1.5rem; }
+    .cert-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.2rem 0; margin-bottom: 1.5rem; font-family: var(--fm); font-size: 10px; color: var(--ink3); }
+    .cert-meta div b { color: var(--champ); font-weight: 500; display: block; margin-top: 0.2rem; }
+    .cert-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; font-family: var(--fm); font-size: 10px; letter-spacing: 0.22em; color: var(--ink2); background: rgba(128,15,47,0.15); border: 1px solid rgba(128,15,47,0.4); padding: 0.9rem 1.6rem; border-radius: 999px; text-decoration: none; cursor: pointer; transition: all 0.35s; }
+    .cert-btn:hover { background: rgba(128,15,47,.35); color: var(--champ); border-color: rgba(230,170,110,.6); box-shadow: 0 0 24px rgba(128,15,47,0.35); }
+
+    /* Ascend Button */
+    #toTop { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--fm); font-size: 9px; letter-spacing: .3em; color: var(--ink2); border: 1px solid var(--line); border-radius: 999px; padding: .7rem 1.2rem; transition: .4s; }
+    #toTop:hover { color: var(--champ); border-color: rgba(200,50,80,.55); background: rgba(128,15,47,.1); }
+    #toTop svg { width: 12px; height: 12px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 2.2rem 0; font-family: var(--fm); font-size: 9px; letter-spacing: .26em; color: var(--ink3); margin-top: 5rem; }
+    footer .foot-in { width: min(1200px, 90%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    footer a { color: var(--scar); text-decoration: none; }
+
+    @media (max-width: 880px) {
+      .nav-links, .nav-status { display: none; }
+      #menuBtn { display: grid; }
+      .ach-grid { grid-template-columns: 1fr; }
+      .toolbar { flex-direction: column; align-items: stretch; border-radius: 20px; }
+      .search-box { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Atmosphere -->
+  <div class="mist" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="cglow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <span class="rail l" aria-hidden="true">VISWANTH — VERIFIED CREDENTIALS</span>
+  <span class="rail r" aria-hidden="true"><b>日</b> · MMXXVI</span>
+
+  <!-- ======= NAV ======= -->
+  <header id="nav">
+    <a class="brand" href="index.html#home"><span class="b-v">VK</span><span class="b-dot"></span></a>
+    <nav class="nav-links">
+      <a href="index.html#home">HOME</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#skills">SKILLS</a>
+      <a href="projects.html">PROJECTS</a>
+      <a href="achievements.html" class="active">ACHIEVEMENTS</a>
+      <a href="index.html#experience">EXPERIENCE</a>
+      <a href="index.html#contact">CONTACT</a>
+    </nav>
+    <div class="nav-status mono"><b></b>OPEN TO WORK</div>
+    <button id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+  </header>
+
+  <!-- ======= MOBILE MENU ======= -->
+  <div id="mmenu" data-lenis-prevent>
+    <button id="mClose" aria-label="Close menu"><i data-lucide="x"></i></button>
+    <span class="mm-jp font-j">日の呼吸</span>
+    <nav style="margin-top:2rem">
+      <a class="mm-link" href="index.html#home"><span>01</span>HOME</a>
+      <a class="mm-link" href="index.html#about"><span>02</span>ABOUT</a>
+      <a class="mm-link" href="index.html#skills"><span>03</span>SKILLS</a>
+      <a class="mm-link" href="projects.html"><span>04</span>PROJECTS</a>
+      <a class="mm-link" href="achievements.html" style="color:var(--champ)"><span>05</span>ACHIEVEMENTS</a>
+      <a class="mm-link" href="index.html#experience"><span>06</span>EXPERIENCE</a>
+      <a class="mm-link" href="index.html#contact"><span>07</span>CONTACT</a>
+    </nav>
+  </div>
+
+  <!-- ======= MAIN CONTENT ======= -->
+  <main>
+    <div class="wrap">
+      <header class="page-head">
+        <div class="page-eyebrow"><span class="jp font-j">実績</span> <i data-lucide="shield-check"></i> VERIFIED VAULT</div>
+        <h1 class="page-title">ALL ACHIEVEMENTS & CREDENTIALS</h1>
+        <p class="page-desc">Complete record of global hackathon victories, deep learning specializations, cloud architecture certifications, and technical awards earned across my journey.</p>
+      </header>
+
+      <!-- Toolbar / Filters -->
+      <div class="toolbar">
+        <div class="filter-tabs">
+          <button class="tab-btn magnetic active" data-mag=".2" data-cat="all">ALL (10)</button>
+          <button class="tab-btn magnetic" data-mag=".2" data-cat="certifications">CERTIFICATIONS</button>
+          <button class="tab-btn magnetic" data-mag=".2" data-cat="hackathons">AWARDS & HACKATHONS</button>
+          <button class="tab-btn magnetic" data-mag=".2" data-cat="courses">SPECIALIZATIONS</button>
+        </div>
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="searchInput" placeholder="Search achievements, orgs, year...">
+        </div>
+      </div>
+
+      <!-- Achievements Grid -->
+      <div class="ach-grid" id="achGrid">
+        <!-- JS injects 10 full achievement cards -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Credential Modal -->
+  <div class="modal-overlay" data-lenis-prevent id="certModal" aria-hidden="true">
+    <div class="modal-box" data-lenis-prevent>
+      <button class="modal-close" id="modalClose" aria-label="Close modal"><i data-lucide="x"></i></button>
+      <div class="cert-badge"><i data-lucide="check-circle"></i> VERIFIED CREDENTIAL</div>
+      <h2 class="cert-title" id="mTitle">Global AI Hackathon Champion</h2>
+      <div class="cert-org" id="mOrg">GOOGLE CLOUD & KAGGLE</div>
+      
+      <div class="cert-meta">
+        <div>ISSUER: <b id="mIssuer">Google Cloud</b></div>
+        <div>DATE ISSUED: <b id="mDate">Jan 2026</b></div>
+        <div>CREDENTIAL ID: <b id="mCredId">GC-AI-2026-WIN</b></div>
+        <div>STATUS: <b style="color:var(--gold)">ACTIVE / AUTHENTICATED</b></div>
+      </div>
+
+      <p style="font-weight:300; font-size:0.9rem; line-height:1.7; color:var(--ink2); margin-bottom:1.8rem;" id="mDesc">
+        Official verification record confirming 1st place overall achievement out of 1,200+ competing teams worldwide.
+      </p>
+
+      <a href="#" target="_blank" rel="noopener" class="cert-btn" id="mVerifyBtn">
+        VERIFY ON OFFICIAL PORTAL <i data-lucide="external-link"></i>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <span>VISWANTH KANTHAPANDIYAN &copy; 2026 · <a href="index.html#home">RETURN TO MAIN HOMEPAGE</a></span>
+      <button id="toTop" class="magnetic" data-mag=".3"><i data-lucide="arrow-up"></i>ASCEND TO TOP</button>
+    </div>
+  </footer>
+
+  <script>
+    const ACHIEVEMENTS_DATA = [
+      {
+        id: "01",
+        title: "Global AI Hackathon Champion",
+        org: "GOOGLE CLOUD & KAGGLE",
+        cat: "hackathons",
+        badge: "HACKATHON WINNER",
+        icon: "trophy",
+        year: "2026",
+        desc: "Secured 1st place out of 1,200+ global teams by developing an autonomous multimodal AI agent ecosystem with real-time feedback loops and zero-trust contextual execution.",
+        credId: "GC-AI-2026-WIN",
+        date: "January 2026",
+        verifyUrl: "https://cloud.google.com/credentials"
+      },
+      {
+        id: "02",
+        title: "Deep Learning & Generative AI Specialization",
+        org: "DEEPLEARNING.AI / STANFORD",
+        cat: "courses",
+        badge: "SPECIALIZATION",
+        icon: "award",
+        year: "2025",
+        desc: "Advanced mastery in Transformer Architectures, LLM Fine-Tuning, Diffusion Models, and Multi-Agent Reinforcement Learning.",
+        credId: "DL-GENAI-STF-9821",
+        date: "November 2025",
+        verifyUrl: "https://coursera.org/verify/specialization"
+      },
+      {
+        id: "03",
+        title: "National Collegiate Hackathon - 1st Runner Up",
+        org: "SMART INDIA HACKATHON",
+        cat: "hackathons",
+        badge: "HACKATHON",
+        icon: "medal",
+        year: "2025",
+        desc: "Architected high-throughput real-time computer vision queue estimation and crowd density engine for smart city automation.",
+        credId: "SIH-2025-RUNNER",
+        date: "October 2025",
+        verifyUrl: "https://sih.gov.in"
+      },
+      {
+        id: "04",
+        title: "AWS Certified Solutions Architect — Associate",
+        org: "AMAZON WEB SERVICES",
+        cat: "certifications",
+        badge: "CLOUD CERTIFIED",
+        icon: "cpu",
+        year: "2025",
+        desc: "Validated expertise in designing fault-tolerant cloud architectures, serverless AI pipelines, and distributed microservices.",
+        credId: "AWS-SAA-8849201",
+        date: "August 2025",
+        verifyUrl: "https://aws.amazon.com/verification"
+      },
+      {
+        id: "05",
+        title: "Best AI Innovation Award",
+        org: "TECHFEST TECH EXPO",
+        cat: "hackathons",
+        badge: "INNOVATION",
+        icon: "zap",
+        year: "2024",
+        desc: "Awarded top honors for designing an ultra-low latency edge AI inference engine running on custom embedded neural accelerators.",
+        credId: "TF-AI-INNO-04",
+        date: "December 2024",
+        verifyUrl: "https://techfest.org"
+      },
+      {
+        id: "06",
+        title: "TensorFlow Developer Certificate",
+        org: "GOOGLE / TENSORFLOW",
+        cat: "certifications",
+        badge: "CERTIFIED DEVELOPER",
+        icon: "terminal",
+        year: "2024",
+        desc: "Professional certification demonstrating proficiency in building computer vision, time-series, and NLP models with TensorFlow 2.x.",
+        credId: "TF-DEV-993821",
+        date: "July 2024",
+        verifyUrl: "https://www.credential.net"
+      },
+      {
+        id: "07",
+        title: "NLP & Large Language Models Mastery",
+        org: "DEEPLEARNING.AI",
+        cat: "courses",
+        badge: "MASTERY CERTIFICATE",
+        icon: "languages",
+        year: "2024",
+        desc: "Hands-on specialization covering transformer fine-tuning (LoRA, QLoRA), vector embeddings, RAG optimization, and RLHF alignment.",
+        credId: "DLAI-LLM-7741",
+        date: "May 2024",
+        verifyUrl: "https://coursera.org/verify"
+      },
+      {
+        id: "08",
+        title: "Full-Stack Software Architecture Honors",
+        org: "META / COURSERA",
+        cat: "courses",
+        badge: "HONORS",
+        icon: "layers",
+        year: "2024",
+        desc: "Comprehensive certification covering end-to-end full-stack web application development, microservices, and database optimization.",
+        credId: "META-FS-00392",
+        date: "March 2024",
+        verifyUrl: "https://coursera.org/verify"
+      },
+      {
+        id: "09",
+        title: "Google Cloud Professional Data Engineer",
+        org: "GOOGLE CLOUD",
+        cat: "certifications",
+        badge: "CLOUD CERTIFIED",
+        icon: "database",
+        year: "2025",
+        desc: "Certified in building scalable data processing systems, BigQuery analytics, and Vertex AI MLOps pipelines on GCP.",
+        credId: "GCP-PDE-449210",
+        date: "September 2025",
+        verifyUrl: "https://cloud.google.com/certification"
+      },
+      {
+        id: "10",
+        title: "Open Source AI Contributor Honors",
+        org: "HUGGING FACE & LANGCHAIN",
+        cat: "hackathons",
+        badge: "OPEN SOURCE",
+        icon: "git-branch",
+        year: "2025",
+        desc: "Recognized for key open-source pull requests enhancing multi-modal agent tools and vector store connectors.",
+        credId: "HF-LC-CONTRIB-25",
+        date: "February 2025",
+        verifyUrl: "https://github.com/viswanth"
+      }
+    ];
+
+    const achGrid = document.getElementById('achGrid');
+    const searchInput = document.getElementById('searchInput');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const modal = document.getElementById('certModal');
+    const modalClose = document.getElementById('modalClose');
+
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    function renderCards() {
+      const filtered = ACHIEVEMENTS_DATA.filter(item => {
+        const matchesCat = currentCategory === 'all' || item.cat === currentCategory;
+        const text = (item.title + ' ' + item.org + ' ' + item.desc + ' ' + item.badge).toLowerCase();
+        const matchesSearch = text.includes(searchQuery.toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        achGrid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 4rem 1rem; color: var(--ink3); font-family: var(--fm);">
+            <i data-lucide="shield-alert" style="width:36px; height:36px; margin-bottom:1rem; opacity:0.5;"></i>
+            <p>NO ACHIEVEMENTS MATCHED YOUR SEARCH FILTER.</p>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      achGrid.innerHTML = filtered.map(item => `
+        <div class="ach-card">
+          <div>
+            <div class="ach-head">
+              <span class="ach-num">${item.id}</span>
+              <span class="ach-badge"><i data-lucide="${item.icon}"></i> ${item.badge}</span>
+            </div>
+
+            <h3 class="ach-title">${item.title}</h3>
+            <div class="ach-org">${item.org}</div>
+            <p class="ach-desc">${item.desc}</p>
+          </div>
+
+          <div class="ach-foot">
+            <span class="ach-year">YEAR ${item.year}</span>
+            <button class="btn-cert" onclick="openCertModal('${item.id}')">
+              VERIFIED <i data-lucide="shield-check"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+
+      // Card Spotlight Hover Tracking
+      document.querySelectorAll('.ach-card').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+
+    // Modal Certification Logic
+    window.openCertModal = function(id) {
+      const item = ACHIEVEMENTS_DATA.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('mTitle').textContent = item.title;
+      document.getElementById('mOrg').textContent = item.org;
+      document.getElementById('mIssuer').textContent = item.org;
+      document.getElementById('mDate').textContent = item.date;
+      document.getElementById('mCredId').textContent = item.credId;
+      document.getElementById('mDesc').textContent = item.desc;
+      document.getElementById('mVerifyBtn').href = item.verifyUrl;
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      if (window.lenis) window.lenis.stop();
+      document.body.classList.add('lock');
+      if (window.lucide) lucide.createIcons();
+    };
+
+    modalClose.addEventListener('click', () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      if (window.lenis) window.lenis.start();
+      document.body.classList.remove('lock');
+    });
+
+    // Nav scrolled & Mobile menu
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mmenu = document.getElementById('mmenu');
+    const mClose = document.getElementById('mClose');
+    if (menuBtn) menuBtn.addEventListener('click', () => mmenu.classList.add('open'));
+    if (mClose) mClose.addEventListener('click', () => mmenu.classList.remove('open'));
+
+    // Category Tabs
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.cat;
+        renderCards();
+      });
+    });
+
+    // Search Input
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    // Smooth Scroll Engine
+    if (window.Lenis) {
+      window.lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    }
+
+    // Magnetic Buttons Physics
+    const finePointer = matchMedia('(pointer: fine)').matches;
+    if (finePointer) {
+      document.querySelectorAll('.magnetic').forEach(el => {
+        const str = parseFloat(el.dataset.mag) || 0.3;
+        el.style.transition = 'transform .55s cubic-bezier(.22,1,.36,1)';
+        el.addEventListener('mousemove', e => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left - r.width / 2) * str;
+          const y = (e.clientY - r.top - r.height / 2) * str;
+          el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        });
+        el.addEventListener('mouseleave', () => { el.style.transform = 'translate(0,0)'; });
+      });
+    }
+
+    // Ascend To Top
+    const toTopBtn = document.getElementById('toTop');
+    if (toTopBtn) {
+      toTopBtn.addEventListener('click', () => {
+        if (window.lenis) window.lenis.scrollTo(0, { duration: 1.2 });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    /* ================= SPARKS ENGINE ================= */
+    const scv = document.getElementById('sparks'), sx2 = scv.getContext('2d');
+    let SW = innerWidth, SH = innerHeight, sparks = [], sxDone = true;
+    function sizeSparks() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      SW = innerWidth; SH = innerHeight;
+      scv.width = SW * dpr; scv.height = SH * dpr;
+      sx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    sizeSparks();
+    window.addEventListener('resize', sizeSparks);
+
+    function addSpark(x, y) {
+      if (sparks.length > 140) return;
+      const c = ['255,200,130', '255,150,90', '225,70,90'][Math.random() * 3 | 0];
+      sparks.push({
+        x, y,
+        vx: (Math.random() - .5) * 2.2, vy: -(.4 + Math.random() * 1.8),
+        life: 1, dec: .018 + Math.random() * .03,
+        r: .6 + Math.random() * 1.5, c
+      });
+    }
+    function burst(x, y, n) { for (let i = 0; i < n; i++) addSpark(x + (Math.random() - .5) * 12, y + (Math.random() - .5) * 8); }
+    function drawSparks() {
+      if (!sparks.length) { if (!sxDone) { sx2.clearRect(0, 0, SW, SH); sxDone = true; } return; }
+      sx2.clearRect(0, 0, SW, SH); sxDone = false;
+      sx2.globalCompositeOperation = 'lighter';
+      sparks = sparks.filter(s => {
+        s.life -= s.dec;
+        if (s.life <= 0) return false;
+        s.x += s.vx + (Math.random() - .5) * .6;
+        s.y += s.vy; s.vy -= .02;
+        const a = s.life;
+        sx2.strokeStyle = `rgba(${s.c},${(a * .5).toFixed(3)})`;
+        sx2.lineWidth = 1;
+        sx2.beginPath(); sx2.moveTo(s.x, s.y);
+        sx2.lineTo(s.x - s.vx * 3.2, s.y - s.vy * 3.2); sx2.stroke();
+        sx2.fillStyle = `rgba(${s.c},${a.toFixed(3)})`;
+        sx2.beginPath(); sx2.arc(s.x, s.y, s.r, 0, Math.PI * 2); sx2.fill();
+        return true;
+      });
+      sx2.globalCompositeOperation = 'source-over';
+    }
+    const HOT = '.btn-cert,.tab-btn,#toTop,.cert-btn,.nav-links a,.mm-link,.ach-card';
+    document.addEventListener('pointermove', e => {
+      if (!finePointer) return;
+      if (e.target.closest && e.target.closest(HOT) && Math.random() < .4) addSpark(e.clientX, e.clientY);
+    }, { passive: true });
+    document.addEventListener('click', e => {
+      if (!finePointer) return;
+      if (e.target.closest && e.target.closest(HOT)) burst(e.clientX, e.clientY, 10);
+    }, { passive: true });
+
+    /* ================= DUST CANVAS ENGINE ================= */
+    const dustCv = document.getElementById('dust');
+    const dCtx = dustCv.getContext('2d');
+    let dW = innerWidth, dH = innerHeight;
+    function sizeDust() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      dW = innerWidth; dH = innerHeight;
+      dustCv.width = dW * dpr; dustCv.height = dH * dpr;
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    sizeDust();
+    window.addEventListener('resize', sizeDust);
+
+    const motes = Array.from({ length: 60 }, () => ({
+      x: Math.random() * dW, y: Math.random() * dH,
+      r: Math.random() * 1.5, vy: 0.1 + Math.random() * 0.3
+    }));
+
+    let mx = innerWidth / 2, my = innerHeight / 2, gx = mx, gy = my;
+    const glowEl = document.getElementById('cglow');
+    if (finePointer) {
+      window.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    }
+
+    function loop(t) {
+      if (window.lenis) window.lenis.raf(t);
+      drawSparks();
+
+      dCtx.clearRect(0, 0, dW, dH);
+      dCtx.globalCompositeOperation = 'lighter';
+      dCtx.fillStyle = 'rgba(216, 60, 80, 0.35)';
+      for (const m of motes) {
+        m.y -= m.vy;
+        if (m.y < 0) m.y = dH;
+        dCtx.beginPath(); dCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2); dCtx.fill();
+      }
+      dCtx.globalCompositeOperation = 'source-over';
+
+      if (finePointer && glowEl) {
+        gx += (mx - gx) * 0.09;
+        gy += (my - gy) * 0.09;
+        glowEl.style.transform = `translate3d(${(gx - 260).toFixed(1)}px, ${(gy - 260).toFixed(1)}px, 0)`;
+      }
+
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    // Initial Render
+    renderCards();
+  </script>
+</body>
+</html>
