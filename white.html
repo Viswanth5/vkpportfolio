@@ -146,25 +146,28 @@ body.loaded #nav{opacity:1;transform:translate(-50%,0)}
 /* ============ HERO — sunlight through a white room ============ */
 .hero{position:relative;min-height:640px;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;
   background:radial-gradient(120% 90% at 50% 18%,#fffefb 0%,#fbf6ec 52%,#f5eedf 100%)}
-.hero-bg{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;perspective:900px}
-.ring-stack{position:relative;width:min(88vmin,720px);aspect-ratio:1;display:grid;place-items:center;opacity:0;transform:scale(.94);transition:opacity 1.6s var(--e) .3s,transform 1.6s var(--e) .3s;transform-style:preserve-3d;will-change:transform}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:1;overflow:hidden}
+.ring-stack{position:relative;width:min(88vmin,720px);aspect-ratio:1;display:grid;place-items:center;opacity:0;transform:scale(.94);transition:opacity 1.6s var(--e) .3s,transform 1.6s var(--e) .3s;transform-style:preserve-3d;will-change:transform;pointer-events:none}
 body.loaded .ring-stack{opacity:1;transform:scale(1)}
+@media (max-width: 768px) {
+  .hero { min-height: 100svh; padding: 4rem 0 2rem; }
+  .ring-stack { width: min(86vw, 76vmin, 480px); }
+}
+@media (max-width: 480px) {
+  .ring-stack { width: min(92vw, 82vmin, 360px); }
+}
 .ring-glow{position:absolute;inset:6%;border-radius:50%;
   background:radial-gradient(circle,rgba(255,200,140,.30),rgba(224,90,95,.10) 45%,transparent 68%);
-  animation:breathe 9s ease-in-out infinite}
+  animation:breathe 9s ease-in-out infinite;pointer-events:none}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.05);opacity:1}}
-.ring{position:absolute;inset:0;width:100%;height:100%}
+.ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ring.ra{animation:spin 150s linear infinite}
 .ring.rb{animation:spin 90s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-#fxHero{position:absolute;inset:0;width:100%;height:100%}
-/* rising warmth */
-.heat{position:absolute;inset:-12% 0;pointer-events:none;opacity:.6;filter:blur(10px);
-  background:linear-gradient(180deg,transparent 30%,rgba(255,190,120,.10) 55%,rgba(224,100,90,.07) 72%,transparent 88%);
-  animation:heatRise 11s linear infinite}
-@keyframes heatRise{0%{transform:translateY(7%)}100%{transform:translateY(-9%)}}
-.shaft{position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 40%,rgba(255,200,130,.09) 50%,transparent 60%),linear-gradient(75deg,transparent 55%,rgba(250,150,120,.06) 62%,transparent 70%);animation:shaftDrift 16s ease-in-out infinite alternate}
+#fxHero{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shaft{position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 40%,rgba(255,200,130,.09) 50%,transparent 60%),linear-gradient(75deg,transparent 55%,rgba(250,150,120,.06) 62%,transparent 70%);animation:shaftDrift 16s ease-in-out infinite alternate;pointer-events:none}
 @keyframes shaftDrift{to{transform:translateX(4%) rotate(1.5deg)}}
+
 .hero-inner{position:relative;z-index:5;text-align:center;max-width:920px;padding:0 5vw;will-change:transform}
 .hr{opacity:0;transform:translateY(24px);filter:blur(10px);
   transition:opacity 1.1s var(--e) var(--hd,0s),transform 1.1s var(--e) var(--hd,0s),filter 1.1s var(--e) var(--hd,0s)}
@@ -508,7 +511,7 @@ footer{border-top:1px solid var(--line);background:#f8f3ea}
 /* ============ MISC ============ */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  [data-reveal],.split .wi,.ch,.hr,.ring-stack,#nav,.hero-name{opacity:1!important;transform:none!important;filter:none!important}
+  [data-reveal],.split .wi,.ch,.hr,#nav,.hero-name{opacity:1!important;transform:none!important;filter:none!important}
   .hero-rule{width:min(320px,60%)!important}
 }
 </style>
@@ -596,14 +599,13 @@ footer{border-top:1px solid var(--line);background:#f8f3ea}
         <circle cx="310" cy="310" r="196" stroke="rgba(70,40,35,.14)" stroke-dasharray="2 9" stroke-width="1"/>
       </svg>
       <canvas id="fxHero"></canvas>
-      <div class="heat"></div>
       <div class="shaft"></div>
     </div>
   </div>
 
   <div class="hero-inner" data-plx="0.06">
     <p class="hero-eyebrow hr" style="--hd:.85s"><b>日の呼吸</b> · ARCHITECT OF INTELLIGENT SYSTEMS</p>
-    <h1 class="hero-name" id="heroName">VISWANTH</h1>
+    <h1 class="hero-name" id="heroName">VISWANTH KANTHAPANDIYAN</h1>
     <div class="hero-rule"></div>
     <p class="hero-sub hr" style="--hd:1.05s">AI / ML ENGINEER <span>•</span> SOFTWARE DEVELOPER <span>•</span> CREATIVE TECHNOLOGIST</p>
     <p class="hero-statement hr" style="--hd:1.2s">Building intelligent systems beyond the ordinary.</p>
@@ -1143,165 +1145,130 @@ function drawDust(t) {
   }
   ctx.globalAlpha = 1;
 }
-sizeCanvas();
-let dustDrawn = reduced;
-
-/* ================= HERO — CIRCULAR FLAME RING · LIGHT EDITION ================= */
+/* ================= HERO LIGHTNING — CRIMSON EDITION ================= */
 const heroBg = $('.hero-bg'), ringGlow = $('.ring-glow');
-const hcv = $('#fxHero'), hx = hcv.getContext('2d');
+const hcv = $('#fxHero'), hx = hcv ? hcv.getContext('2d') : null;
 let hW = 0, hH = 0, hR = 0, hcx = 0, hcy = 0;
-let sweeps = [], licks = [], embers = [];
-let nextSweep = 1400, nextLick = 600, tNow = 0, lastT = 0, heroVis = true;
+let bolts = [], nextFlash = 1100, nextCrk = 500, tNow = 0, heroVis = true;
 
-new IntersectionObserver(es => es.forEach(e => heroVis = e.isIntersecting), { threshold: 0 })
-  .observe(heroBg);
+if (heroBg) {
+  new IntersectionObserver(es => es.forEach(e => heroVis = e.isIntersecting), { threshold: 0 })
+    .observe(heroBg);
+}
 
 function sizeHero() {
+  if (!heroBg || !hcv) return;
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  hW = heroBg.clientWidth; hH = heroBg.clientHeight;
+  hW = heroBg.clientWidth || innerWidth;
+  hH = heroBg.clientHeight || innerHeight;
   hcv.width = hW * dpr; hcv.height = hH * dpr;
   hx.setTransform(dpr, 0, 0, dpr, 0, 0);
   hcx = hW / 2; hcy = hH / 2;
   const rs = $('#portalStack');
-  if (rs) { const b = rs.getBoundingClientRect(); hR = Math.max(b.width / 2 * 0.97, 60); }
+  if (rs) { const b = rs.getBoundingClientRect(); hR = Math.max(b.width / 2 * 0.97, 40); }
 }
 
-/* flame arcs travelling the ring — amber head → crimson tail, drawn as pigment */
-function spawnSweep() {
-  sweeps.push({
-    ang: Math.random() * TAU,
-    dir: Math.random() < .5 ? -1 : 1,
-    spd: .0009 + Math.random() * .0007,
-    len: 1.0 + Math.random() * 1.2,
-    born: tNow, dur: 2600 + Math.random() * 1600,
-    amp: .85 + Math.random() * .15,
-    seed: Math.random() * 10
-  });
-  if (ringGlow && ringGlow.animate) ringGlow.animate([{opacity:1},{opacity:.6},{opacity:1}], {duration:900, easing:'ease-out'});
+function ringPt(a) {
+  const rr = hR * (0.96 + Math.random() * 0.08);
+  return [hcx + Math.cos(a) * rr, hcy + Math.sin(a) * rr];
 }
-function drawSweep(s, t) {
-  const age = t - s.born, life = 1 - age / s.dur;
-  if (life <= 0) return false;
-  const head = s.ang + s.dir * s.spd * age;
-  const trail = s.len * Math.min(1, age / 600 + .2);
-  const amp = s.amp * Math.pow(life, .9);
-  const SEG = 24;
-  for (let i = 0; i < SEG; i++) {
-    const f0 = i / SEG;
-    const a0 = head - s.dir * trail * f0;
-    const a1 = head - s.dir * trail * ((i + 1) / SEG);
-    const tt = f0;
-    const flick = .75 + .25 * Math.sin(t * .02 + i * 1.7 + s.seed);
-    const a = amp * Math.pow(1 - tt, 1.7) * flick;
-    if (a < .015) continue;
-    /* gold-amber head → deep crimson tail */
-    let r, g, b;
-    if (tt < .45) { const k = tt / .45; r = 224 + 26 * k; g = 130 - 98 * k; b = 66 - 2 * k; }
-    else { r = 168; g = 32; b = 64; }
-    hx.lineWidth = (1 - f0) * 3 + .5;
-    hx.strokeStyle = `rgba(${r|0},${g|0},${b|0},${Math.min(a, .95).toFixed(3)})`;
-    hx.beginPath(); hx.arc(hcx, hcy, hR, Math.min(a0, a1), Math.max(a0, a1)); hx.stroke();
+
+function boltPts(x1, y1, x2, y2, disp) {
+  const pts = [[x1, y1]];
+  (function seg(ax, ay, bx, by, d) {
+    if (d < 3) { pts.push([bx, by]); return; }
+    const mx2 = (ax + bx) / 2, my2 = (ay + by) / 2;
+    const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1;
+    const o = (Math.random() - .5) * 2 * d;
+    const px = mx2 + (-dy / L) * o, py = my2 + (dx / L) * o;
+    seg(ax, ay, px, py, d * .5); seg(px, py, bx, by, d * .5);
+  })(x1, y1, x2, y2, disp);
+  return pts;
+}
+
+function spawnFlash() {
+  const a1 = Math.random() * 6.2832;
+  const a2 = a1 + (0.9 + Math.random() * 1.6) * (Math.random() < .5 ? -1 : 1);
+  const p1 = ringPt(a1), p2 = ringPt(a2);
+  const pts = boltPts(p1[0], p1[1], p2[0], p2[1], hR * .16);
+  const br = [];
+  const nb = 1 + (Math.random() * 2 | 0);
+  for (let i = 0; i < nb; i++) {
+    const j = pts[(Math.random() * pts.length) | 0];
+    if (!j) continue;
+    const ang = Math.atan2(j[1] - hcy, j[0] - hcx) + (Math.random() < .5 ? 1 : -1) * (.4 + Math.random() * .5);
+    const L = hR * (.15 + Math.random() * .22);
+    br.push(boltPts(j[0], j[1], j[0] + Math.cos(ang) * L, j[1] + Math.sin(ang) * L, hR * .06));
   }
-  /* hot head with a warm halo */
-  hx.save();
-  hx.shadowColor = 'rgba(230,150,70,.8)'; hx.shadowBlur = 14;
-  hx.lineWidth = 2.4;
-  hx.strokeStyle = `rgba(178,32,63,${(amp * .95).toFixed(3)})`;
-  hx.beginPath(); hx.arc(hcx, hcy, hR, head - s.dir * .16, head); hx.stroke();
-  hx.restore();
-  /* embers shed from the head */
-  if (embers.length < 110 && Math.random() < .5) {
-    const px = hcx + Math.cos(head) * hR, py = hcy + Math.sin(head) * hR;
-    embers.push({ x: px + (Math.random() - .5) * 6, y: py + (Math.random() - .5) * 6,
-      vx: (Math.random() - .5) * .5, vy: -(.3 + Math.random() * .9),
-      life: 1, dec: .02 + Math.random() * .03, r: .6 + Math.random() * 1.6,
-      c: Math.random() < .55 ? '196,124,52' : '168,32,63' });
+  bolts.push({ pts, br, born: tNow, dur: 420 + Math.random() * 380, amp: .5 + Math.random() * .28, seed: Math.random() * 10 });
+  if (ringGlow && ringGlow.animate) ringGlow.animate([{ opacity: 1 }, { opacity: .45 }], { duration: 650, easing: 'ease-out' });
+  if (fine && !reduced && hcv) {
+    const rb = hcv.getBoundingClientRect();
+    burst(rb.left + p1[0], rb.top + p1[1], 4);
+    burst(rb.left + p2[0], rb.top + p2[1], 3);
   }
-  return true;
 }
 
-/* small flame licks on the ring */
-function spawnLick() {
-  const a = Math.random() * TAU, rr = hR * (.9 + Math.random() * .12);
-  licks.push({ x: hcx + Math.cos(a) * rr, y: hcy + Math.sin(a) * rr,
-    born: tNow, dur: 480 + Math.random() * 380, h: 14 + Math.random() * 26,
-    ph: Math.random() * 10, amp: .5 + Math.random() * .4 });
-}
-function drawLick(l, t) {
-  const age = t - l.born, life = 1 - age / l.dur;
-  if (life <= 0) return false;
-  const p = age / l.dur;
-  const env = Math.sin(p * Math.PI);
-  const sway = Math.sin(t * .012 + l.ph) * 3;
-  const a = l.amp * env * .8;
-  const h = l.h * (.6 + .4 * env);
-  const rise = p * 10;
-  const x = l.x, y = l.y - rise * .4;
-  /* outer flame — deep crimson */
-  hx.beginPath();
-  hx.moveTo(x - 4, y);
-  hx.bezierCurveTo(x - 5 + sway, y - h * .45, x + sway * 1.4, y - h * .75, x + sway * 1.2, y - h);
-  hx.bezierCurveTo(x + 2 + sway, y - h * .6, x + 4 + sway * .6, y - h * .3, x + 4, y);
-  hx.closePath();
-  hx.fillStyle = `rgba(150,20,48,${(a * .6).toFixed(3)})`; hx.fill();
-  /* inner — amber */
-  hx.beginPath();
-  hx.moveTo(x - 2.2, y);
-  hx.bezierCurveTo(x - 2.6 + sway, y - h * .32, x + sway, y - h * .55, x + sway, y - h * .72);
-  hx.bezierCurveTo(x + 1.4 + sway * .6, y - h * .45, x + 2.2 + sway * .4, y - h * .2, x + 2.2, y);
-  hx.closePath();
-  hx.fillStyle = `rgba(214,122,58,${(a * .7).toFixed(3)})`; hx.fill();
-  /* core — pale gold */
-  hx.beginPath();
-  hx.ellipse(x + sway * .5, y - h * .22, 1.1, 2.6 + Math.sin(t * .02 + x) * .6, 0, 0, TAU);
-  hx.fillStyle = `rgba(242,208,148,${(a * .85).toFixed(3)})`; hx.fill();
-  return true;
+function spawnCrk() {
+  const ang = Math.random() * 6.2832, rr = hR * (.35 + Math.random() * .75);
+  const x = hcx + Math.cos(ang) * rr, y = hcy + Math.sin(ang) * rr * .9;
+  const ang2 = ang + Math.PI * (Math.random() - .5);
+  const L = 26 + Math.random() * 60;
+  bolts.push({ pts: boltPts(x, y, x + Math.cos(ang2) * L, y + Math.sin(ang2) * L, 10), br: [],
+    born: tNow, dur: 130 + Math.random() * 160, amp: .1 + Math.random() * .11, seed: Math.random() * 10 });
 }
 
-/* hidden sun at the core — a warm wash, not a glow */
-function drawCore(t) {
-  const pulse = .75 + .25 * Math.sin(t * .0008);
-  const g = hx.createRadialGradient(hcx, hcy, 0, hcx, hcy, hR * .75);
-  g.addColorStop(0, `rgba(255,175,95,${(.20 * pulse).toFixed(3)})`);
-  g.addColorStop(.4, `rgba(220,90,90,${(.09 * pulse).toFixed(3)})`);
-  g.addColorStop(1, 'rgba(220,90,90,0)');
-  hx.fillStyle = g;
-  hx.beginPath(); hx.arc(hcx, hcy, hR * .75, 0, TAU); hx.fill();
-}
-
-function drawEmbers(f) {
-  embers = embers.filter(e => {
-    e.life -= e.dec * f;
-    if (e.life <= 0) return false;
-    e.x += e.vx * f + Math.sin(tNow * .002 + e.y * .02) * .15 * f;
-    e.y += e.vy * f;
-    hx.fillStyle = `rgba(${e.c},${(e.life * .8).toFixed(3)})`;
-    hx.beginPath(); hx.arc(e.x, e.y, e.r, 0, TAU); hx.fill();
-    return true;
-  });
+function strokePts(pts) {
+  if (!pts || !pts.length || !hx) return;
+  hx.beginPath(); hx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) hx.lineTo(pts[i][0], pts[i][1]);
+  hx.stroke();
 }
 
 function drawHero(t) {
+  if (!hx) return;
   hx.clearRect(0, 0, hW, hH);
-  const dt = clamp(t - (lastT || t), 1, 50);
-  lastT = t; tNow = t;
-  if (t > nextSweep) { spawnSweep(); nextSweep = t + 3200 + Math.random() * 2800; }
-  if (t > nextLick) { spawnLick(); if (Math.random() < .4) spawnLick(); nextLick = t + 500 + Math.random() * 900; }
-  hx.lineCap = 'round'; hx.lineJoin = 'round';
-  drawCore(t);
-  sweeps = sweeps.filter(s => drawSweep(s, t));
-  licks = licks.filter(l => drawLick(l, t));
-  drawEmbers(dt / 16.7);
+  tNow = t;
+  if (t > nextFlash) { spawnFlash(); nextFlash = t + 1800 + Math.random() * 2600; }
+  if (t > nextCrk) { spawnCrk(); nextCrk = t + 420 + Math.random() * 1100; }
+  hx.globalCompositeOperation = 'lighter';
+  hx.lineJoin = 'round'; hx.lineCap = 'round';
+  bolts = bolts.filter(b => {
+    const life = 1 - (t - b.born) / b.dur;
+    if (life <= 0) return false;
+    const a = b.amp * Math.pow(life, 1.5) * (0.55 + 0.45 * Math.sin(life * 45 + b.seed));
+    if (a <= 0.01) return true;
+    /* Outer Crimson Glow */
+    hx.shadowColor = 'rgba(230,40,80,.85)'; hx.shadowBlur = 18;
+    hx.lineWidth = 4.5;
+    hx.strokeStyle = `rgba(180,25,55,${(a * .35).toFixed(3)})`;
+    strokePts(b.pts);
+    /* Core Scarlet/White Highlight */
+    hx.shadowBlur = 0;
+    hx.lineWidth = 1.3;
+    hx.strokeStyle = `rgba(255,240,243,${a.toFixed(3)})`;
+    strokePts(b.pts);
+    /* Branch Bolts */
+    hx.lineWidth = .8;
+    hx.strokeStyle = `rgba(255,100,135,${(a * .7).toFixed(3)})`;
+    for (const bp of b.br) strokePts(bp);
+    return true;
+  });
+  hx.globalCompositeOperation = 'source-over';
 }
+
 function drawHeroStatic() {
+  if (!hx) return;
   sizeHero();
-  drawCore(0);
-  hx.lineCap = 'round';
-  hx.lineWidth = 2; hx.strokeStyle = 'rgba(168,32,63,.28)';
-  hx.beginPath(); hx.arc(hcx, hcy, hR, .6, 2.4); hx.stroke();
-  hx.lineWidth = 1; hx.strokeStyle = 'rgba(196,124,52,.25)';
-  hx.beginPath(); hx.arc(hcx, hcy, hR, 3.5, 5.2); hx.stroke();
+  const p1 = ringPt(0.6), p2 = ringPt(2.6);
+  const pts = boltPts(p1[0], p1[1], p2[0], p2[1], hR * .16);
+  hx.globalCompositeOperation = 'lighter';
+  hx.lineJoin = 'round'; hx.lineCap = 'round';
+  hx.lineWidth = 1.3; hx.strokeStyle = 'rgba(255,220,228,.14)'; strokePts(pts);
+  hx.globalCompositeOperation = 'source-over';
 }
+
+
 
 /* ================= EMBER SPARKS around interactive elements ================= */
 const scv = $('#sparks'), sx2 = scv.getContext('2d');
@@ -1493,7 +1460,7 @@ function loop(t) {
       const mid = o.top + o.h / 2 - (sc + innerHeight / 2);
       o.el.style.transform = `translate3d(0,${(mid * o.f).toFixed(2)}px,0)`;
     }
-    if (pStack) {
+    if (pStack && heroVis) {
       const mid = pTop + pH / 2 - (sc + innerHeight / 2);
       pStack.style.transform =
         `translate3d(0,${(mid * -0.07).toFixed(2)}px,0) rotateX(${(-tX).toFixed(2)}deg) rotateY(${tY.toFixed(2)}deg)`;

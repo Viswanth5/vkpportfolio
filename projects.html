@@ -341,8 +341,21 @@
     .m-theme-btn:hover { border-color: var(--crim); color: var(--crim); }
 
     /* Pages: Projects Page Specific Light Overrides */
+    .au {
+      display: inline-block;
+      background: linear-gradient(100deg,#e8667f 0%,#c02747 55%,#8f1233 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+    .split .wi { display: inline-block; transform: translateY(118%); transition: transform .95s var(--e); }
+    .split.in .wi { transform: none; }
+
     [data-theme="light"] .page-title {
       background: linear-gradient(180deg,#2e211e 18%,#5c4b44);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    [data-theme="light"] .au {
+      background: linear-gradient(100deg,#b3244a 0%,#800f2f 55%,#620b24 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     [data-theme="light"] .page-eyebrow { color: var(--scar); }
@@ -491,7 +504,7 @@
     <div class="wrap">
       <header class="page-head">
         <div class="page-eyebrow"><span class="jp font-j">任務</span> <i data-lucide="folder-git-2"></i> MISSION FILES ARCHIVE</div>
-        <h1 class="page-title">ALL DECLASSIFIED PROJECTS</h1>
+        <h1 class="page-title split">ALL DECLASSIFIED <span class="au">PROJECTS</span></h1>
         <p class="page-desc">Explore complete architecture specifications, source repositories, live deployments, and case studies for my AI/ML applications and high-performance software systems.</p>
       </header>
 
@@ -1020,7 +1033,38 @@
         });
       });
     }
-    initThemeSystem();
+    /* ================= SPLIT TEXT REVEAL ================= */
+    const splitObs = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); splitObs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.split').forEach(el => {
+      const processNode = (node, parent) => {
+        if (node.nodeType === 3) {
+          const words = node.textContent.split(/(\s+)/);
+          words.forEach(w => {
+            if (w.trim()) {
+              const span = document.createElement('span'); span.className = 'w';
+              const inner = document.createElement('span'); inner.className = 'wi'; inner.textContent = w;
+              span.appendChild(inner); parent.appendChild(span);
+            } else {
+              parent.appendChild(document.createTextNode(w));
+            }
+          });
+        } else if (node.nodeType === 1) {
+          const clone = node.cloneNode(false);
+          [...node.childNodes].forEach(child => processNode(child, clone));
+          parent.appendChild(clone);
+        }
+      };
+
+      const frag = document.createDocumentFragment();
+      [...el.childNodes].forEach(node => processNode(node, frag));
+      el.innerHTML = '';
+      el.appendChild(frag);
+      el.querySelectorAll('.wi').forEach((w, i) => { w.style.transitionDelay = (i * 45) + 'ms'; });
+      splitObs.observe(el);
+    });
 
     // Initial Render
     renderCards();
