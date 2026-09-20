@@ -191,26 +191,26 @@ body.loaded #cglow{opacity:1}
 .ld-foot{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.3em;color:#4a3038}
 
 /* ============ NAV ============ */
-#nav{position:fixed;top:18px;left:50%;transform:translate(-50%,-18px);z-index:40;width:min(960px,94%);height:58px;
-  display:flex;align-items:center;justify-content:space-between;padding:0 1.4rem;border-radius:999px;
-  border:1px solid var(--line);background:rgba(16,7,10,.42);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
-  box-shadow:0 14px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,230,220,.045);
+#nav{position:fixed;top:18px;left:50%;transform:translate(-50%,-18px);z-index:40;width:min(1040px,95%);height:58px;
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:0 1.2rem;border-radius:999px;
+  border:1px solid var(--line);background:rgba(16,7,10,.55);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+  box-shadow:0 14px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,230,220,.05);
   opacity:0;transition:opacity 1s var(--e) .5s,transform 1s var(--e) .5s,background .5s,border-color .5s}
 body.loaded #nav{opacity:1;transform:translate(-50%,0)}
 #nav.scrolled{background:rgba(12,5,7,.72);border-color:rgba(226,170,160,.2)}
-.brand{display:flex;align-items:baseline;gap:4px}
+.brand{display:flex;align-items:baseline;gap:4px;flex-shrink:0}
 .b-v{font-family:var(--fd);font-weight:700;font-size:1.35rem;background:linear-gradient(180deg,#f9f2e8,#c2a89e);-webkit-background-clip:text;background-clip:text;color:transparent}
 .b-dot{width:4px;height:4px;border-radius:50%;background:var(--scar);box-shadow:0 0 8px var(--scar)}
-.nav-links{display:flex;gap:.15rem}
-.nav-links a{position:relative;font-family:var(--fm);font-size:10.5px;letter-spacing:.18em;color:var(--ink3);padding:.6rem .85rem;border-radius:999px;transition:color .35s}
+.nav-links{position:relative;display:flex;gap:.1rem}
+.nav-links a{position:relative;font-family:var(--fm);font-size:10px;letter-spacing:.14em;color:var(--ink3);padding:.5rem .65rem;border-radius:999px;white-space:nowrap;transition:color .35s}
 .nav-links a:hover{color:var(--champ)}
 .nav-links a.active{color:var(--champ)}
-.nav-links a::after{content:"";position:absolute;left:50%;bottom:1px;width:3px;height:3px;background:var(--scar);transform:translateX(-50%) rotate(45deg) scale(0);transition:transform .35s var(--e)}
-.nav-links a.active::after{transform:translateX(-50%) rotate(45deg) scale(1)}
-.nav-status{display:flex;align-items:center;gap:.55rem;font-size:9px;letter-spacing:.26em;color:var(--ink3)}
-.nav-status b{width:5px;height:5px;border-radius:50%;background:var(--scar);box-shadow:0 0 8px var(--scar);animation:pulse 2.4s ease-in-out infinite}
+.nav-dot-indicator{position:absolute;bottom:3px;width:4px;height:4px;background:var(--scar);border-radius:1px;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 8px var(--scar);pointer-events:none;transition:left .35s var(--e),opacity .3s var(--e);z-index:2}
+[data-theme="light"] .nav-dot-indicator{background:var(--crim);box-shadow:0 0 8px var(--crim)}
+.nav-status{display:inline-flex;align-items:center;gap:.55rem;padding:.38rem .85rem;border-radius:999px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#4ade80;font-family:var(--fm);font-size:9.5px;font-weight:600;letter-spacing:.16em;white-space:nowrap;flex-shrink:0;box-shadow:0 0 16px rgba(34,197,94,.15);transition:all .35s var(--e)}
+.nav-status b{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e,0 0 14px rgba(34,197,94,.7);animation:pulse 2s ease-in-out infinite;flex-shrink:0}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-#menuBtn{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;place-items:center;color:var(--ink2)}
+#menuBtn{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;place-items:center;color:var(--ink2);flex-shrink:0}
 #menuBtn svg{width:16px;height:16px}
 @media (max-width:880px){.nav-links,.nav-status{display:none}#menuBtn{display:grid}}
 
@@ -404,11 +404,10 @@ body.loaded .hero-rule{width:min(320px,60%)}
   margin-bottom:clamp(5.5rem,11vh,9rem);cursor:pointer;outline:none;
   transition:opacity .9s var(--e) var(--d,0s),transform .9s var(--e) var(--d,0s),filter .9s var(--e) var(--d,0s)}
 .project:focus-visible .p-media{border-color:rgba(200,50,80,.55)}
-.p-num{position:absolute;top:-3.2rem;z-index:0;font-family:var(--fd);font-weight:700;font-size:clamp(5rem,9vw,8rem);line-height:1;
-  color:transparent;-webkit-text-stroke:1px rgba(226,150,140,.13);pointer-events:none;user-select:none;transition:-webkit-text-stroke-color .6s}
-.project:not(.rev) .p-num{right:-.02em}
-.project.rev .p-num{left:-.02em}
-.project:hover .p-num{-webkit-text-stroke-color:rgba(224,80,110,.35)}
+.p-num{position:absolute;top:-2.4rem;right:0;left:auto;z-index:0;font-family:var(--fd);font-weight:800;font-size:clamp(3.8rem,6.5vw,5.5rem);line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(226,150,140,.18);pointer-events:none;user-select:none;opacity:0.35;transition:all .5s var(--e)}
+.project.rev .p-num{right:0;left:auto}
+.project:hover .p-num{-webkit-text-stroke-color:rgba(224,80,110,.5);opacity:0.65}
 .p-media{position:relative;z-index:1;grid-column:1/8;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0d0507;transition:border-color .5s,box-shadow .6s var(--e)}
 .project.rev .p-media{grid-column:6/13;order:2}
 .project:hover .p-media{border-color:rgba(200,50,80,.38);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 46px rgba(128,15,47,.16)}
@@ -437,6 +436,8 @@ body.loaded .hero-rule{width:min(320px,60%)}
 .p-status b{width:5px;height:5px;border-radius:50%;background:var(--scar);box-shadow:0 0 8px var(--scar);animation:pulse 2.2s infinite}
 .project:hover .p-status{border-color:rgba(200,50,80,.48)}
 .p-body{position:relative;z-index:2;grid-column:8/13;transition:transform .6s var(--e)}
+.p-body>*{position:relative;z-index:2}
+.p-body .p-num{z-index:0}
 .project.rev .p-body{grid-column:1/6;order:1}
 .project:hover .p-body{transform:translateY(-8px)}
 .p-tag{font-size:9.5px;letter-spacing:.32em;color:var(--scar)}
@@ -461,7 +462,7 @@ body.loaded .hero-rule{width:min(320px,60%)}
   .project{grid-template-columns:1fr}
   .p-media,.project.rev .p-media{grid-column:1/-1;order:1}
   .p-body,.project.rev .p-body{grid-column:1/-1;order:2}
-  .p-num{top:-2.4rem;font-size:4.2rem}
+  .p-num{top:-1.2rem;font-size:3.8rem}
 }
 
 /* ============ ACHIEVEMENTS ============ */
@@ -504,12 +505,12 @@ body.loaded .hero-rule{width:min(320px,60%)}
 .j-item:last-child{margin-bottom:1rem}
 .j-node{position:absolute;left:50%;top:2.1rem;transform:translateX(-50%) rotate(45deg);width:13px;height:13px;border:1px solid var(--line2);background:var(--bg);transition:.7s var(--e)}
 .j-item.lit .j-node{border-color:#d84060;background:rgba(128,15,47,.3);box-shadow:0 0 0 5px rgba(128,15,47,.11),0 0 20px rgba(255,140,90,.5)}
-.j-year{position:absolute;top:-2.6rem;z-index:0;font-family:var(--fd);font-weight:700;font-size:clamp(4.2rem,8vw,6.8rem);line-height:1;
-  color:transparent;-webkit-text-stroke:1px rgba(226,150,140,.09);transition:-webkit-text-stroke-color .8s;will-change:transform;pointer-events:none}
-.j-item.side-l .j-year{left:0}
-.j-item.side-r .j-year{right:0}
-.j-item.lit .j-year{-webkit-text-stroke-color:rgba(224,80,110,.24)}
-.j-card{position:relative;z-index:1;max-width:400px}
+.j-year{position:absolute;top:-2.2rem;z-index:0;font-family:var(--fd);font-weight:700;font-size:clamp(3.8rem,6.5vw,5.5rem);line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(226,150,140,.12);transition:-webkit-text-stroke-color .8s;will-change:transform;pointer-events:none;opacity:0.4}
+.j-item.side-l .j-year{right:0;left:auto}
+.j-item.side-r .j-year{left:0;right:auto}
+.j-item.lit .j-year{-webkit-text-stroke-color:rgba(224,80,110,.35);opacity:0.75}
+.j-card{position:relative;z-index:2;max-width:440px}
 .j-item.side-l .j-card{grid-column:1;justify-self:end;text-align:right}
 .j-item.side-r .j-card{grid-column:2;justify-self:start}
 .j-phase{font-size:9.5px;letter-spacing:.34em;color:var(--scar)}
@@ -694,8 +695,8 @@ footer{border-top:1px solid var(--line)}
 [data-theme="light"] .nav-links a { color: var(--ink3); }
 [data-theme="light"] .nav-links a:hover, [data-theme="light"] .nav-links a.active { color: var(--ink); }
 [data-theme="light"] .nav-links a::after { background: var(--crim); }
-[data-theme="light"] .nav-status { color: var(--ink3); }
-[data-theme="light"] .nav-status b { background: var(--scar); box-shadow: 0 0 6px rgba(192,39,71,.6); }
+[data-theme="light"] .nav-status { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.35); color: #047857; box-shadow: 0 0 12px rgba(16,185,129,.15); }
+[data-theme="light"] .nav-status b { background: #10b981; box-shadow: 0 0 8px #10b981; }
 [data-theme="light"] #menuBtn { border-color: var(--line); color: var(--ink2); }
 
 [data-theme="light"] #mmenu {
@@ -736,8 +737,168 @@ footer{border-top:1px solid var(--line)}
 .m-theme-btn:hover { border-color: var(--crim); color: var(--crim); }
 .m-theme-btn:active { transform: scale(0.96); }
 
-/* ============ KATANA SLASH CINEMATIC THEME TRANSITION ============ */
-.katana-overlay {
+/* ============ ENHANCED EDUCATION CARDS ============ */
+.edu-standalone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.8rem;
+  margin-top: 2.5rem;
+}
+
+.edu-main-card {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  padding: 2.2rem 1.8rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.4s var(--e), border-color 0.4s var(--e), box-shadow 0.4s var(--e);
+}
+
+.edu-main-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(226, 170, 160, 0.3);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.edu-card-top {
+  margin-bottom: 1.2rem;
+}
+
+.edu-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.edu-date-badge {
+  font-family: var(--fm);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.edu-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fm);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.edu-pill-tag.tag-current {
+  background: rgba(212, 162, 78, 0.15);
+  border: 1px solid rgba(212, 162, 78, 0.35);
+  color: var(--champ);
+}
+
+.edu-pill-tag.tag-postgrad {
+  background: rgba(192, 39, 71, 0.18);
+  border: 1px solid rgba(192, 39, 71, 0.4);
+  color: var(--scar);
+  box-shadow: 0 0 12px rgba(192, 39, 71, 0.15);
+}
+
+.edu-pill-tag.tag-school {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  color: var(--ink3);
+}
+
+.edu-title {
+  font-family: var(--fd);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.edu-inst {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--scar);
+  margin-bottom: 1.1rem;
+}
+
+.edu-desc {
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--ink2);
+  margin-bottom: 1.4rem;
+}
+
+.edu-card-bottom {
+  margin-top: auto;
+}
+
+.edu-highlight-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font-family: var(--fm);
+  font-size: 11px;
+  font-weight: 500;
+  width: 100%;
+  margin-bottom: 1.1rem;
+}
+
+.edu-highlight-box.box-gold {
+  background: rgba(128, 15, 47, 0.18);
+  color: var(--champ);
+}
+
+.edu-highlight-box.box-scarlet {
+  background: rgba(212, 162, 78, 0.12);
+  color: var(--gold);
+}
+
+.edu-highlight-box.box-school {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink2);
+}
+
+.edu-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.edu-tag-item {
+  font-family: var(--fm);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--ink3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  background: rgba(255, 255, 255, 0.02);
+  white-space: nowrap;
+}
+
+/* ============ HINODE & NICHIBETSU ULTRA-LUXURY THEME TRANSITION ============ */
+.lux-theme-transition {
   position: fixed;
   inset: 0;
   z-index: 99999;
@@ -746,210 +907,129 @@ footer{border-top:1px solid var(--line)}
   opacity: 0;
   visibility: hidden;
   contain: strict;
+  will-change: opacity;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
 }
 
-.katana-overlay.active {
+.lux-theme-transition.lux-active {
   opacity: 1;
   visibility: visible;
 }
 
-.katana-sword {
+/* Layered Silk Parallax Veils */
+.lux-veil {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(540px, 86vw);
-  height: 50px;
-  transform-origin: center center;
-  pointer-events: none;
+  inset: -15%;
   opacity: 0;
+  transform-origin: var(--lux-x, 50%) var(--lux-y, 50%);
   will-change: transform, opacity;
 }
 
-.katana-svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 0 14px rgba(220, 60, 90, 0.5));
+/* DARK -> LIGHT (Hinode 日の出 / Sun Awakening) */
+.lux-theme-transition.d2l .lux-veil-bg {
+  background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), #fffdfa 0%, #fdf5e6 35%, rgba(242, 212, 146, 0.75) 65%, transparent 100%);
+  filter: blur(12px);
+}
+.lux-theme-transition.d2l .lux-veil-core {
+  background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), rgba(253, 251, 247, 0.98) 0%, rgba(245, 239, 228, 0.9) 55%, transparent 88%);
+  filter: blur(4px);
 }
 
-.katana-blade-glint {
-  position: absolute;
-  top: 35%;
-  right: 12%;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 15%, rgba(255, 230, 200, 0.9) 45%, transparent 75%);
-  opacity: 0;
-  transform: scale(0);
+/* LIGHT -> DARK (Nichibetsu 日没 / Crimson Twilight) */
+.lux-theme-transition.l2d .lux-veil-bg {
+  background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), #080405 0%, #1a080d 40%, rgba(128, 15, 47, 0.8) 70%, transparent 100%);
+  filter: blur(12px);
+}
+.lux-theme-transition.l2d .lux-veil-core {
+  background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), rgba(8, 4, 5, 0.98) 0%, rgba(13, 5, 8, 0.92) 58%, transparent 88%);
+  filter: blur(4px);
 }
 
-.katana-cut-line {
+/* Anamorphic Glass Refraction Pass */
+.lux-refraction {
   position: absolute;
-  top: 50%;
-  left: -25vw;
-  width: 150vw;
-  height: 3px;
-  transform-origin: center center;
+  top: -60%;
+  left: -60%;
+  width: 220%;
+  height: 220%;
   pointer-events: none;
   opacity: 0;
+  transform: rotate(-20deg) translateY(-85%);
   will-change: transform, opacity;
 }
 
-.katana-overlay.slash-rtl .katana-sword {
-  animation: katanaSlashRtl 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.lux-theme-transition.d2l .lux-refraction {
+  background: linear-gradient(180deg, 
+    transparent 48.8%, 
+    rgba(242, 212, 146, 0.4) 49.5%, 
+    #ffffff 50%, 
+    rgba(232, 160, 90, 0.5) 50.5%, 
+    transparent 51.2%
+  );
+  filter: drop-shadow(0 0 16px rgba(242, 212, 146, 0.7));
 }
 
-.katana-overlay.slash-rtl .katana-cut-line {
-  background: linear-gradient(90deg, transparent 5%, rgba(255, 215, 160, 0.9) 30%, #ffffff 50%, rgba(200, 40, 75, 0.95) 70%, transparent 95%);
-  box-shadow: 0 0 16px rgba(200, 40, 75, 0.85), 0 0 35px rgba(255, 170, 100, 0.65);
-  animation: cutBeamRtl 0.65s cubic-bezier(0.12, 0.9, 0.3, 1) forwards;
+.lux-theme-transition.l2d .lux-refraction {
+  background: linear-gradient(180deg, 
+    transparent 48.8%, 
+    rgba(192, 39, 71, 0.4) 49.5%, 
+    #c02747 50%, 
+    rgba(74, 10, 30, 0.6) 50.5%, 
+    transparent 51.2%
+  );
+  filter: drop-shadow(0 0 16px rgba(192, 39, 71, 0.8));
 }
 
-.katana-overlay.slash-rtl .katana-blade-glint {
-  animation: glintFlash 0.65s ease-out forwards;
+/* Keyframe Animations */
+@keyframes luxVeilBgExpand {
+  0% { opacity: 0; transform: scale(0.12); }
+  35% { opacity: 0.95; }
+  100% { opacity: 1; transform: scale(2.6); }
 }
 
-.katana-overlay.slash-ltr .katana-sword {
-  animation: katanaSlashLtr 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes luxVeilCoreExpand {
+  0% { opacity: 0; transform: scale(0.06); }
+  45% { opacity: 0.98; }
+  100% { opacity: 1; transform: scale(2.2); }
 }
 
-.katana-overlay.slash-ltr .katana-cut-line {
-  background: linear-gradient(90deg, transparent 5%, rgba(255, 240, 200, 0.9) 30%, #ffffff 50%, rgba(180, 25, 55, 0.95) 70%, transparent 95%);
-  box-shadow: 0 0 20px rgba(255, 200, 130, 0.9), 0 0 40px rgba(180, 25, 55, 0.6);
-  animation: cutBeamLtr 0.65s cubic-bezier(0.12, 0.9, 0.3, 1) forwards;
+@keyframes luxRefractionPass {
+  0% { opacity: 0; transform: rotate(-20deg) translateY(-85%); }
+  22% { opacity: 0.9; }
+  78% { opacity: 0.9; }
+  100% { opacity: 0; transform: rotate(-20deg) translateY(85%); }
 }
 
-.katana-overlay.slash-ltr .katana-blade-glint {
-  animation: glintFlash 0.65s ease-out forwards;
+.lux-theme-transition.lux-animating .lux-veil-bg {
+  animation: luxVeilBgExpand 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes katanaSlashRtl {
-  0% {
-    opacity: 0;
-    transform: translate3d(50vw, -45vh, 0) rotate(-35deg) scale(0.85);
-  }
-  15% {
-    opacity: 1;
-    transform: translate3d(20vw, -20vh, 0) rotate(-32deg) scale(1);
-  }
-  32% {
-    opacity: 1;
-    transform: translate3d(-10vw, 8vh, 0) rotate(-38deg) scale(1.05);
-  }
-  48% {
-    opacity: 0.9;
-    transform: translate3d(-55vw, 55vh, 0) rotate(-42deg) scale(1.1);
-  }
-  75% {
-    opacity: 0.3;
-    transform: translate3d(-75vw, 75vh, 0) rotate(-45deg) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(-90vw, 90vh, 0) rotate(-45deg) scale(0.9);
-  }
+.lux-theme-transition.lux-animating .lux-veil-core {
+  animation: luxVeilCoreExpand 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes katanaSlashLtr {
-  0% {
-    opacity: 0;
-    transform: translate3d(-50vw, -45vh, 0) rotate(35deg) scale(0.85) scaleX(-1);
-  }
-  15% {
-    opacity: 1;
-    transform: translate3d(-20vw, -20vh, 0) rotate(32deg) scale(1) scaleX(-1);
-  }
-  32% {
-    opacity: 1;
-    transform: translate3d(10vw, 8vh, 0) rotate(38deg) scale(1.05) scaleX(-1);
-  }
-  48% {
-    opacity: 0.9;
-    transform: translate3d(55vw, 55vh, 0) rotate(42deg) scale(1.1) scaleX(-1);
-  }
-  75% {
-    opacity: 0.3;
-    transform: translate3d(75vw, 75vh, 0) rotate(45deg) scale(1) scaleX(-1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(90vw, 90vh, 0) rotate(45deg) scale(0.9) scaleX(-1);
-  }
+.lux-theme-transition.lux-animating .lux-refraction {
+  animation: luxRefractionPass 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes cutBeamRtl {
-  0% {
-    opacity: 0;
-    transform: translateY(-50%) rotate(-35deg) scaleX(0.1);
-  }
-  24% {
-    opacity: 0.8;
-    transform: translateY(-50%) rotate(-35deg) scaleX(0.6);
-  }
-  32% {
-    opacity: 1;
-    transform: translateY(-50%) rotate(-35deg) scaleX(1);
-    height: 3.5px;
-  }
-  50% {
-    opacity: 0.85;
-    transform: translateY(-50%) rotate(-35deg) scaleX(1.02);
-    height: 2.5px;
-  }
-  75% {
-    opacity: 0.35;
-    transform: translateY(-50%) rotate(-35deg) scaleX(1.04);
-    height: 1.5px;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-50%) rotate(-35deg) scaleX(1.05);
-    height: 0.5px;
-  }
-}
-
-@keyframes cutBeamLtr {
-  0% {
-    opacity: 0;
-    transform: translateY(-50%) rotate(35deg) scaleX(0.1);
-  }
-  24% {
-    opacity: 0.8;
-    transform: translateY(-50%) rotate(35deg) scaleX(0.6);
-  }
-  32% {
-    opacity: 1;
-    transform: translateY(-50%) rotate(35deg) scaleX(1);
-    height: 3.5px;
-  }
-  50% {
-    opacity: 0.85;
-    transform: translateY(-50%) rotate(35deg) scaleX(1.02);
-    height: 2.5px;
-  }
-  75% {
-    opacity: 0.35;
-    transform: translateY(-50%) rotate(35deg) scaleX(1.04);
-    height: 1.5px;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-50%) rotate(35deg) scaleX(1.05);
-    height: 0.5px;
-  }
-}
-
-@keyframes glintFlash {
-  0%, 20% { opacity: 0; transform: scale(0); }
-  28% { opacity: 1; transform: scale(1.6); }
-  45% { opacity: 0.7; transform: scale(1); }
-  65% { opacity: 0; transform: scale(0.3); }
-  100% { opacity: 0; transform: scale(0); }
+/* Native Surface Transitions */
+html.lux-animating-surfaces body,
+html.lux-animating-surfaces #nav,
+html.lux-animating-surfaces .proj-card,
+html.lux-animating-surfaces .achievement-card,
+html.lux-animating-surfaces .card,
+html.lux-animating-surfaces .panel,
+html.lux-animating-surfaces footer,
+html.lux-animating-surfaces button,
+html.lux-animating-surfaces a {
+  transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .katana-overlay { display: none !important; }
+  .lux-theme-transition { display: none !important; }
 }
 
 /* Typography & Section Titles */
@@ -1334,55 +1414,21 @@ footer{border-top:1px solid var(--line)}
 <div class="grain" aria-hidden="true"></div>
 <span class="rail l" aria-hidden="true">VISWANTH — PORTFOLIO</span>
 <span class="rail r" aria-hidden="true"><b>日</b> · MMXXV</span>
-<!-- ======= KATANA SLASH CINEMATIC THEME TRANSITION ======= -->
-<div id="katanaOverlay" class="katana-overlay" aria-hidden="true">
-  <div class="katana-cut-line"></div>
-  <div class="katana-sword">
-    <svg class="katana-svg" viewBox="0 0 540 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Tsuka (Handle / Hilt) -->
-      <rect x="10" y="20" width="120" height="10" rx="3" fill="#14060b" stroke="#3d141e" stroke-width="1.2"/>
-      <!-- Tsuka wrap / diamonds -->
-      <path d="M22 20 L28 25 L22 30 M38 20 L44 25 L38 30 M54 20 L60 25 L54 30 M70 20 L76 25 L70 30 M86 20 L92 25 L86 30 M102 20 L108 25 L102 30 M118 20 L124 25 L118 30" stroke="#800f2f" stroke-width="1.2" fill="none"/>
-      <!-- Kashira (pommel) -->
-      <rect x="8" y="19" width="4" height="12" rx="2" fill="#d4a24e"/>
-      <!-- Tsuba (Guard) -->
-      <ellipse cx="134" cy="25" rx="5" ry="16" fill="#1a0a10" stroke="#d4a24e" stroke-width="1.5"/>
-      <ellipse cx="134" cy="25" rx="2.5" ry="9" fill="#800f2f"/>
-      <!-- Habaki (Blade collar) -->
-      <polygon points="137,21 149,21 148,29 137,29" fill="#d4a24e"/>
-      <!-- Blade (Nagasa) with graceful curve and sharp kissaki -->
-      <path d="M149 22 Q320 20 490 23 Q525 24 538 25 Q515 28 485 28 Q320 29 148 28 Z" fill="url(#bladeGrad)" stroke="rgba(255,255,255,0.85)" stroke-width="0.8"/>
-      <!-- Hamon (temper line) wave -->
-      <path d="M152 26 Q200 24 240 27 T320 25 T400 27 T480 25 Q510 25 532 25" stroke="#ff3355" stroke-width="0.9" fill="none" opacity="0.85" filter="url(#hamonGlow)"/>
-      <!-- Razor sharp cutting edge highlight -->
-      <path d="M150 22.5 Q320 20.5 490 23.5 Q525 24.5 538 25" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
-      <defs>
-        <linearGradient id="bladeGrad" x1="148" y1="21" x2="538" y2="29" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#4a4246"/>
-          <stop offset="25%" stop-color="#d9d5d8"/>
-          <stop offset="50%" stop-color="#ffffff"/>
-          <stop offset="75%" stop-color="#aba3a8"/>
-          <stop offset="100%" stop-color="#f2edf0"/>
-        </linearGradient>
-        <filter id="hamonGlow" x="-10%" y="-50%" width="120%" height="200%">
-          <feGaussianBlur stdDeviation="1.5" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-      </defs>
-    </svg>
-    <div class="katana-blade-glint"></div>
-  </div>
+<!-- ======= HINODE & NICHIBETSU ULTRA-LUXURY THEME TRANSITION ======= -->
+<div id="luxThemeTransition" class="lux-theme-transition" aria-hidden="true">
+  <div class="lux-veil lux-veil-bg"></div>
+  <div class="lux-veil lux-veil-core"></div>
+  <div class="lux-refraction"></div>
 </div>
 
 <!-- ======= NAV ======= -->
 <header id="nav">
   <a class="brand" href="#home" data-nav aria-label="Home"><span class="b-v">VK</span><span class="b-dot"></span></a>
   <nav class="nav-links">
+    <span class="nav-dot-indicator" id="navDot"></span>
     <a href="#home" data-nav class="active">HOME</a>
     <a href="#about" data-nav>ABOUT</a>
+    <a href="#education" data-nav>EDUCATION</a>
     <a href="#skills" data-nav>SKILLS</a>
     <a href="#projects" data-nav>PROJECTS</a>
     <a href="#achievements" data-nav>ACHIEVEMENTS</a>
@@ -1405,11 +1451,12 @@ footer{border-top:1px solid var(--line)}
   <nav>
     <a class="mm-link" style="--i:0" href="#home" data-nav><span>01</span>HOME</a>
     <a class="mm-link" style="--i:1" href="#about" data-nav><span>02</span>ABOUT</a>
-    <a class="mm-link" style="--i:2" href="#skills" data-nav><span>03</span>SKILLS</a>
-    <a class="mm-link" style="--i:3" href="#projects" data-nav><span>04</span>PROJECTS</a>
-    <a class="mm-link" style="--i:4" href="#achievements" data-nav><span>05</span>ACHIEVEMENTS</a>
-    <a class="mm-link" style="--i:5" href="#experience" data-nav><span>06</span>EXPERIENCE</a>
-    <a class="mm-link" style="--i:6" href="#contact" data-nav><span>07</span>CONTACT</a>
+    <a class="mm-link" style="--i:2" href="#education" data-nav><span>03</span>EDUCATION</a>
+    <a class="mm-link" style="--i:3" href="#skills" data-nav><span>04</span>SKILLS</a>
+    <a class="mm-link" style="--i:4" href="#projects" data-nav><span>05</span>PROJECTS</a>
+    <a class="mm-link" style="--i:5" href="#achievements" data-nav><span>06</span>ACHIEVEMENTS</a>
+    <a class="mm-link" style="--i:6" href="#experience" data-nav><span>07</span>EXPERIENCE</a>
+    <a class="mm-link" style="--i:7" href="#contact" data-nav><span>08</span>CONTACT</a>
   </nav>
   <button id="mThemeToggle" class="m-theme-btn mono" aria-label="Toggle theme">
     <span class="tb-icon sun"><i data-lucide="sun"></i></span>
@@ -1499,6 +1546,96 @@ footer{border-top:1px solid var(--line)}
   </div>
 </section>
 
+<!-- ======= EDUCATION ======= -->
+<section id="education" class="section">
+  <div class="wrap">
+    <header class="sec-head" data-reveal><span class="jp">学歴</span><span class="dash"></span><span class="label mono">02 — ACADEMIC DOSSIER</span></header>
+    <h2 class="sec-title split">ACADEMIC <span class="au">JOURNEY</span></h2>
+    <p class="sec-sub mono" data-reveal>SCHOOLING · UNDERGRADUATE DEGREE · POSTGRADUATE / MASTERS</p>
+
+    <div class="edu-standalone-grid" data-reveal>
+      
+      <!-- CARD 1: SCHOOLING -->
+      <div class="edu-main-card">
+        <div class="edu-card-top">
+          <div class="edu-card-meta">
+            <span class="edu-date-badge" style="color:var(--ink3);">2011 – APRIL 2023</span>
+            <span class="edu-pill-tag tag-school">SCHOOLING</span>
+          </div>
+          <h3 class="edu-title">Primary &amp; Higher Secondary</h3>
+          <p class="edu-inst">T.V.S. School, Madurai</p>
+          <p class="edu-desc">
+            Completed schooling in April 2023. Developed early interest in technology, computers, analytical logic and problem solving.
+          </p>
+        </div>
+        <div class="edu-card-bottom">
+          <div class="edu-highlight-box box-school">
+            <i data-lucide="book-open" style="width:14px; height:14px; color:var(--scar); flex-shrink:0;"></i>
+            <span>T.V.S. SCHOOL · <strong style="color:var(--ink); font-weight:600;">MADURAI</strong></span>
+          </div>
+          <ul class="edu-tag-list">
+            <li class="edu-tag-item">T.V.S. SCHOOL</li>
+            <li class="edu-tag-item">MATHEMATICS</li>
+            <li class="edu-tag-item">COMPUTER SCIENCE</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CARD 2: UNDERGRADUATE DEGREE (UG) -->
+      <div class="edu-main-card">
+        <div class="edu-card-top">
+          <div class="edu-card-meta">
+            <span class="edu-date-badge" style="color:var(--gold);">SEPTEMBER 2023 – 2027</span>
+            <span class="edu-pill-tag tag-current">UNDERGRADUATE (UG)</span>
+          </div>
+          <h3 class="edu-title">B.E. Computer Science &amp; Engineering</h3>
+          <p class="edu-inst">Kamaraj College of Engineering &amp; Technology (KCET)</p>
+          <p class="edu-desc">
+            Joined B.E. Computer Science &amp; Engineering in September 2023. Building rigorous foundations across computer science, software engineering, and AI/ML systems.
+          </p>
+        </div>
+        <div class="edu-card-bottom">
+          <div class="edu-highlight-box box-gold">
+            <i data-lucide="award" style="width:14px; height:14px; color:var(--gold); flex-shrink:0;"></i>
+            <span>ACADEMIC CGPA: <strong style="color:var(--champ); font-weight:600;">7.87 / 10</strong></span>
+          </div>
+          <ul class="edu-tag-list">
+            <li class="edu-tag-item">KCET B.E. CSE</li>
+            <li class="edu-tag-item">CGPA 7.87</li>
+            <li class="edu-tag-item">AI / ML FOCUS</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CARD 3: POSTGRADUATE (PG) / MASTERS -->
+      <div class="edu-main-card">
+        <div class="edu-card-top">
+          <div class="edu-card-meta">
+            <span class="edu-date-badge" style="color:var(--scar);">PLANNED · 2027 – 2029</span>
+            <span class="edu-pill-tag tag-postgrad">MASTERS COMING SOON</span>
+          </div>
+          <h3 class="edu-title">Masters (Coming Soon)</h3>
+          <p class="edu-inst">International Postgraduate Study</p>
+          <p class="edu-desc">
+            Masters Coming Soon. Target: M.S. / M.Sc. in AI, Computer Science, Data/Information Systems or related field.
+          </p>
+        </div>
+        <div class="edu-card-bottom">
+          <div class="edu-highlight-box box-scarlet">
+            <i data-lucide="graduation-cap" style="width:14px; height:14px; color:var(--scar); flex-shrink:0;"></i>
+            <span>POSTGRADUATE · <strong style="color:var(--gold); font-weight:600;">MASTERS COMING SOON</strong></span>
+          </div>
+          <ul class="edu-tag-list">
+            <li class="edu-tag-item">MASTERS COMING SOON</li>
+            <li class="edu-tag-item">POSTGRADUATE</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ======= SKILLS ======= -->
 <section id="skills" class="section">
   <div class="wrap">
@@ -1515,7 +1652,7 @@ footer{border-top:1px solid var(--line)}
   <div class="wrap">
     <header class="sec-head" data-reveal><span class="jp">任務</span><span class="dash"></span><span class="label mono">03 — MISSION FILES</span></header>
     <h2 class="sec-title split">SELECTED <span class="au">MISSIONS</span></h2>
-    <p class="sec-sub mono" data-reveal>3 FILES DECLASSIFIED · OPEN ANY FILE FOR THE FULL CASE STUDY</p>
+    <p class="sec-sub mono" data-reveal>4 TOP MISSIONS DECLASSIFIED · OPEN ANY FILE FOR THE FULL CASE STUDY</p>
     <div id="projList"></div>
     <div class="proj-more" data-reveal>
       <a href="projects.html" class="link-btn magnetic" data-mag=".25">EXPLORE MORE PROJECTS <i data-lucide="arrow-right"></i></a>
@@ -1528,19 +1665,19 @@ footer{border-top:1px solid var(--line)}
   <div class="wrap">
     <header class="sec-head" data-reveal><span class="jp">実績</span><span class="dash"></span><span class="label mono">04 — HONORS & CREDENTIALS</span></header>
     <h2 class="sec-title split">KEY <span class="au">ACHIEVEMENTS</span></h2>
-    <p class="sec-sub mono" data-reveal>TOP 3 ACCLAIMS & CREDENTIALS · VERIFIED RECOGNITIONS</p>
+    <p class="sec-sub mono" data-reveal>TOP HONORS, LEADERSHIP &amp; VERIFIED RECOGNITIONS</p>
     
     <div class="ach-grid" id="achHomeGrid">
       <div class="ach-card" data-reveal>
         <div class="ach-head">
           <span class="ach-num">01</span>
-          <span class="ach-badge"><i data-lucide="trophy"></i> HACKATHON WINNER</span>
+          <span class="ach-badge"><i data-lucide="trophy"></i> 🥇 PROBLEM SOLVER</span>
         </div>
-        <h3 class="ach-title">Global AI Hackathon Champion</h3>
-        <div class="ach-org">GOOGLE CLOUD & KAGGLE</div>
-        <p class="ach-desc">Secured 1st place out of 1,200+ global teams by developing an autonomous multimodal AI agent ecosystem with real-time feedback loops.</p>
+        <h3 class="ach-title">Best Real-Life Problem Solver Award</h3>
+        <div class="ach-org">BNI BUSINESS FORUM · 2025</div>
+        <p class="ach-desc">Recognized among ~50 business participants for practical problem identification, strategic business thinking, and solution engineering.</p>
         <div class="ach-foot">
-          <span class="ach-year">YEAR 2026</span>
+          <span class="ach-year">YEAR 2025</span>
           <a href="achievements.html" class="ach-link">VERIFIED <i data-lucide="shield-check"></i></a>
         </div>
       </div>
@@ -1548,13 +1685,13 @@ footer{border-top:1px solid var(--line)}
       <div class="ach-card" data-reveal style="--d:.08s">
         <div class="ach-head">
           <span class="ach-num">02</span>
-          <span class="ach-badge"><i data-lucide="award"></i> SPECIALIZATION</span>
+          <span class="ach-badge"><i data-lucide="award"></i> 🥇 1ST PRIZE HACKATHON</span>
         </div>
-        <h3 class="ach-title">Deep Learning & Generative AI</h3>
-        <div class="ach-org">DEEPLEARNING.AI / STANFORD</div>
-        <p class="ach-desc">Advanced mastery in Transformer Architectures, LLM Fine-Tuning, Diffusion Models, and Multi-Agent Reinforcement Learning.</p>
+        <h3 class="ach-title">Panith Innovations Internship Hackathon</h3>
+        <div class="ach-org">PANITH INNOVATIONS</div>
+        <p class="ach-desc">Won 1st Prize for building the KCET AI Internship & Educational Chatbot with Gemini API integration, voice assistant, and custom datasets.</p>
         <div class="ach-foot">
-          <span class="ach-year">YEAR 2025</span>
+          <span class="ach-year">YEAR 2026</span>
           <a href="achievements.html" class="ach-link">VERIFIED <i data-lucide="shield-check"></i></a>
         </div>
       </div>
@@ -1562,14 +1699,28 @@ footer{border-top:1px solid var(--line)}
       <div class="ach-card" data-reveal style="--d:.16s">
         <div class="ach-head">
           <span class="ach-num">03</span>
-          <span class="ach-badge"><i data-lucide="medal"></i> HACKATHON</span>
+          <span class="ach-badge"><i data-lucide="crown"></i> 🏆 BEST LEADERSHIP</span>
         </div>
-        <h3 class="ach-title">National Collegiate Hackathon - 1st Runner Up</h3>
-        <div class="ach-org">SMART INDIA HACKATHON</div>
-        <p class="ach-desc">Architected high-throughput real-time computer vision queue estimation and crowd density engine for smart city automation.</p>
+        <h3 class="ach-title">Best Leadership Award — RYLA 2025</h3>
+        <div class="ach-org">ROTARY YOUTH LEADERSHIP AWARDS</div>
+        <p class="ach-desc">Selected as the Best Leadership Award recipient out of ~600 participants for outstanding student leadership and initiative.</p>
         <div class="ach-foot">
           <span class="ach-year">YEAR 2025</span>
           <a href="achievements.html" class="ach-link">VERIFIED <i data-lucide="shield-check"></i></a>
+        </div>
+      </div>
+
+      <div class="ach-card" data-reveal style="--d:.24s">
+        <div class="ach-head">
+          <span class="ach-num">04</span>
+          <span class="ach-badge"><i data-lucide="sparkles"></i> 🚀 STATE FINALIST</span>
+        </div>
+        <h3 class="ach-title">Nimirndhu Nil Initiative</h3>
+        <div class="ach-org">GOVERNMENT OF TAMIL NADU / EDII-TN</div>
+        <p class="ach-desc">Advanced through 2 rounds to the Final Round (~110 teams selected out of 9,000+ ideas & 2,400+ teams statewide). Result pending.</p>
+        <div class="ach-foot">
+          <span class="ach-year">YEAR 2025/26</span>
+          <a href="achievements.html" class="ach-link">PENDING <i data-lucide="clock"></i></a>
         </div>
       </div>
     </div>
@@ -1590,50 +1741,179 @@ footer{border-top:1px solid var(--line)}
     <div class="journey" id="journey">
       <div class="j-line"><span id="jFill"></span></div>
 
+      <!-- MILESTONE 1 -->
       <div class="j-item side-l" data-reveal>
-        <span class="j-year" data-plx="0.05">2024</span>
+        <span class="j-year" data-plx="0.05">2011–2023</span>
         <div class="j-card">
-          <span class="j-phase mono">PHASE 01</span>
-          <h3>FOUNDATION</h3>
-          <span class="j-jp">基盤</span>
-          <p>Forged the fundamentals — Python, mathematics and the discipline of computer science. Every monarch begins as a trainee.</p>
-          <ul class="j-tags"><li>PYTHON</li><li>ALGORITHMS</li><li>MATHEMATICS</li></ul>
+          <span class="j-phase mono">2011 – APRIL 2023 · SCHOOL EDUCATION</span>
+          <h3>T.V.S. SCHOOL, MADURAI</h3>
+          <span class="j-jp">基礎</span>
+          <p>Completed schooling in April 2023. Developed early interest in technology, computers, and problem solving.</p>
+          <ul class="j-tags">
+            <li>T.V.S. SCHOOL MADURAI</li>
+            <li>MATHEMATICS</li>
+            <li>COMPUTER SCIENCE</li>
+          </ul>
         </div>
         <span class="j-node"></span>
       </div>
 
+      <!-- MILESTONE 2 -->
       <div class="j-item side-r" data-reveal>
+        <span class="j-year" data-plx="0.05">2023</span>
+        <div class="j-card">
+          <span class="j-phase mono">SEPTEMBER 2023 · STARTED ENGINEERING</span>
+          <h3>KCET VIRUDHUNAGAR</h3>
+          <span class="j-jp">入学</span>
+          <p>Joined B.E. Computer Science &amp; Engineering in September 2023 at Kamaraj College of Engineering &amp; Technology (KCET). Began formal technical education in computer science.</p>
+          <ul class="j-tags">
+            <li>KCET B.E. CSE</li>
+            <li>SEPT 2023 ADMISSION</li>
+            <li>COMPUTER SCIENCE</li>
+          </ul>
+        </div>
+        <span class="j-node"></span>
+      </div>
+
+      <!-- MILESTONE 3 -->
+      <div class="j-item side-l" data-reveal>
+        <span class="j-year" data-plx="0.05">2023–2024</span>
+        <div class="j-card">
+          <span class="j-phase mono">2023 – 2024 · CSE FOUNDATION</span>
+          <h3>CORE CS &amp; AI EXPLORATION</h3>
+          <span class="j-jp">修得</span>
+          <p>Programming fundamentals, Data Structures, Database concepts, Web technologies, Computer Science fundamentals. Started exploring AI/ML and software development.</p>
+          <ul class="j-tags">
+            <li>DATA STRUCTURES</li>
+            <li>DATABASES</li>
+            <li>WEB TECH</li>
+            <li>AI/ML EXPLORATION</li>
+          </ul>
+        </div>
+        <span class="j-node"></span>
+      </div>
+
+      <!-- MILESTONE 4 -->
+      <div class="j-item side-r" data-reveal>
+        <span class="j-year" data-plx="0.05">2024–2025</span>
+        <div class="j-card">
+          <span class="j-phase mono">2024 – 2025 · TECHNICAL DEVELOPMENT</span>
+          <h3>PRACTICAL SOFTWARE &amp; HACKATHONS</h3>
+          <span class="j-jp">実践</span>
+          <p>Started developing practical software and AI/ML projects. Participated in technical events, hackathons and project expos. Began gaining practical exposure to Python, ML, web development and AI technologies.</p>
+          <ul class="j-tags">
+            <li>PYTHON &amp; ML</li>
+            <li>HACKATHONS</li>
+            <li>PROJECT EXPOS</li>
+            <li>AI SYSTEMS</li>
+          </ul>
+        </div>
+        <span class="j-node"></span>
+      </div>
+
+      <!-- MILESTONE 5 -->
+      <div class="j-item side-l" data-reveal>
         <span class="j-year" data-plx="0.05">2025</span>
         <div class="j-card">
-          <span class="j-phase mono">PHASE 02</span>
-          <h3>DEVELOPMENT</h3>
-          <span class="j-jp">鍛錬</span>
-          <p>Shipped real products and learned that software is a craft of iteration, not inspiration. The first dungeon cleared.</p>
-          <ul class="j-tags"><li>REACT</li><li>FASTAPI</li><li>DATABASES</li><li>DSA</li></ul>
+          <span class="j-phase mono">2025 · INTERNSHIP &amp; MAJOR ACHIEVEMENTS</span>
+          <h3>PANITH INTERNSHIP &amp; HONORS</h3>
+          <span class="j-jp">栄誉</span>
+          <p>AI/ML Internship at Panith Innovations building AI/ML and web-based projects.<br>🏆 Internship Hackathon — 1st Prize<br>🏆 RYLA 2025 — Best Leadership Award<br>🏆 BNI Business Forum — Best Real-Life Problem Solver</p>
+          <ul class="j-tags">
+            <li>PANITH INNOVATIONS</li>
+            <li>🏆 HACKATHON 1ST PRIZE</li>
+            <li>🏆 RYLA LEADERSHIP</li>
+            <li>🏆 BNI PROBLEM SOLVER</li>
+          </ul>
         </div>
         <span class="j-node"></span>
       </div>
 
+      <!-- MILESTONE 6 -->
+      <div class="j-item side-r" data-reveal>
+        <span class="j-year" data-plx="0.05">2025–2026</span>
+        <div class="j-card">
+          <span class="j-phase mono">2025 – 2026 · ADVANCED TECHNICAL DEV</span>
+          <h3>FULL-STACK AI &amp; CLIENT PROJECTS</h3>
+          <span class="j-jp">昇華</span>
+          <p>AI/ML · Computer Vision · Generative AI · Agentic AI · React · Node.js · Flask · MySQL/PostgreSQL · Supabase. Engineered full-stack applications and real-world client projects.</p>
+          <ul class="j-tags">
+            <li>GENAI &amp; AGENTIC AI</li>
+            <li>COMPUTER VISION</li>
+            <li>REACT &amp; NODE.JS</li>
+            <li>FLASK &amp; SUPABASE</li>
+            <li>CLIENT PROJECTS</li>
+          </ul>
+        </div>
+        <span class="j-node"></span>
+      </div>
+
+      <!-- MILESTONE 7 -->
       <div class="j-item side-l" data-reveal>
         <span class="j-year" data-plx="0.05">2026</span>
         <div class="j-card">
-          <span class="j-phase mono">PHASE 03</span>
-          <h3>AI / ML</h3>
-          <span class="j-jp">覚醒</span>
-          <p>Descended into the deep — neural networks, LLMs and systems that learn. The arsenal took its true form.</p>
-          <ul class="j-tags"><li>DEEP LEARNING</li><li>GENERATIVE AI</li><li>NLP</li><li>COMPUTER VISION</li></ul>
+          <span class="j-phase mono">2026 · ADVANCED PROJECTS &amp; COMPETITIONS</span>
+          <h3>TECHATHONX &amp; CLOUD NEXUS</h3>
+          <span class="j-jp">突破</span>
+          <p>🥈 TechathonX'26 Runner-Up (💰 ₹5,000 prize — Finguard AI Agentic Compliance Copilot)<br>🏆 IEEE Ignite Project Expo — 4th Place (💰 ₹4,000 prize)<br>Cloud Nexus Club — Joint Secretary. Continued real-world development &amp; industry experience.</p>
+          <ul class="j-tags">
+            <li>🥈 TECHATHONX'26 (₹5,000)</li>
+            <li>FINGUARD AI COPILOT</li>
+            <li>🏆 IEEE IGNITE (₹4,000)</li>
+            <li>CLOUD NEXUS JOINT SEC</li>
+          </ul>
         </div>
         <span class="j-node"></span>
       </div>
 
+      <!-- MILESTONE 8 -->
       <div class="j-item side-r" data-reveal>
+        <span class="j-year" data-plx="0.05">2026–2027</span>
+        <div class="j-card">
+          <span class="j-phase mono">2026 – 2027 · FINAL YEAR &amp; INDUSTRY OFFER</span>
+          <h3>TECHNOSPRINT OFFER &amp; NIMIRNDHU NILL</h3>
+          <span class="j-jp">躍進</span>
+          <p>Got job offer at Technosprint Info Solutions for Fullstack + AI role! Continuing B.E. CSE. Participated in Nimirndhu Nill (TN Govt) progressing through selection process.<br>Current focus: AI/ML + GenAI + Agentic AI + Full-Stack AI. Building industry projects and preparing for Master's applications.</p>
+          <ul class="j-tags">
+            <li>OFFER: TECHNOSPRINT (FULLSTACK+AI)</li>
+            <li>NIMIRNDHU NILL TN GOVT</li>
+            <li>GENAI + AGENTIC FOCUS</li>
+            <li>MASTER'S PREP</li>
+          </ul>
+        </div>
+        <span class="j-node"></span>
+      </div>
+
+      <!-- MILESTONE 9 -->
+      <div class="j-item side-l" data-reveal>
         <span class="j-year" data-plx="0.05">2027</span>
         <div class="j-card">
-          <span class="j-phase mono">PHASE 04</span>
-          <h3>GLOBAL CAREER</h3>
-          <span class="j-jp">飛翔</span>
-          <p>The next gate. Bringing intelligent systems to the world stage — production ML, research, and work that outlives the hype cycle.</p>
-          <ul class="j-tags"><li>PRODUCTION ML</li><li>RESEARCH</li><li>OPEN WORLD</li></ul>
+          <span class="j-phase mono">2027 · EXPECTED B.E. COMPLETION</span>
+          <h3>GRADUATION (SEPT 2023 → 2027)</h3>
+          <span class="j-jp">卒業</span>
+          <p>Complete B.E. Computer Science &amp; Engineering. Move toward international Master's education.</p>
+          <ul class="j-tags">
+            <li>B.E. CSE COMPLETION</li>
+            <li>SEPT 2023 → 2027</li>
+            <li>GLOBAL TRANSITION</li>
+          </ul>
+        </div>
+        <span class="j-node"></span>
+      </div>
+
+      <!-- MILESTONE 10 -->
+      <div class="j-item side-r" data-reveal>
+        <span class="j-year" data-plx="0.05">2027–2029</span>
+        <div class="j-card">
+          <span class="j-phase mono">2027 – 2029 · PLANNED MASTER'S</span>
+          <h3>MASTERS (COMING SOON)</h3>
+          <span class="j-jp">未来</span>
+          <p>Target: M.S. / M.Sc. in AI, Computer Science, Data/Information Systems or related field.<br>Career direction: AI/ML Engineer → Generative AI / Agentic AI Engineer.</p>
+          <ul class="j-tags">
+            <li>MASTERS COMING SOON</li>
+            <li>M.S. / M.Sc. IN AI / CS</li>
+            <li>GENAI &amp; AGENTIC ENGINEER</li>
+          </ul>
         </div>
         <span class="j-node"></span>
       </div>
@@ -1739,58 +2019,76 @@ const SKILLS = [
 
 const PROJECTS = [
   {
-    id:'01', title:'PITCHBASE', sub:'AI-powered Business Copilot', status:'ACTIVE — V2', year:'2025',
-    role:'Solo Dev · ML Engineer',
-    stack:['Python','FastAPI','LangChain','React','PostgreSQL'],
-    img:'https://picsum.photos/seed/pitchbase-dark/1280/800.jpg',
-    imgL:'https://picsum.photos/seed/pitchbase-dark/1600/700.jpg',
-    gh:'https://github.com/viswanth/pitchbase', live:'https://pitchbase.vercel.app',
-    desc:'A business copilot that ingests pitch decks and company data, then answers investor-grade questions with sourced, structured intelligence.',
-    overview:'PitchBase began with one question: what if every founder had a tireless analyst? The platform parses decks, transcripts and market data into a vector knowledge base, then serves answers — with citations — through a streaming interface.',
-    overview2:'A FastAPI pipeline handles ingestion, embedding and re-ranking; the React frontend renders a conversation that feels less like a chatbot and more like a senior analyst on call.',
+    id:'01', title:'RATIONX', sub:'Public Distribution System Modernization Platform', status:'ENTERPRISE ARCHITECTURE', year:'2026',
+    role:'Full-Stack & Systems Architect',
+    stack:['React','Node.js','Express','PostgreSQL','Role-Based Auth'],
+    img:'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1280&q=80',
+    imgL:'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80',
+    gh:'https://github.com/viswanth5/rationx', live:'https://rationx.dev',
+    desc:'Enterprise workflow modernization platform designed to streamline India’s Public Distribution System across 4 distinct administrative roles.',
+    overview:'RationX modernizes the operational lifecycle of public food distribution across complex administrative hierarchies. Designed to streamline inventory tracking, vehicle logistics, fair price shop operations, and audit logging with granular role-based security.',
+    overview2:'Features a multi-role authentication portal (District Supply Officers, Warehouse Managers, FPS Officers, System Admins) with role-tailored dashboards, vehicle fleet monitoring, real-time analytics, and tamper-evident audit trails.',
     features:[
-      'Retrieval-augmented Q&A with source citations over unstructured company data',
-      'Streaming responses with token-level rendering and conversation memory',
-      'Deck ingestion pipeline — PDF/PPT parsing, chunking, embedding, re-ranking',
-      'Role-based workspaces with shareable investor briefs'
+      'Multi-role authentication & granular permissions (DSO, Warehouse, FPS, Admin)',
+      'Centralized system admin portal managing users, vehicles, and warehouses',
+      'Operational supply chain analytics & real-time inventory tracking',
+      'Comprehensive activity audit logging and role-specific dashboard views'
     ],
-    metrics:[['1.2s','MEDIAN FIRST-TOKEN LATENCY'],['94%','GROUNDEDNESS ON EVAL SET'],['40+','DECKS PROCESSED WEEKLY']]
+    metrics:[['4 Roles','ADMINISTRATIVE PRIVILEGES'],['100%','SUPPLY CHAIN VISIBILITY'],['0','UNAUDITED LOG MOVEMENTS']]
   },
   {
-    id:'02', title:'AI TRAVEL PLANNER', sub:'Intelligent personalized travel planning system', status:'LIVE BETA', year:'2025',
-    role:'Full-Stack & Product Engineer',
-    stack:['React','Gemini API','Flask','Firebase'],
-    img:'https://picsum.photos/seed/shadowtrip/1280/800.jpg',
-    imgL:'https://picsum.photos/seed/shadowtrip/1600/700.jpg',
-    gh:'https://github.com/viswanth/ai-travel-planner', live:'https://ai-travel-viswanth.vercel.app',
-    desc:'An intelligent travel companion that composes day-by-day itineraries from a traveler’s pace, budget and curiosity — not from templates.',
-    overview:'Most planners spit out lists. This one composes. Travelers describe intent in plain language; the system reasons over constraints — budget, season, transit times, energy — and returns a living itinerary that can be reshaped with a sentence.',
-    overview2:'Gemini handles generative composition while a Flask orchestration layer validates every suggestion against real travel logic: opening hours, distances, budget ceilings. Firebase keeps trips synced across devices in realtime.',
+    id:'02', title:'SQUARETEN', sub:'AI-Enhanced Construction & Real Estate Showcase', status:'SHIPPED & LIVE', year:'2025',
+    role:'Frontend & Creative Developer',
+    stack:['React','Vite','GSAP','ScrollTrigger','Lenis','AI Plot Engine'],
+    img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1280&q=80',
+    imgL:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80',
+    gh:'https://github.com/viswanth5', live:'https://squareten.in',
+    desc:'Ultra-premium real estate platform featuring dynamic Tamil Nadu plot interactive mapping, auto-carousels, AI plot recommendation tools, and smooth GSAP animations.',
+    overview:'SquareTen Construction’s flagship digital platform showcases major developments like Karuppiah Nagar in Kovilpapakudi, Madurai. Built with performance-optimized GSAP ScrollTrigger and Lenis smooth scrolling.',
+    overview2:'Features custom plot search, interactive project location mapping, consultancy booking, and AI-driven spatial recommendation models built for prospective property buyers.',
     features:[
-      'Natural-language trip composition with constraint validation',
-      'Day-by-day itinerary editor — drag, reshape or regenerate any block',
-      'Budget-aware suggestions with live cost estimation',
-      'Realtime multi-device trip sync via Firebase'
+      'Hardware-accelerated GSAP + ScrollTrigger performance animation pipeline',
+      'Interactive Tamil Nadu project map with spatial plot pins & filterable inventory',
+      'AI-powered property & plot recommendation engine',
+      'Individual project landing pages with dynamic floor plan carousels'
     ],
-    metrics:[['3 min','AVERAGE FULL PLAN GENERATION'],['87%','ITINERARIES KEPT UNEDITED'],['5','TRAVEL PERSONAS MODELED']]
+    metrics:[['60 FPS','SMOOTH SCROLL PERFORMANCE'],['100%','DYNAMIC MAP INTERACTIVITY'],['<1.5s','PAGE LOAD LATENCY']]
   },
   {
-    id:'03', title:'ATS RESUME ANALYZER', sub:'AI-powered resume intelligence platform', status:'SHIPPED', year:'2024',
-    role:'ML Engineer & UI Designer',
-    stack:['Python','spaCy','scikit-learn','React','FastAPI'],
-    img:'https://picsum.photos/seed/atsfile/1280/800.jpg',
-    imgL:'https://picsum.photos/seed/atsfile/1600/700.jpg',
-    gh:'https://github.com/viswanth/ats-analyzer', live:'https://ats-analyzer.vercel.app',
-    desc:'A resume-intelligence platform that reads documents the way a recruiter’s software does — then shows you exactly how to beat it.',
-    overview:'Applicant tracking systems reject resumes for reasons candidates never see. The Analyzer reverse-engineers that judgment: it parses structure, extracts entities, matches against role-specific competency graphs and returns an explainable score.',
-    overview2:'NLP models handle skill extraction and seniority inference; a rule engine flags formatting hazards. The interface marks every issue inline — line-level feedback, not vague advice.',
+    id:'03', title:'AI FOLDER BUILDER', sub:'Autonomous Project Structure Generator', status:'DEVELOPER TOOL', year:'2026',
+    role:'AI/ML Engineer & Developer Toolsmith',
+    stack:['Python','Generative AI','Gemini API','AST Parser','CLI / Web'],
+    img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1280&q=80',
+    imgL:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80',
+    gh:'https://github.com/viswanth5', live:'https://folderbuilder.ai',
+    desc:'Developer productivity tool that interprets natural language application descriptions and automatically scaffolds complete, best-practice project directory structures.',
+    overview:'Eliminates repetitive project setup by using LLMs to infer optimal architecture, file schemas, modular components, and dependency configurations directly from text requirements.',
+    overview2:'Supports modern frameworks (React, Next.js, Vite, FastAPI, Express) and outputs clean directory hierarchies with pre-configured boilerplates, configuration files, and setup scripts.',
     features:[
-      'Explainable ATS scoring with section-level breakdowns',
-      'Entity extraction — skills, seniority, education, certifications',
-      'Role-targeted keyword gap analysis with fix suggestions',
-      'Line-level formatting and parseability diagnostics'
+      'Natural-language project requirement to folder-tree synthesis',
+      'Best-practice architecture patterns for Frontend, Backend, and ML repos',
+      'Automated file dependency link generation & AST structure validation',
+      'Exportable scaffold scripts & direct workspace generator'
     ],
-    metrics:[['12k+','RESUMES ANALYZED'],['96%','PARSER ACCURACY ON TEST SET'],['<2s','FULL ANALYSIS PIPELINE']]
+    metrics:[['90%','REDUCTION IN SETUP TIME'],['15+','STACK PATTERNS SUPPORTED'],['<2s','STRUCTURE SYNTHESIS TIME']]
+  },
+  {
+    id:'04', title:'MADURAI MAHALS', sub:'Traditional Luxury Marriage Hall & Venue Booking Platform', status:'PROPRIETARY PLATFORM', year:'2026',
+    role:'UI/UX Architect & Full-Stack Developer',
+    stack:['HTML5','Vanilla CSS','JavaScript','Bilingual EN/TA','Booking Engine'],
+    img:'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1280&q=80',
+    imgL:'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80',
+    gh:'https://github.com/viswanth5/Tanjiro-themed-portfolio', live:'https://maduraimahals.com',
+    desc:'Culturally inspired, high-end online platform for discovering and booking marriage halls/mahals across Madurai with traditional red-and-yellow luxury visual theme.',
+    overview:'MaduraiMahals.com connects event planners and families with premium wedding venues and convention centers in Madurai. Designed with a traditional luxury visual identity and dual-language accessibility.',
+    overview2:'Includes venue details, transparent pricing tiers, virtual tour media, facility amenities filter, interactive availability calendars, and bilingual support (English & Tamil).',
+    features:[
+      'Traditional Tamil red-and-yellow luxury visual identity & responsive UI',
+      'Bilingual English & Tamil language accessibility engine',
+      'Comprehensive venue discovery with pricing, capacity, and amenity filters',
+      'Interactive booking request, inquiry management, and facility showcase'
+    ],
+    metrics:[['2 Languages','ENGLISH & TAMIL SUPPORT'],['100%','CULTURAL DESIGN HARMONY'],['50+','MADURAI VENUES INDEXED']]
   }
 ];
 
@@ -1830,7 +2128,6 @@ PROJECTS.forEach((p, i) => {
   a.setAttribute('data-reveal','');
   a.tabIndex = 0;
   a.innerHTML = `
-    <span class="p-num">${p.id}</span>
     <div class="p-media">
       <img src="${p.img}" alt="${p.title} visual" loading="lazy">
       <div class="p-tint"></div>
@@ -1839,6 +2136,7 @@ PROJECTS.forEach((p, i) => {
       <span class="p-status"><b></b>${p.status}</span>
     </div>
     <div class="p-body">
+      <span class="p-num">${p.id}</span>
       <span class="p-tag mono">MISSION // ${p.id}</span>
       <h3 class="p-title">${p.title}</h3>
       <p class="p-sub">${p.sub}</p>
@@ -1868,6 +2166,7 @@ if (hn) {
 let lenis = null;
 if (window.Lenis && !reduced) {
   lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+  lenis.on('scroll', updateActiveSection);
 }
 function goTo(target) {
   const el = typeof target === 'string' ? $(target) : target;
@@ -1902,16 +2201,59 @@ $$('[data-nav]').forEach(a => {
   });
 });
 
-/* active nav section observer */
-const secObs = new IntersectionObserver(es => {
-  es.forEach(e => {
-    if (e.isIntersecting) {
-      const id = e.target.id;
-      $$('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+/* active nav dot and scroll spy logic */
+const navDot = $('#navDot');
+const navLinksList = $$('.nav-links a');
+const sectionList = $$('section[id]');
+
+function updateNavDot() {
+  const activeLink = $('.nav-links a.active');
+  if (activeLink && navDot) {
+    const left = activeLink.offsetLeft + (activeLink.offsetWidth / 2);
+    navDot.style.left = left + 'px';
+    navDot.style.opacity = '1';
+  } else if (navDot) {
+    navDot.style.opacity = '0';
+  }
+}
+
+function updateActiveSection() {
+  const scrollY = window.scrollY || window.pageYOffset;
+  const viewportH = window.innerHeight;
+  const docH = document.body.scrollHeight;
+
+  if (scrollY + viewportH >= docH - 50) {
+    const lastSec = sectionList[sectionList.length - 1];
+    if (lastSec) {
+      setActiveNav(lastSec.id);
+      return;
+    }
+  }
+
+  const focusLine = scrollY + viewportH * 0.35;
+  let activeId = sectionList[0]?.id || 'home';
+
+  sectionList.forEach(sec => {
+    if (focusLine >= sec.offsetTop - 60) {
+      activeId = sec.id;
     }
   });
-}, { threshold: 0.35 });
-$$('section[id]').forEach(s => secObs.observe(s));
+
+  setActiveNav(activeId);
+}
+
+function setActiveNav(id) {
+  navLinksList.forEach(a => {
+    const href = a.getAttribute('href');
+    a.classList.toggle('active', href === '#' + id);
+  });
+  updateNavDot();
+}
+
+window.addEventListener('scroll', updateActiveSection, { passive: true });
+window.addEventListener('resize', updateNavDot);
+setTimeout(updateNavDot, 100);
+setTimeout(updateNavDot, 500);
 
 /* ================= REVEAL & SPLIT OBSERVER ================= */
 const revEls = $$('[data-reveal]');
@@ -2396,12 +2738,14 @@ function loop(t) {
 }
 requestAnimationFrame(loop);
 
-/* ================= THEME SYSTEM WITH KATANA SLASH ================= */
+/* ================= HINODE & NICHIBETSU ULTRA-LUXURY THEME SYSTEM ================= */
 function initThemeSystem() {
   const toggleBtns = [$('#themeToggle'), $('#mThemeToggle')].filter(Boolean);
-  const katanaOverlay = $('#katanaOverlay');
-  let isSlashActive = false;
-  
+  const lux = $('#luxThemeTransition');
+  let isTransitioning = false;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
@@ -2421,39 +2765,58 @@ function initThemeSystem() {
     if (window.lucide) lucide.createIcons();
   }
 
-  function triggerKatanaSlash(nextTheme) {
-    if (reduced || !katanaOverlay) {
+  function triggerLuxTransition(nextTheme, event) {
+    if (reduced || !lux) {
       applyTheme(nextTheme);
       return;
     }
-    if (isSlashActive) return;
-    isSlashActive = true;
+    if (isTransitioning) return;
+    isTransitioning = true;
+
+    if (event && event.clientX) {
+      lux.style.setProperty('--lux-x', `${event.clientX}px`);
+      lux.style.setProperty('--lux-y', `${event.clientY}px`);
+    } else {
+      lux.style.setProperty('--lux-x', '50%');
+      lux.style.setProperty('--lux-y', '50%');
+    }
 
     const isLightToDark = nextTheme === 'dark';
-    const slashClass = isLightToDark ? 'slash-rtl' : 'slash-ltr';
+    const transitionClass = isLightToDark ? 'l2d' : 'd2l';
 
-    katanaOverlay.classList.remove('slash-rtl', 'slash-ltr', 'active');
-    void katanaOverlay.offsetWidth;
-    katanaOverlay.classList.add('active', slashClass);
+    document.documentElement.classList.add('lux-animating-surfaces');
+    lux.className = 'lux-theme-transition';
+    void lux.offsetWidth;
 
+    // Start transition
+    lux.classList.add('lux-active', transitionClass, 'lux-animating');
+
+    // Midpoint theme swap (~280ms) under silk mask
     setTimeout(() => {
       applyTheme(nextTheme);
-    }, 220);
+    }, 280);
 
+    // Dissolve atmospheric overlay softly (500 - 680ms)
     setTimeout(() => {
-      katanaOverlay.classList.remove('active', 'slash-rtl', 'slash-ltr');
-      isSlashActive = false;
-    }, 650);
+      lux.classList.remove('lux-active');
+    }, 520);
+
+    // Complete cleanup (720ms)
+    setTimeout(() => {
+      lux.className = 'lux-theme-transition';
+      document.documentElement.classList.remove('lux-animating-surfaces');
+      isTransitioning = false;
+    }, 720);
   }
 
   const currentTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('theme') || 'light';
   applyTheme(currentTheme);
 
   toggleBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const cur = document.documentElement.getAttribute('data-theme') || 'light';
       const next = cur === 'light' ? 'dark' : 'light';
-      triggerKatanaSlash(next);
+      triggerLuxTransition(next, e);
     });
   });
 }

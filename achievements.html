@@ -133,26 +133,26 @@
     @media (max-width: 1180px) { .rail { display: none; } }
 
     /* Nav Header */
-    #nav { position: fixed; top: 18px; left: 50%; transform: translate(-50%, 0); z-index: 40; width: min(960px, 94%); height: 58px;
-      display: flex; align-items: center; justify-content: space-between; padding: 0 1.4rem; border-radius: 999px;
-      border: 1px solid var(--line); background: rgba(16,7,10,.42); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
-      box-shadow: 0 14px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,230,220,.045);
+    #nav { position: fixed; top: 18px; left: 50%; transform: translate(-50%, 0); z-index: 40; width: min(1040px, 95%); height: 58px;
+      display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: 0 1.2rem; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(16,7,10,.55); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      box-shadow: 0 14px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,230,220,.05);
       transition: background .5s, border-color .5s; }
     #nav.scrolled { background: rgba(12,5,7,.72); border-color: rgba(226,170,160,.2); }
-    .brand { display: flex; align-items: baseline; gap: 4px; }
+    .brand { display: flex; align-items: baseline; gap: 4px; flex-shrink: 0; }
     .b-v { font-family: var(--fd); font-weight: 700; font-size: 1.35rem; background: linear-gradient(180deg,#f9f2e8,#c2a89e); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .b-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--scar); box-shadow: 0 0 8px var(--scar); }
 
-    .nav-links { display: flex; gap: .15rem; }
-    .nav-links a { position: relative; font-family: var(--fm); font-size: 10.5px; letter-spacing: .18em; color: var(--ink3); padding: .6rem .85rem; border-radius: 999px; transition: color .35s; }
+    .nav-links { display: flex; gap: .1rem; }
+    .nav-links a { position: relative; font-family: var(--fm); font-size: 10px; letter-spacing: .14em; color: var(--ink3); padding: .5rem .65rem; border-radius: 999px; white-space: nowrap; transition: color .35s; }
     .nav-links a:hover, .nav-links a.active { color: var(--champ); }
     .nav-links a::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 3px; height: 3px; background: var(--scar); transform: translateX(-50%) rotate(45deg) scale(0); transition: transform .35s var(--e); }
     .nav-links a.active::after { transform: translateX(-50%) rotate(45deg) scale(1); }
 
-    .nav-status { display: flex; align-items: center; gap: .55rem; font-size: 9px; letter-spacing: .26em; color: var(--ink3); }
-    .nav-status b { width: 5px; height: 5px; border-radius: 50%; background: var(--scar); box-shadow: 0 0 8px var(--scar); animation: pulse 2.4s ease-in-out infinite; }
+    .nav-status { display: inline-flex; align-items: center; gap: .55rem; padding: .38rem .85rem; border-radius: 999px; background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.3); color: #4ade80; font-family: var(--fm); font-size: 9.5px; font-weight: 600; letter-spacing: .16em; white-space: nowrap; flex-shrink: 0; box-shadow: 0 0 16px rgba(34,197,94,.15); transition: all .35s var(--e); }
+    .nav-status b { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e, 0 0 14px rgba(34,197,94,.7); animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
     @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
-    #menuBtn { display: none; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; place-items: center; color: var(--ink2); }
+    #menuBtn { display: none; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; place-items: center; color: var(--ink2); flex-shrink: 0; }
     #menuBtn svg { width: 16px; height: 16px; }
 
     /* Mobile Menu */
@@ -305,6 +305,141 @@
       transition: all .35s var(--e);
     }
     .m-theme-btn:hover { border-color: var(--crim); color: var(--crim); }
+
+    /* ============ HINODE & NICHIBETSU ULTRA-LUXURY THEME TRANSITION ============ */
+    .lux-theme-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      contain: strict;
+      will-change: opacity;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+    }
+
+    .lux-theme-transition.lux-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Layered Silk Parallax Veils */
+    .lux-veil {
+      position: absolute;
+      inset: -15%;
+      opacity: 0;
+      transform-origin: var(--lux-x, 50%) var(--lux-y, 50%);
+      will-change: transform, opacity;
+    }
+
+    /* DARK -> LIGHT (Hinode 日の出 / Sun Awakening) */
+    .lux-theme-transition.d2l .lux-veil-bg {
+      background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), #fffdfa 0%, #fdf5e6 35%, rgba(242, 212, 146, 0.75) 65%, transparent 100%);
+      filter: blur(12px);
+    }
+    .lux-theme-transition.d2l .lux-veil-core {
+      background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), rgba(253, 251, 247, 0.98) 0%, rgba(245, 239, 228, 0.9) 55%, transparent 88%);
+      filter: blur(4px);
+    }
+
+    /* LIGHT -> DARK (Nichibetsu 日没 / Crimson Twilight) */
+    .lux-theme-transition.l2d .lux-veil-bg {
+      background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), #080405 0%, #1a080d 40%, rgba(128, 15, 47, 0.8) 70%, transparent 100%);
+      filter: blur(12px);
+    }
+    .lux-theme-transition.l2d .lux-veil-core {
+      background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), rgba(8, 4, 5, 0.98) 0%, rgba(13, 5, 8, 0.92) 58%, transparent 88%);
+      filter: blur(4px);
+    }
+
+    /* Anamorphic Glass Refraction Pass */
+    .lux-refraction {
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      pointer-events: none;
+      opacity: 0;
+      transform: rotate(-20deg) translateY(-85%);
+      will-change: transform, opacity;
+    }
+
+    .lux-theme-transition.d2l .lux-refraction {
+      background: linear-gradient(180deg, 
+        transparent 48.8%, 
+        rgba(242, 212, 146, 0.4) 49.5%, 
+        #ffffff 50%, 
+        rgba(232, 160, 90, 0.5) 50.5%, 
+        transparent 51.2%
+      );
+      filter: drop-shadow(0 0 16px rgba(242, 212, 146, 0.7));
+    }
+
+    .lux-theme-transition.l2d .lux-refraction {
+      background: linear-gradient(180deg, 
+        transparent 48.8%, 
+        rgba(192, 39, 71, 0.4) 49.5%, 
+        #c02747 50%, 
+        rgba(74, 10, 30, 0.6) 50.5%, 
+        transparent 51.2%
+      );
+      filter: drop-shadow(0 0 16px rgba(192, 39, 71, 0.8));
+    }
+
+    /* Keyframe Animations */
+    @keyframes luxVeilBgExpand {
+      0% { opacity: 0; transform: scale(0.12); }
+      35% { opacity: 0.95; }
+      100% { opacity: 1; transform: scale(2.6); }
+    }
+
+    @keyframes luxVeilCoreExpand {
+      0% { opacity: 0; transform: scale(0.06); }
+      45% { opacity: 0.98; }
+      100% { opacity: 1; transform: scale(2.2); }
+    }
+
+    @keyframes luxRefractionPass {
+      0% { opacity: 0; transform: rotate(-20deg) translateY(-85%); }
+      22% { opacity: 0.9; }
+      78% { opacity: 0.9; }
+      100% { opacity: 0; transform: rotate(-20deg) translateY(85%); }
+    }
+
+    .lux-theme-transition.lux-animating .lux-veil-bg {
+      animation: luxVeilBgExpand 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .lux-theme-transition.lux-animating .lux-veil-core {
+      animation: luxVeilCoreExpand 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .lux-theme-transition.lux-animating .lux-refraction {
+      animation: luxRefractionPass 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Native Surface Transitions */
+    html.lux-animating-surfaces body,
+    html.lux-animating-surfaces #nav,
+    html.lux-animating-surfaces .proj-card,
+    html.lux-animating-surfaces .achievement-card,
+    html.lux-animating-surfaces .card,
+    html.lux-animating-surfaces .panel,
+    html.lux-animating-surfaces footer,
+    html.lux-animating-surfaces button,
+    html.lux-animating-surfaces a {
+      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lux-theme-transition { display: none !important; }
+    }
 
     .au {
       display: inline-block;
@@ -472,6 +607,13 @@
   <span class="rail l" aria-hidden="true">VISWANTH — VERIFIED CREDENTIALS</span>
   <span class="rail r" aria-hidden="true"><b>日</b> · MMXXVI</span>
 
+  <!-- ======= HINODE & NICHIBETSU ULTRA-LUXURY THEME TRANSITION ======= -->
+  <div id="luxThemeTransition" class="lux-theme-transition" aria-hidden="true">
+    <div class="lux-veil lux-veil-bg"></div>
+    <div class="lux-veil lux-veil-core"></div>
+    <div class="lux-refraction"></div>
+  </div>
+
   <!-- ======= NAV ======= -->
   <header id="nav">
     <a class="brand" href="index.html#home"><span class="b-v">VK</span><span class="b-dot"></span></a>
@@ -525,10 +667,10 @@
       <!-- Toolbar / Filters -->
       <div class="toolbar">
         <div class="filter-tabs">
-          <button class="tab-btn magnetic active" data-mag=".2" data-cat="all">ALL (10)</button>
-          <button class="tab-btn magnetic" data-mag=".2" data-cat="certifications">CERTIFICATIONS</button>
+          <button class="tab-btn magnetic active" data-mag=".2" data-cat="all">ALL (14)</button>
           <button class="tab-btn magnetic" data-mag=".2" data-cat="hackathons">AWARDS & HACKATHONS</button>
-          <button class="tab-btn magnetic" data-mag=".2" data-cat="courses">SPECIALIZATIONS</button>
+          <button class="tab-btn magnetic" data-mag=".2" data-cat="leadership">LEADERSHIP & VENTURES</button>
+          <button class="tab-btn magnetic" data-mag=".2" data-cat="certifications">CERTIFICATIONS & MILESTONES</button>
         </div>
         <div class="search-box">
           <i data-lucide="search"></i>
@@ -579,133 +721,185 @@
     const ACHIEVEMENTS_DATA = [
       {
         id: "01",
-        title: "Global AI Hackathon Champion",
-        org: "GOOGLE CLOUD & KAGGLE",
+        title: "Best Real-Life Problem Solver Award 2025",
+        org: "BNI BUSINESS FORUM",
         cat: "hackathons",
-        badge: "HACKATHON WINNER",
+        badge: "🥇 BEST PROBLEM SOLVER",
         icon: "trophy",
-        year: "2026",
-        desc: "Secured 1st place out of 1,200+ global teams by developing an autonomous multimodal AI agent ecosystem with real-time feedback loops and zero-trust contextual execution.",
-        credId: "GC-AI-2026-WIN",
-        date: "January 2026",
-        verifyUrl: "https://cloud.google.com/credentials"
+        year: "2025",
+        desc: "Recognized among ~50 participants & problem statements at the BNI Business Forum pitch for practical business problem identification and solution architecture.",
+        credId: "BNI-2025-SOLVER",
+        date: "2025",
+        verifyUrl: "https://bni.com"
       },
       {
         id: "02",
-        title: "Deep Learning & Generative AI Specialization",
-        org: "DEEPLEARNING.AI / STANFORD",
-        cat: "courses",
-        badge: "SPECIALIZATION",
+        title: "1st Prize Winner — Panith Innovations Internship Hackathon",
+        org: "PANITH INNOVATIONS INTERNSHIP",
+        cat: "hackathons",
+        badge: "🥇 1ST PRIZE WINNER",
         icon: "award",
-        year: "2025",
-        desc: "Advanced mastery in Transformer Architectures, LLM Fine-Tuning, Diffusion Models, and Multi-Agent Reinforcement Learning.",
-        credId: "DL-GENAI-STF-9821",
-        date: "November 2025",
-        verifyUrl: "https://coursera.org/verify/specialization"
+        year: "2026",
+        desc: "Won 1st place in the internship hackathon for developing the KCET AI Internship & Educational Chatbot with Gemini API, voice UI, and custom datasets.",
+        credId: "PANITH-HACK-1ST",
+        date: "January 2026",
+        verifyUrl: "https://panithinnovations.com"
       },
       {
         id: "03",
-        title: "National Collegiate Hackathon - 1st Runner Up",
-        org: "SMART INDIA HACKATHON",
-        cat: "hackathons",
-        badge: "HACKATHON",
-        icon: "medal",
+        title: "Best Leadership Award — RYLA 2025",
+        org: "ROTARY YOUTH LEADERSHIP AWARDS (RYLA)",
+        cat: "leadership",
+        badge: "🏆 BEST LEADERSHIP AWARD",
+        icon: "crown",
         year: "2025",
-        desc: "Architected high-throughput real-time computer vision queue estimation and crowd density engine for smart city automation.",
-        credId: "SIH-2025-RUNNER",
-        date: "October 2025",
-        verifyUrl: "https://sih.gov.in"
+        desc: "Selected as the Best Leadership Award recipient among approximately 600 student participants for exemplary team coordination and initiative.",
+        credId: "RYLA-2025-LEADER",
+        date: "2025",
+        verifyUrl: "https://rotary.org"
       },
       {
         id: "04",
-        title: "AWS Certified Solutions Architect — Associate",
-        org: "AMAZON WEB SERVICES",
-        cat: "certifications",
-        badge: "CLOUD CERTIFIED",
-        icon: "cpu",
-        year: "2025",
-        desc: "Validated expertise in designing fault-tolerant cloud architectures, serverless AI pipelines, and distributed microservices.",
-        credId: "AWS-SAA-8849201",
-        date: "August 2025",
-        verifyUrl: "https://aws.amazon.com/verification"
+        title: "Finalist — Nimirndhu Nil Entrepreneurship Initiative",
+        org: "GOVERNMENT OF TAMIL NADU / EDII-TN",
+        cat: "leadership",
+        badge: "🚀 STATE FINALIST (PENDING)",
+        icon: "sparkles",
+        year: "2025/2026",
+        desc: "Advanced through Round 1 and Round 2 into the Final Round (~110 teams selected out of 9,000+ problem statements & 2,400+ teams statewide). Final result pending.",
+        credId: "TN-EDII-NIMIRNDHU-FINAL",
+        date: "2025/2026",
+        verifyUrl: "https://editn.in"
       },
       {
         id: "05",
-        title: "Best AI Innovation Award",
-        org: "TECHFEST TECH EXPO",
+        title: "Runner-Up — TechathonX'26 FinTech Hackathon",
+        org: "PRATHYUSHA ENGINEERING COLLEGE",
         cat: "hackathons",
-        badge: "INNOVATION",
-        icon: "zap",
-        year: "2024",
-        desc: "Awarded top honors for designing an ultra-low latency edge AI inference engine running on custom embedded neural accelerators.",
-        credId: "TF-AI-INNO-04",
-        date: "December 2024",
-        verifyUrl: "https://techfest.org"
+        badge: "🥈 RUNNER-UP WINNER",
+        icon: "award",
+        year: "2026",
+        desc: "Secured 2nd place and ₹5,000 cash prize in a 24-hour national hackathon in the FinTech domain for Finguard AI — Agentic Compliance Copilot for Fintech APIs.",
+        credId: "TECHX26-RUNNER",
+        date: "February 2026",
+        verifyUrl: "https://prathyusha.edu.in"
       },
       {
         id: "06",
-        title: "TensorFlow Developer Certificate",
-        org: "GOOGLE / TENSORFLOW",
-        cat: "certifications",
-        badge: "CERTIFIED DEVELOPER",
-        icon: "terminal",
-        year: "2024",
-        desc: "Professional certification demonstrating proficiency in building computer vision, time-series, and NLP models with TensorFlow 2.x.",
-        credId: "TF-DEV-993821",
-        date: "July 2024",
-        verifyUrl: "https://www.credential.net"
+        title: "2nd Place — SRM Madurai AI Hackathon",
+        org: "SRM MADURAI",
+        cat: "hackathons",
+        badge: "🥈 2ND PLACE WINNER",
+        icon: "medal",
+        year: "2026",
+        desc: "Won 2nd Prize for Patient X — an AI and Blockchain-powered medical healthcare data marketplace empowering patients to share research datasets securely.",
+        credId: "SRM-AI-2ND",
+        date: "March 2026",
+        verifyUrl: "https://srmmadurai.edu.in"
       },
       {
         id: "07",
-        title: "NLP & Large Language Models Mastery",
-        org: "DEEPLEARNING.AI",
-        cat: "courses",
-        badge: "MASTERY CERTIFICATE",
-        icon: "languages",
-        year: "2024",
-        desc: "Hands-on specialization covering transformer fine-tuning (LoRA, QLoRA), vector embeddings, RAG optimization, and RLHF alignment.",
-        credId: "DLAI-LLM-7741",
-        date: "May 2024",
-        verifyUrl: "https://coursera.org/verify"
+        title: "4th Place — IEEE Ignite Project Expo",
+        org: "KALASALINGAM COLLEGE & IEEE",
+        cat: "hackathons",
+        badge: "🏅 4TH PLACE EXPO",
+        icon: "zap",
+        year: "2025",
+        desc: "Secured 4th place and ₹4,000 prize at the IEEE Ignite Project Expo with teammate Vikas for Code Collaborator — real-time virtual coding rooms.",
+        credId: "IEEE-IGNITE-4TH",
+        date: "December 2025",
+        verifyUrl: "https://kalasalingam.ac.in"
       },
       {
         id: "08",
-        title: "Full-Stack Software Architecture Honors",
-        org: "META / COURSERA",
-        cat: "courses",
-        badge: "HONORS",
-        icon: "layers",
-        year: "2024",
-        desc: "Comprehensive certification covering end-to-end full-stack web application development, microservices, and database optimization.",
-        credId: "META-FS-00392",
-        date: "March 2024",
-        verifyUrl: "https://coursera.org/verify"
+        title: "Founder & Owner — ORGINX Technology Agency",
+        org: "ORGINX DIGITAL VENTURES",
+        cat: "leadership",
+        badge: "🚀 ENTREPRENEURSHIP",
+        icon: "briefcase",
+        year: "2024 - PRESENT",
+        desc: "Established ORGINX digital agency providing web development, SEO, branding, and digital presence for clients including SquareTen, Temple City, Gyms & Clinics.",
+        credId: "ORGINX-FOUNDER-01",
+        date: "2024 - Present",
+        verifyUrl: "https://orginx.dev"
       },
       {
         id: "09",
-        title: "Google Cloud Professional Data Engineer",
-        org: "GOOGLE CLOUD",
-        cat: "certifications",
-        badge: "CLOUD CERTIFIED",
-        icon: "database",
-        year: "2025",
-        desc: "Certified in building scalable data processing systems, BigQuery analytics, and Vertex AI MLOps pipelines on GCP.",
-        credId: "GCP-PDE-449210",
-        date: "September 2025",
-        verifyUrl: "https://cloud.google.com/certification"
+        title: "Joint Secretary — Cloud Nexus Club",
+        org: "KAMARAJ COLLEGE OF ENGINEERING & TECH",
+        cat: "leadership",
+        badge: "👥 ELECTED LEADERSHIP",
+        icon: "users",
+        year: "2025 - 2026",
+        desc: "Elected Joint Secretary of Cloud Nexus Club, organizing technical hackathons, cloud workshops, student mentorship, and community initiatives.",
+        credId: "CNC-JOINT-SEC",
+        date: "2025 - 2026",
+        verifyUrl: "https://kamarajengg.edu.in"
       },
       {
         id: "10",
-        title: "Open Source AI Contributor Honors",
-        org: "HUGGING FACE & LANGCHAIN",
-        cat: "hackathons",
-        badge: "OPEN SOURCE",
-        icon: "git-branch",
+        title: "Obedient Student of the Year 2025",
+        org: "ACADEMIC INSTITUTION",
+        cat: "leadership",
+        badge: "🏅 ACADEMIC RECOGNITION",
+        icon: "shield-check",
         year: "2025",
-        desc: "Recognized for key open-source pull requests enhancing multi-modal agent tools and vector store connectors.",
-        credId: "HF-LC-CONTRIB-25",
-        date: "February 2025",
-        verifyUrl: "https://github.com/viswanth"
+        desc: "Recognized for discipline, academic consistency, and student conduct leadership.",
+        credId: "STUDENT-AWARD-2025",
+        date: "2025",
+        verifyUrl: "https://kamarajengg.edu.in"
+      },
+      {
+        id: "11",
+        title: "AI/ML Internship & 10+ Shipped Projects",
+        org: "PANITH INNOVATIONS",
+        cat: "certifications",
+        badge: "INTERNSHIP FELLOWSHIP",
+        icon: "cpu",
+        year: "2026",
+        desc: "Completed AI/ML internship developing 10+ practical projects including KCET Chatbot, CNN Fire Detection, dataset creation, and voice assistants.",
+        credId: "PANITH-10-MILESTONE",
+        date: "February 2026",
+        verifyUrl: "https://panithinnovations.com"
+      },
+      {
+        id: "12",
+        title: "Web Development Internship",
+        org: "KEVELL GLOBAL SOLUTIONS, MADURAI",
+        cat: "certifications",
+        badge: "FULL-STACK INTERNSHIP",
+        icon: "layers",
+        year: "2025",
+        desc: "Gained hands-on professional web development experience using React, Node.js, Express, and MySQL databases.",
+        credId: "KEVELL-WEB-DEV",
+        date: "2025",
+        verifyUrl: "https://kevellk.com"
+      },
+      {
+        id: "13",
+        title: "Associate Trainee Internship Offer",
+        org: "TECHNOSPRINT INFO SOLUTIONS",
+        cat: "certifications",
+        badge: "CAREER MILESTONE",
+        icon: "award",
+        year: "2026",
+        desc: "Received formal Associate Trainee Offer Letter (1 month internship) at Technosprint Info Solutions.",
+        credId: "TECHNOSPRINT-TRAINEE",
+        date: "2026",
+        verifyUrl: "https://technosprint.com"
+      },
+      {
+        id: "14",
+        title: "Nexus Digital AI Media — 4 Years Experience",
+        org: "NEXUS DIGITAL AI MEDIA",
+        cat: "certifications",
+        badge: "INDUSTRY EXPERIENCE",
+        icon: "sparkles",
+        year: "2022 - PRESENT",
+        desc: "4 years of hands-on experience in AI/ML, Generative AI, Full-Stack Development, and Digital Media Technology.",
+        credId: "NEXUS-AI-MEDIA-4Y",
+        date: "2022 - Present",
+        verifyUrl: "https://nexusdigital.ai"
       }
     ];
 
@@ -956,10 +1150,14 @@
     }
     requestAnimationFrame(loop);
 
-    /* ================= THEME SYSTEM ================= */
+    /* ================= HINODE & NICHIBETSU ULTRA-LUXURY THEME SYSTEM ================= */
     function initThemeSystem() {
       const toggleBtns = [document.getElementById('themeToggle'), document.getElementById('mThemeToggle')].filter(Boolean);
-      
+      const lux = document.getElementById('luxThemeTransition');
+      let isTransitioning = false;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
@@ -979,14 +1177,58 @@
         if (window.lucide) lucide.createIcons();
       }
 
+      function triggerLuxTransition(nextTheme, event) {
+        if (reduced || !lux) {
+          applyTheme(nextTheme);
+          return;
+        }
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        if (event && event.clientX) {
+          lux.style.setProperty('--lux-x', `${event.clientX}px`);
+          lux.style.setProperty('--lux-y', `${event.clientY}px`);
+        } else {
+          lux.style.setProperty('--lux-x', '50%');
+          lux.style.setProperty('--lux-y', '50%');
+        }
+
+        const isLightToDark = nextTheme === 'dark';
+        const transitionClass = isLightToDark ? 'l2d' : 'd2l';
+
+        document.documentElement.classList.add('lux-animating-surfaces');
+        lux.className = 'lux-theme-transition';
+        void lux.offsetWidth;
+
+        // Start transition
+        lux.classList.add('lux-active', transitionClass, 'lux-animating');
+
+        // Midpoint theme swap (~280ms) under silk mask
+        setTimeout(() => {
+          applyTheme(nextTheme);
+        }, 280);
+
+        // Dissolve atmospheric overlay softly (500 - 680ms)
+        setTimeout(() => {
+          lux.classList.remove('lux-active');
+        }, 520);
+
+        // Complete cleanup (720ms)
+        setTimeout(() => {
+          lux.className = 'lux-theme-transition';
+          document.documentElement.classList.remove('lux-animating-surfaces');
+          isTransitioning = false;
+        }, 720);
+      }
+
       const currentTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('theme') || 'light';
       applyTheme(currentTheme);
 
       toggleBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
           const cur = document.documentElement.getAttribute('data-theme') || 'light';
           const next = cur === 'light' ? 'dark' : 'light';
-          applyTheme(next);
+          triggerLuxTransition(next, e);
         });
       });
     }

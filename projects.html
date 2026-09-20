@@ -133,26 +133,26 @@
     @media (max-width: 1180px) { .rail { display: none; } }
 
     /* Nav Header */
-    #nav { position: fixed; top: 18px; left: 50%; transform: translate(-50%, 0); z-index: 40; width: min(960px, 94%); height: 58px;
-      display: flex; align-items: center; justify-content: space-between; padding: 0 1.4rem; border-radius: 999px;
-      border: 1px solid var(--line); background: rgba(16,7,10,.42); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
-      box-shadow: 0 14px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,230,220,.045);
+    #nav { position: fixed; top: 18px; left: 50%; transform: translate(-50%, 0); z-index: 40; width: min(1040px, 95%); height: 58px;
+      display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: 0 1.2rem; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(16,7,10,.55); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      box-shadow: 0 14px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,230,220,.05);
       transition: background .5s, border-color .5s; }
     #nav.scrolled { background: rgba(12,5,7,.72); border-color: rgba(226,170,160,.2); }
-    .brand { display: flex; align-items: baseline; gap: 4px; }
+    .brand { display: flex; align-items: baseline; gap: 4px; flex-shrink: 0; }
     .b-v { font-family: var(--fd); font-weight: 700; font-size: 1.35rem; background: linear-gradient(180deg,#f9f2e8,#c2a89e); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .b-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--scar); box-shadow: 0 0 8px var(--scar); }
 
-    .nav-links { display: flex; gap: .15rem; }
-    .nav-links a { position: relative; font-family: var(--fm); font-size: 10.5px; letter-spacing: .18em; color: var(--ink3); padding: .6rem .85rem; border-radius: 999px; transition: color .35s; }
+    .nav-links { display: flex; gap: .1rem; }
+    .nav-links a { position: relative; font-family: var(--fm); font-size: 10px; letter-spacing: .14em; color: var(--ink3); padding: .5rem .65rem; border-radius: 999px; white-space: nowrap; transition: color .35s; }
     .nav-links a:hover, .nav-links a.active { color: var(--champ); }
     .nav-links a::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 3px; height: 3px; background: var(--scar); transform: translateX(-50%) rotate(45deg) scale(0); transition: transform .35s var(--e); }
     .nav-links a.active::after { transform: translateX(-50%) rotate(45deg) scale(1); }
 
-    .nav-status { display: flex; align-items: center; gap: .55rem; font-size: 9px; letter-spacing: .26em; color: var(--ink3); }
-    .nav-status b { width: 5px; height: 5px; border-radius: 50%; background: var(--scar); box-shadow: 0 0 8px var(--scar); animation: pulse 2.4s ease-in-out infinite; }
+    .nav-status { display: inline-flex; align-items: center; gap: .55rem; padding: .38rem .85rem; border-radius: 999px; background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.3); color: #4ade80; font-family: var(--fm); font-size: 9.5px; font-weight: 600; letter-spacing: .16em; white-space: nowrap; flex-shrink: 0; box-shadow: 0 0 16px rgba(34,197,94,.15); transition: all .35s var(--e); }
+    .nav-status b { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e, 0 0 14px rgba(34,197,94,.7); animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
     @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
-    #menuBtn { display: none; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; place-items: center; color: var(--ink2); }
+    #menuBtn { display: none; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; place-items: center; color: var(--ink2); flex-shrink: 0; }
     #menuBtn svg { width: 16px; height: 16px; }
 
     /* Mobile Menu */
@@ -300,8 +300,8 @@
     [data-theme="light"] .nav-links a { color: var(--ink3); }
     [data-theme="light"] .nav-links a:hover, [data-theme="light"] .nav-links a.active { color: var(--ink); }
     [data-theme="light"] .nav-links a::after { background: var(--crim); }
-    [data-theme="light"] .nav-status { color: var(--ink3); }
-    [data-theme="light"] .nav-status b { background: var(--scar); box-shadow: 0 0 6px rgba(192,39,71,.6); }
+    [data-theme="light"] .nav-status { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.35); color: #047857; box-shadow: 0 0 12px rgba(16,185,129,.15); }
+    [data-theme="light"] .nav-status b { background: #10b981; box-shadow: 0 0 8px #10b981; }
     [data-theme="light"] #menuBtn { border-color: var(--line); color: var(--ink2); }
 
     [data-theme="light"] #mmenu {
@@ -339,6 +339,141 @@
       margin-top: 1.5rem; width: fit-content; transition: all .35s var(--e);
     }
     .m-theme-btn:hover { border-color: var(--crim); color: var(--crim); }
+
+    /* ============ HINODE & NICHIBETSU ULTRA-LUXURY THEME TRANSITION ============ */
+    .lux-theme-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      contain: strict;
+      will-change: opacity;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+    }
+
+    .lux-theme-transition.lux-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Layered Silk Parallax Veils */
+    .lux-veil {
+      position: absolute;
+      inset: -15%;
+      opacity: 0;
+      transform-origin: var(--lux-x, 50%) var(--lux-y, 50%);
+      will-change: transform, opacity;
+    }
+
+    /* DARK -> LIGHT (Hinode 日の出 / Sun Awakening) */
+    .lux-theme-transition.d2l .lux-veil-bg {
+      background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), #fffdfa 0%, #fdf5e6 35%, rgba(242, 212, 146, 0.75) 65%, transparent 100%);
+      filter: blur(12px);
+    }
+    .lux-theme-transition.d2l .lux-veil-core {
+      background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), rgba(253, 251, 247, 0.98) 0%, rgba(245, 239, 228, 0.9) 55%, transparent 88%);
+      filter: blur(4px);
+    }
+
+    /* LIGHT -> DARK (Nichibetsu 日没 / Crimson Twilight) */
+    .lux-theme-transition.l2d .lux-veil-bg {
+      background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), #080405 0%, #1a080d 40%, rgba(128, 15, 47, 0.8) 70%, transparent 100%);
+      filter: blur(12px);
+    }
+    .lux-theme-transition.l2d .lux-veil-core {
+      background: radial-gradient(circle at var(--lux-x, 50%) var(--lux-y, 50%), rgba(8, 4, 5, 0.98) 0%, rgba(13, 5, 8, 0.92) 58%, transparent 88%);
+      filter: blur(4px);
+    }
+
+    /* Anamorphic Glass Refraction Pass */
+    .lux-refraction {
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      pointer-events: none;
+      opacity: 0;
+      transform: rotate(-20deg) translateY(-85%);
+      will-change: transform, opacity;
+    }
+
+    .lux-theme-transition.d2l .lux-refraction {
+      background: linear-gradient(180deg, 
+        transparent 48.8%, 
+        rgba(242, 212, 146, 0.4) 49.5%, 
+        #ffffff 50%, 
+        rgba(232, 160, 90, 0.5) 50.5%, 
+        transparent 51.2%
+      );
+      filter: drop-shadow(0 0 16px rgba(242, 212, 146, 0.7));
+    }
+
+    .lux-theme-transition.l2d .lux-refraction {
+      background: linear-gradient(180deg, 
+        transparent 48.8%, 
+        rgba(192, 39, 71, 0.4) 49.5%, 
+        #c02747 50%, 
+        rgba(74, 10, 30, 0.6) 50.5%, 
+        transparent 51.2%
+      );
+      filter: drop-shadow(0 0 16px rgba(192, 39, 71, 0.8));
+    }
+
+    /* Keyframe Animations */
+    @keyframes luxVeilBgExpand {
+      0% { opacity: 0; transform: scale(0.12); }
+      35% { opacity: 0.95; }
+      100% { opacity: 1; transform: scale(2.6); }
+    }
+
+    @keyframes luxVeilCoreExpand {
+      0% { opacity: 0; transform: scale(0.06); }
+      45% { opacity: 0.98; }
+      100% { opacity: 1; transform: scale(2.2); }
+    }
+
+    @keyframes luxRefractionPass {
+      0% { opacity: 0; transform: rotate(-20deg) translateY(-85%); }
+      22% { opacity: 0.9; }
+      78% { opacity: 0.9; }
+      100% { opacity: 0; transform: rotate(-20deg) translateY(85%); }
+    }
+
+    .lux-theme-transition.lux-animating .lux-veil-bg {
+      animation: luxVeilBgExpand 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .lux-theme-transition.lux-animating .lux-veil-core {
+      animation: luxVeilCoreExpand 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .lux-theme-transition.lux-animating .lux-refraction {
+      animation: luxRefractionPass 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Native Surface Transitions */
+    html.lux-animating-surfaces body,
+    html.lux-animating-surfaces #nav,
+    html.lux-animating-surfaces .proj-card,
+    html.lux-animating-surfaces .achievement-card,
+    html.lux-animating-surfaces .card,
+    html.lux-animating-surfaces .panel,
+    html.lux-animating-surfaces footer,
+    html.lux-animating-surfaces button,
+    html.lux-animating-surfaces a {
+      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lux-theme-transition { display: none !important; }
+    }
 
     /* Pages: Projects Page Specific Light Overrides */
     .au {
@@ -458,6 +593,13 @@
   <span class="rail l" aria-hidden="true">VISWANTH — DECLASSIFIED MISSIONS</span>
   <span class="rail r" aria-hidden="true"><b>日</b> · MMXXVI</span>
 
+  <!-- ======= HINODE & NICHIBETSU ULTRA-LUXURY THEME TRANSITION ======= -->
+  <div id="luxThemeTransition" class="lux-theme-transition" aria-hidden="true">
+    <div class="lux-veil lux-veil-bg"></div>
+    <div class="lux-veil lux-veil-core"></div>
+    <div class="lux-refraction"></div>
+  </div>
+
   <!-- ======= NAV ======= -->
   <header id="nav">
     <a class="brand" href="index.html#home"><span class="b-v">VK</span><span class="b-dot"></span></a>
@@ -511,7 +653,7 @@
       <!-- Toolbar / Filters -->
       <div class="toolbar">
         <div class="filter-tabs">
-          <button class="tab-btn magnetic active" data-mag=".2" data-cat="all">ALL (8)</button>
+          <button class="tab-btn magnetic active" data-mag=".2" data-cat="all">ALL (22)</button>
           <button class="tab-btn magnetic" data-mag=".2" data-cat="aiml">AI / ML</button>
           <button class="tab-btn magnetic" data-mag=".2" data-cat="fullstack">FULL-STACK</button>
           <button class="tab-btn magnetic" data-mag=".2" data-cat="genai">GENERATIVE AI</button>
@@ -574,163 +716,443 @@
     const PROJECTS_DATA = [
       {
         id: "01",
-        title: "AURA-NEXUS",
-        tagline: "Autonomous Agentic AI Infrastructure",
-        cat: "aiml",
-        status: "PRODUCTION READY",
-        img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-        desc: "Enterprise multi-agent orchestration framework with real-time tool execution, zero-trust security context, and self-correcting neural feedback loops.",
-        problem: "Enterprise workflows break when encountering unstructured multi-step tasks requiring heterogeneous data sources.",
-        solution: "Built a swarm of specialized LLM agents with dynamic DAG planning, isolated tool execution sandboxes, and stateful memory persistence.",
-        tech: ["Python", "PyTorch", "LangChain", "FastAPI", "Redis", "Docker"],
+        title: "RATIONX",
+        tagline: "GovTech Public Distribution System Modernization Platform",
+        cat: "fullstack",
+        status: "ENTERPRISE ARCHITECTURE",
+        img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
+        desc: "Enterprise workflow modernization platform designed to streamline India’s Public Distribution System across District Supply Officers, Warehouse Managers, FPS Officers, and Admins.",
+        problem: "Paper-heavy public distribution workflows lack real-time visibility, role-specific access controls, and transparent supply chain audit logs.",
+        solution: "Engineered a centralized multi-role portal featuring role-based access control, real-time inventory tracking, vehicle fleet operations, and tamper-evident activity logging.",
+        tech: ["React", "Node.js", "Express", "PostgreSQL", "Role-Based Auth"],
         feats: [
-          "Dynamic DAG-based agent workflow graph execution",
-          "Sub-50ms vector semantic memory indexing via Redis",
-          "Zero-trust tool execution isolation with telemetry logging",
-          "Self-correcting prompt retry & error recovery loops"
+          "Multi-role authentication (DSO, Warehouse Manager, FPS Officer, Admin)",
+          "Centralized admin management of users, vehicles, warehouses, and permissions",
+          "Operational supply chain analytics & real-time inventory tracking",
+          "Comprehensive activity audit logs and role-specific dashboard views"
         ],
-        gh: "https://github.com/viswanth",
-        live: "https://aura-nexus.dev"
+        gh: "https://github.com/viswanth5/rationx",
+        live: "https://rationx.dev"
       },
       {
         id: "02",
-        title: "SYNAPSE-VISION",
-        tagline: "Real-Time Spatial Intelligence Engine",
-        cat: "cv",
-        status: "60 FPS DEPLOYED",
-        img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
-        desc: "Edge-deployed multi-camera computer vision system with 60FPS object tracking, depth estimation, and threat anomaly detection.",
-        problem: "Traditional surveillance video feeds require manual monitoring and introduce high processing latency on high-resolution streams.",
-        solution: "Engineered a CUDA-optimized TensorRT pipeline achieving 60 FPS multi-stream spatial tracking and instant anomaly alerts.",
-        tech: ["C++", "CUDA", "TensorRT", "OpenCV", "YOLOv8", "WebRTC"],
+        title: "SQUARETEN",
+        tagline: "AI-Enhanced Construction & Real Estate Showcase",
+        cat: "fullstack",
+        status: "SHIPPED & LIVE",
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+        desc: "Ultra-premium real estate platform featuring dynamic Tamil Nadu plot interactive mapping, auto-carousels, AI plot recommendation tools, and GSAP smooth scroll animations.",
+        problem: "Traditional real estate portals fail to visually engage buyers or convey plot development layouts and local Madurai project geography effectively.",
+        solution: "Built a hardware-accelerated website featuring interactive map pin locations (Karuppiah Nagar, Kovilpapakudi), plot listings, consultancy forms, and AI recommendation tools.",
+        tech: ["React", "Vite", "GSAP", "ScrollTrigger", "Lenis", "AI Plot Engine"],
         feats: [
-          "Multi-camera synchronous spatial tracking at 60 FPS",
-          "Zero-copy GPU frame buffer processing",
-          "Monocular depth estimation and 3D bounding box projection",
-          "Low-bandwidth WebRTC streaming telemetry"
+          "GSAP + ScrollTrigger hardware-accelerated animation pipeline",
+          "Interactive Tamil Nadu project map with spatial plot pins & filterable inventory",
+          "AI-powered property & plot recommendation engine",
+          "Individual plot landing pages with dynamic auto-carousels"
         ],
-        gh: "https://github.com/viswanth",
-        live: "https://synapse-vision.dev"
+        gh: "https://github.com/viswanth5",
+        live: "https://squareten.in"
       },
       {
         id: "03",
-        title: "NEURAL-DRAFT",
-        tagline: "Generative AI CAD & Blueprint Synthesizer",
+        title: "AI FOLDER BUILDER",
+        tagline: "Autonomous Project Structure Generator",
         cat: "genai",
-        status: "BETA ENGINE",
-        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
-        desc: "Multimodal LLM + Diffusion pipeline converting natural language specifications into interactive 3D SVG engineering schematics.",
-        problem: "Architects and mechanical engineers spend hours converting conceptual specs into parametric CAD wireframes.",
-        solution: "Created a fine-tuned multimodal generative transformer that translates natural text prompts directly into layered vector SVGs and 3D mesh files.",
-        tech: ["Python", "Diffusers", "Three.js", "React", "TailwindCSS"],
+        status: "DEVELOPER TOOL",
+        img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+        desc: "Developer productivity tool that interprets natural language application descriptions and automatically scaffolds complete, best-practice project directory structures.",
+        problem: "Developers waste time creating complex, multi-layered directory boilerplate code manually for new projects.",
+        solution: "Created an AI tool that converts plain-text prompt descriptions into clean, best-practice folder structures across modern web and ML stacks.",
+        tech: ["Python", "Generative AI", "Gemini API", "AST Parser", "CLI / Web UI"],
         feats: [
-          "Natural language to 3D parametric blueprint conversion",
-          "Interactive WebGL 3D preview with exploding assembly view",
-          "Exportable DXF, SVG, and OBJ CAD format support",
-          "Fine-tuned latent diffusion model tailored for engineering geometry"
+          "Natural language description to folder-tree synthesis",
+          "Best-practice architecture patterns for React, Next.js, FastAPI, Express",
+          "Automated dependency link generation and file schema validation",
+          "Exportable scaffold scripts & direct project generator"
         ],
-        gh: "https://github.com/viswanth",
-        live: "https://neural-draft.dev"
+        gh: "https://github.com/viswanth5",
+        live: "https://folderbuilder.ai"
       },
       {
         id: "04",
-        title: "QUANT-FLOW",
-        tagline: "High-Frequency Algorithmic Trading Platform",
+        title: "MADURAI MAHALS",
+        tagline: "Traditional Luxury Marriage Hall Booking Platform",
         cat: "fullstack",
-        status: "LIVE ENGINE",
-        img: "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80",
-        desc: "Ultra-low latency Rust-powered quantitative analytics engine with real-time risk simulation and sentiment signal processing.",
-        problem: "High-frequency market microstructure arbitrage requires microsecond execution speeds and continuous risk surface recalibration.",
-        solution: "Wrote a lock-free asynchronous Rust trading core coupled with a FinBERT NLP sentiment analysis pipeline.",
-        tech: ["Rust", "Python", "FinBERT", "WebSockets", "TimescaleDB", "React"],
+        status: "PROPRIETARY PLATFORM",
+        img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80",
+        desc: "Culturally inspired, high-end online platform for discovering and booking marriage halls/mahals across Madurai with traditional red-and-yellow luxury theme and dual-language support.",
+        problem: "Discovering and booking authentic wedding mahals in Madurai lacks a unified, culturally resonant digital experience.",
+        solution: "Built MaduraiMahals.com with a traditional red-and-yellow luxury visual identity, bilingual English/Tamil support, venue pricing, media galleries, and direct booking features.",
+        tech: ["HTML5", "Vanilla CSS", "JavaScript", "Dual Language (EN/TA)", "Booking Engine"],
         feats: [
-          "Sub-100 microsecond order book tick parsing",
-          "Real-time Monte Carlo risk simulation across asset portfolios",
-          "FinBERT news sentiment alpha signal generation",
-          "Interactive Canvas candlestick chart with custom indicators"
+          "Traditional Tamil red-and-yellow luxury visual theme & responsive UI",
+          "Bilingual English & Tamil language accessibility engine",
+          "Comprehensive venue discovery with pricing, capacity, and amenity filters",
+          "Interactive booking requests, venue inquiries, and facility showcases"
         ],
-        gh: "https://github.com/viswanth",
-        live: "https://quant-flow.dev"
+        gh: "https://github.com/viswanth5/Tanjiro-themed-portfolio",
+        live: "https://maduraimahals.com"
       },
       {
         id: "05",
-        title: "HYPER-GRAPH",
-        tagline: "Distributed Knowledge Graph & RAG Engine",
+        title: "FINGUARD AI",
+        tagline: "Agentic Compliance Copilot for Fintech APIs",
         cat: "aiml",
-        status: "OPEN SOURCE",
-        img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-        desc: "Sub-millisecond vector indexing platform leveraging hybrid graph-RAG retrieval for dynamic enterprise memory.",
-        problem: "Standard vector search engines suffer from semantic hallucination and fail to track relational entity hierarchies.",
-        solution: "Combined graph database entity traversals with dense vector embeddings to form a hybrid GraphRAG retrieval engine.",
-        tech: ["Python", "Neo4j", "Qdrant", "FastAPI", "GraphQL"],
+        status: "RUNNER-UP — TECHATHONX'26",
+        img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80",
+        desc: "Intelligent compliance & fraud prevention assistant using Random Forest, Isolation Forest anomaly detection, AML risk scoring, and automated document OCR onboarding.",
+        problem: "Fintech payment processing systems require immediate anomaly detection and automated Anti-Money Laundering (AML) risk evaluation to prevent financial fraud.",
+        solution: "Built a transaction analyzer extracting amount, rate per minute, and KYC status, passing features to ML anomaly models to output risk scores and automated compliance decisions.",
+        tech: ["Python", "Scikit-Learn", "Random Forest", "Isolation Forest", "OCR", "NLP"],
         feats: [
-          "Hybrid GraphRAG merging vector similarity with entity graphs",
-          "Sub-millisecond vector lookup over 10M+ embeddings",
-          "Automated entity extraction and relationship disambiguation",
-          "GraphQL interface for flexible knowledge graph queries"
+          "Real-time transaction feature extraction (amount, frequency, KYC status)",
+          "Isolation Forest & Random Forest risk classification engine",
+          "AML risk scoring and compliance rule enforcement",
+          "OCR document extraction for streamlined customer onboarding"
         ],
-        gh: "https://github.com/viswanth",
-        live: "https://hyper-graph.dev"
+        gh: "https://github.com/viswanth5",
+        live: "https://finguard-ai.dev"
       },
       {
         id: "06",
-        title: "VOX-PLASMA",
-        tagline: "Ultra-Low Latency Neural Speech Synthesizer",
+        title: "KCET PREPARATION CHATBOT",
+        tagline: "AI Student Assistant & College QA Engine",
         cat: "genai",
-        status: "REALTIME STREAMING",
-        img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",
-        desc: "Real-time streaming voice cloning and emotional text-to-speech engine built for interactive conversational AI agents.",
-        problem: "Conversational voice agents suffer from high latency pauses (>1.5s) making interactive dialogue feel unnatural.",
-        solution: "Developed a streaming neural vocoder generating 24kHz audio chunks with under 150ms time-to-first-audio byte.",
-        tech: ["Python", "PyTorch", "ONNX Runtime", "WebAudio API"],
+        status: "1ST PRIZE HACKATHON WINNER",
+        img: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
+        desc: "AI-powered conversational chatbot built for KCET aspirants providing course details, college admissions info, campus data, voice interaction, and chat history.",
+        problem: "Students and admission aspirants struggle to quickly access verified information regarding college courses, cutoffs, and campus facilities.",
+        solution: "Engineered a custom educational dataset and integrated Gemini API into a responsive Flask web interface with voice recognition and dark/light themes.",
+        tech: ["Python", "Flask", "Gemini API", "HTML", "CSS", "JavaScript", "Web Speech API"],
         feats: [
-          "Sub-150ms time-to-first-audio latency",
-          "Zero-shot 3-second voice cloning capability",
-          "Controllable emotional prosody and speech rate",
-          "WebAudio API streaming player integration"
+          "AI-driven conversational Q&A over custom college dataset",
+          "Voice-based speech interaction and animated interface",
+          "Chat history persistence and dark/light theme toggle",
+          "Responsive, student-focused conversational UI"
         ],
-        gh: "https://github.com/viswanth",
-        live: "https://vox-plasma.dev"
+        gh: "https://github.com/viswanth5",
+        live: "https://kcet-bot.dev"
       },
       {
         id: "07",
-        title: "OMNI-VISION 3D",
-        tagline: "Implicit Neural Radiance Field (NeRF) Suite",
-        cat: "cv",
-        status: "RESEARCH ENGINE",
-        img: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=800&q=80",
-        desc: "WebGL-accelerated 3D reconstruction system converting sparse multi-angle video frames into volumetric 3D Gaussian splats.",
-        problem: "Creating high-fidelity 3D assets from real-world objects traditionally requires expensive LIDAR scanners.",
-        solution: "Built a 3D Gaussian Splatting engine that renders photorealistic volumetric 3D scenes directly in web browser viewports.",
-        tech: ["Python", "CUDA", "WebGL", "Three.js", "PyTorch"],
+        title: "PITCHBASE AI",
+        tagline: "AI Business Copilot & ATS Resume Intelligence",
+        cat: "genai",
+        status: "ACTIVE PRODUCTION",
+        img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80",
+        desc: "AI startup copilot converting raw business ideas into structured pitch decks, market roadmaps, financial plans, and ATS resume analysis.",
+        problem: "Early-stage founders struggle to structure problem statements, solution framing, market sizing, business models, and investor pitch decks.",
+        solution: "Built PitchBase using Gemini-style AI integrations, TF-IDF, Cosine Similarity, and Express/Node.js to generate structured proposals, ATS reports, and roadmaps.",
+        tech: ["Python", "Flask", "Node.js", "Express", "Gemini API", "MySQL", "Redis"],
         feats: [
-          "Real-time 60 FPS WebGL 3D Gaussian Splat rendering",
-          "Sparse video frame camera pose estimation (COLMAP integration)",
-          "Sub-minute neural radiance scene training",
-          "Interactive camera path generation & rendering export"
+          "AI Business Mentor guiding founders from raw concept to pitch deck",
+          "Structured Pitch Builder (Problem, Market, Business Model, Financials)",
+          "ATS Resume Checker utilizing TF-IDF and Logistic Regression",
+          "Redis caching pipeline and user chat history authentication"
         ],
-        gh: "https://github.com/viswanth",
-        live: "https://omni-vision.dev"
+        gh: "https://github.com/viswanth5/pitchbase",
+        live: "https://pitchbase.vercel.app"
       },
       {
         id: "08",
-        title: "CYBER-SHIELD AI",
-        tagline: "Autonomous Network Threat Prevention Suite",
+        title: "TEMPLE CITY HOTELS",
+        tagline: "South Indian Luxury Culinary & Hospitality Web Experience",
         cat: "fullstack",
-        status: "ACTIVE SECURITY",
-        img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80",
-        desc: "Self-healing anomaly detection framework observing kernel-level telemetry and isolating zero-day exploits in real time.",
-        problem: "Zero-day network exploits bypass traditional signature-based firewalls before security teams can patch them.",
-        solution: "Engineered an eBPF kernel event listener coupled with an unsupervised isolation forest anomaly detector.",
-        tech: ["eBPF", "C", "Python", "Go", "Grafana", "Kubernetes"],
+        status: "PRODUCTION WEB APP",
+        img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+        desc: "Ultra-premium web platform for Madurai's famous restaurant chain combining 20+ years of culinary heritage, signature dishes, rooms, and hotel experience.",
+        problem: "Traditional restaurant websites focus solely on food menus without conveying brand legacy, Tamil cultural heritage, and luxury hospitality.",
+        solution: "Crafted a visual storytelling experience using React, Vite, Tailwind CSS v4, Framer Motion, and GSAP smooth animations.",
+        tech: ["React", "Vite", "Tailwind CSS v4", "Framer Motion", "GSAP", "React Router"],
         feats: [
-          "eBPF kernel probe telemetry monitoring with zero overhead",
-          "Unsupervised anomaly detection for zero-day exploit isolation",
-          "Automated micro-segmentation and IP quarantine rules",
-          "Real-time Grafana dashboard integration"
+          "Experience-driven hero section with South Indian luxury aesthetic",
+          "Brand statistics counter (20+ years, 20+ outlets, 1M+ happy guests)",
+          "Signature culinary showcase and online room booking sections",
+          "Smooth scroll animations and mobile-first responsive layout"
         ],
-        gh: "https://github.com/viswanth",
-        live: "https://cyber-shield.dev"
+        gh: "https://github.com/viswanth5",
+        live: "https://templecityhotels.com"
+      },
+      {
+        id: "09",
+        title: "PLOTPRO CRM",
+        tagline: "Real Estate SaaS & Property Lead Management System",
+        cat: "fullstack",
+        status: "SaaS DEPLOYED",
+        img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+        desc: "Specialized CRM built for real estate teams to track property leads, client follow-ups, sales pipelines, plot inventory, and performance analytics.",
+        problem: "Real estate agencies lack tailor-made CRM software for tracking land sales, plot availability, and customer follow-up schedules.",
+        solution: "Architected a Gold + Cream + Slate themed dashboard in React, TypeScript, and Supabase with interactive Recharts analytics and realtime updates.",
+        tech: ["React", "TypeScript", "Vite", "Supabase", "Framer Motion", "Recharts"],
+        feats: [
+          "Lead management pipeline with automated follow-up tracking",
+          "Property & plot inventory management with live status tags",
+          "Interactive analytics dashboard built with Recharts",
+          "Supabase PostgreSQL backend with realtime data syncing"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://plotprocrm.com"
+      },
+      {
+        id: "10",
+        title: "AI-POWERED FRA ATLAS / WEBGIS",
+        tagline: "WebGIS Decision Support System for Forest Rights Act",
+        cat: "aiml",
+        status: "GOVTECH DECISION SUPPORT",
+        img: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80",
+        desc: "GIS-based decision support system for mapping tribal forest rights claims, land assets, document OCR parsing, and conversational AI guidance.",
+        problem: "Processing Forest Rights Act (FRA) land claims manually requires searching through spatial boundaries and unstructured legal documents.",
+        solution: "Combined WebGIS mapping layers with OCR, Named Entity Recognition (NER), and a natural language FRA Chatbot to analyze land assets automatically.",
+        tech: ["Python", "WebGIS", "Leaflet", "Pytesseract OCR", "spaCy NER", "Flask"],
+        feats: [
+          "Interactive WebGIS map visualization for forest land boundaries & assets",
+          "Automated OCR & NER document extraction from paper land claims",
+          "Conversational FRA Chatbot for answering land rights inquiries",
+          "Structured spatial decision-support dashboard"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://fra-atlas.gov"
+      },
+      {
+        id: "11",
+        title: "PATIENT X",
+        tagline: "Decentralized AI Healthcare Data Marketplace",
+        cat: "aiml",
+        status: "🥈 2ND PLACE — SRM AI HACKATHON",
+        img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
+        desc: "Medical data marketplace connecting patients and medical researchers through secure AI analysis, data privacy, and incentive distribution.",
+        problem: "Medical data remains locked in siloes while patients receive zero value for sharing health records for research.",
+        solution: "Built a secure platform where patients monetize anonymized medical records for medical AI research while maintaining privacy control.",
+        tech: ["Python", "Artificial Intelligence", "Blockchain Concepts", "React", "Flask"],
+        feats: [
+          "Patient-controlled medical record upload and encryption",
+          "AI-assisted anonymization and feature verification pipeline",
+          "Marketplace portal connecting medical researchers with datasets",
+          "Award-winning concept presented at SRM Madurai AI Hackathon"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://patientx.dev"
+      },
+      {
+        id: "12",
+        title: "CODE COLLABORATOR",
+        tagline: "Real-Time Collaborative Virtual Coding Rooms",
+        cat: "fullstack",
+        status: "4TH PLACE — IEEE IGNITE EXPO",
+        img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
+        desc: "Interactive platform enabling developers and students to write, debug, and review code together in real-time virtual coding rooms.",
+        problem: "Remote pair programming and student technical collaboration often suffer from out-of-sync code editors.",
+        solution: "Created real-time collaborative coding rooms with synchronized code editing, chat, and instant execution capabilities.",
+        tech: ["Node.js", "Express", "Socket.io", "Monaco Editor", "React"],
+        feats: [
+          "Multi-user real-time virtual coding rooms with sub-50ms sync",
+          "Embedded code execution sandbox supporting multiple languages",
+          "Integrated collaborative room chat and cursor location tracking",
+          "Presented at IEEE Ignite Expo (Kalasalingam College) — Prize ₹4,000"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://code-collab.dev"
+      },
+      {
+        id: "13",
+        title: "CNN FIRE DETECTION SYSTEM",
+        tagline: "Computer Vision Real-Time Fire & Flame Classifier",
+        cat: "cv",
+        status: "MODEL DEPLOYED",
+        img: "https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?auto=format&fit=crop&w=800&q=80",
+        desc: "Computer vision system capable of classifying fire hazard threats from image uploads and live video feeds using a custom Convolutional Neural Network.",
+        problem: "Early detection of structural and environmental fires is critical to minimizing damage before manual alarms trigger.",
+        solution: "Trained a custom CNN model using TensorFlow/Keras on preprocessed fire/non-fire imagery and deployed it behind a Flask inference web interface.",
+        tech: ["Python", "TensorFlow", "Keras", "CNN", "OpenCV", "Flask"],
+        feats: [
+          "Custom Convolutional Neural Network for fire/no-fire image classification",
+          "Image and video feed preprocessing pipeline",
+          "Flask web application interface for instant model inference",
+          "Automated alert notification system upon fire detection"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://firedetect.ai"
+      },
+      {
+        id: "14",
+        title: "HALLEYX DASHBOARD BUILDER",
+        tagline: "Customizable Drag-and-Drop Dashboard System",
+        cat: "fullstack",
+        status: "ENGINEER CHALLENGE WINNER",
+        img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+        desc: "Flexible dashboard builder featuring drag-and-drop GridStack layout management, dynamic Chart.js visualizations, SheetJS excel parsing, and Supabase auth.",
+        problem: "Multi-user analytics applications often mistakenly bleed state across user accounts if user IDs are not tied strictly to saved dashboard configs.",
+        solution: "Resolved account data leaks by binding stored dashboard layouts directly to auth.users(id) in Supabase PostgreSQL.",
+        tech: ["HTML", "CSS", "JavaScript", "GridStack", "Chart.js", "Supabase", "SheetJS"],
+        feats: [
+          "Drag-and-drop widget grid layout using GridStack.js",
+          "KPI cards, Chart.js graphs, DataTables, and SheetJS spreadsheet parsing",
+          "Supabase multi-user authentication with strict row-level security",
+          "Vercel automated deployment and real-time state persistence"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://halleyx-dashboard.vercel.app"
+      },
+      {
+        id: "15",
+        title: "INTERACTIVE AI QUIZ PLATFORM",
+        tagline: "Generative AI Educational Assessment Engine",
+        cat: "genai",
+        status: "EDTECH INTERNSHIP PROJECT",
+        img: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+        desc: "EdTech platform that leverages Generative AI to generate context-aware quizzes, interactive assessments, and dynamic feedback for students.",
+        problem: "Static multiple-choice quizzes fail to adapt to a student's individual learning curve or create novel question sets automatically.",
+        solution: "Built an AI quiz engine that synthesizes unique questions on demand from study materials and grades student responses instantaneously.",
+        tech: ["Python", "Generative AI", "Gemini API", "HTML5", "CSS3", "JavaScript"],
+        feats: [
+          "Dynamic AI question generation tailored to subject modules",
+          "Interactive timing and student engagement scoring",
+          "Automated assessment evaluation and rationale feedback",
+          "Developed during 10+ project Panith Innovations internship"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://aiquiz.dev"
+      },
+      {
+        id: "16",
+        title: "AI CAREER DEVELOPMENT HUB",
+        tagline: "AI Mentorship & Personalized Career Roadmaps",
+        cat: "genai",
+        status: "DEVELOPED PLATFORM",
+        img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
+        desc: "Career tech platform guiding students from goal formulation to job readiness with AI learning roadmaps, resume builders, and interview prep.",
+        problem: "Students lack personalized, step-by-step guidance when pivoting into competitive technology roles.",
+        solution: "Engineered an AI mentor system that creates customized skill-building roadmaps, evaluates resumes, and conducts mock interview sessions.",
+        tech: ["Python", "Flask", "Gemini API", "React", "Tailwind CSS"],
+        feats: [
+          "Structured AI career roadmaps generated from target job goals",
+          "Integrated Resume Builder with instant feedback suggestions",
+          "AI mock interview practice partner with evaluation reports",
+          "Conversational AI Mentor for ongoing career guidance"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://aicareerhub.dev"
+      },
+      {
+        id: "17",
+        title: "ENTREPRENEUR CHATBOT",
+        tagline: "AI Business Mentor & Startup Advisor",
+        cat: "genai",
+        status: "STREAMLIT DEPLOYMENT",
+        img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+        desc: "Conversational AI assistant built in Streamlit providing strategic guidance, business model advice, and pitch feedback for early founders.",
+        problem: "Aspiring entrepreneurs need instant, knowledgeable feedback on business proposals without hiring expensive consultants.",
+        solution: "Built a specialized Streamlit chatbot utilizing Generative AI models to answer business strategy, monetization, and go-to-market queries.",
+        tech: ["Python", "Streamlit", "Generative AI", "Voice Engine"],
+        feats: [
+          "AI business chat assistant with startup mentorship prompts",
+          "Voice interaction capability and chat session memory",
+          "Theme toggle options and responsive Streamlit layout",
+          "Foundation project establishing expertise in AI business tools"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://entrepreneur-bot.streamlit.app"
+      },
+      {
+        id: "18",
+        title: "DAILY REMINDER & MANAGEMENT APP",
+        tagline: "Personal Management & Secure Document Vault",
+        cat: "fullstack",
+        status: "MOBILE UTILITY",
+        img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80",
+        desc: "All-in-one personal management mobile application covering daily tasks, fitness tracking, expense management, and encrypted document storage.",
+        problem: "Users rely on fragmented separate apps for tracking tasks, calculating fitness metrics, logging budgets, and storing key identity documents.",
+        solution: "Consolidated personal management into a single mobile app featuring task scheduling, money tracking, fitness calculators, and a 5-document vault.",
+        tech: ["React Native / Mobile UI", "JavaScript", "Local Vault Storage"],
+        feats: [
+          "Daily task planner with reminder notifications",
+          "Fitness tracking & body composition metrics calculator",
+          "Personal money management and expense logger",
+          "Secure storage vault for up to 5 critical personal documents"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://dailyreminder.app"
+      },
+      {
+        id: "19",
+        title: "HOURLY HUB",
+        tagline: "Flexible Part-Time & Hourly Job Marketplace",
+        cat: "fullstack",
+        status: "PRODUCT MARKETPLACE",
+        img: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80",
+        desc: "Job marketplace platform bridging the gap between local businesses seeking shift-based workers and individuals seeking flexible hourly employment.",
+        problem: "Traditional job boards focus on full-time roles, leaving short-term hourly jobs underserved and difficult to match rapidly.",
+        solution: "Designed Hourly Hub to facilitate fast matching between job providers posting shift openings and workers browsing nearby hourly gigs.",
+        tech: ["React", "Node.js", "Express", "MongoDB / SQL"],
+        feats: [
+          "Instant hourly job posting interface for business providers",
+          "Worker profile cards with skill badges and hourly rate preferences",
+          "Geo-aware job discovery and quick application pipeline",
+          "Shift schedule management and payout tracking"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://hourlyhub.com"
+      },
+      {
+        id: "20",
+        title: "FIRE DETECTION WEB APP",
+        tagline: "Web Application Wrapper for Deep Learning CNN",
+        cat: "cv",
+        status: "WEB INTEGRATION",
+        img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
+        desc: "Web application interface taking trained TensorFlow/Keras CNN models and serving real-time fire detection predictions over HTTP.",
+        problem: "Raw computer vision ML models saved as .h5 files cannot be easily accessed or tested by non-technical security personnel.",
+        solution: "Developed an intuitive web application in Flask, HTML, CSS, and JS that accepts image uploads, runs preprocessing, and displays visual alerts.",
+        tech: ["Python", "Flask", "TensorFlow", "Keras", "HTML5", "CSS3", "JavaScript"],
+        feats: [
+          "Simple drag-and-drop image upload interface for testing ML models",
+          "Real-time image tensor preprocessing and CNN model inference",
+          "Clear Fire / No Fire visual probability status display",
+          "Exposes ML vision models cleanly for practical web usage"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://fire-webapp.dev"
+      },
+      {
+        id: "21",
+        title: "AI OCR & VOICE PROCESSING SYSTEM",
+        tagline: "Local Utility Combining OCR & Speech Recognition",
+        cat: "aiml",
+        status: "LOCAL UTILITY",
+        img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+        desc: "Privacy-focused local AI utility combining Pytesseract text extraction with local speech recognition to reduce external API dependency.",
+        problem: "Cloud OCR and voice APIs introduce latency, recurring cost, and privacy concerns when handling confidential documents.",
+        solution: "Created an offline Python utility using Pytesseract and SpeechRecognition for local document digitization and voice commands.",
+        tech: ["Python", "Pytesseract OCR", "SpeechRecognition", "PyAudio", "OpenCV"],
+        feats: [
+          "Local Pytesseract text extraction from images & scanned documents",
+          "Offline voice command processing using local speech recognition",
+          "Zero external API latency or third-party cloud data exposure",
+          "Modular design built for direct integration into PitchBase and assistants"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://local-ocr-voice.dev"
+      },
+      {
+        id: "22",
+        title: "SPIDER-MAN STORE",
+        tagline: "Themed E-Commerce Showcase Interface",
+        cat: "fullstack",
+        status: "PORTFOLIO CLASSIC",
+        img: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80",
+        desc: "Visually striking e-commerce web platform inspired by Spider-Man merchandise, featuring interactive product cards, cart controls, and responsive UI.",
+        problem: "Generic e-commerce templates lack personality, dynamic animations, and brand-immersed web aesthetics.",
+        solution: "Designed a high-energy themed web application showcasing product catalogs, interactive cart management, and custom CSS animations.",
+        tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
+        feats: [
+          "Spider-Man themed visual aesthetic with vibrant crimson/blue color palette",
+          "Interactive product display cards with hover animations",
+          "Client-side shopping cart management and price calculation",
+          "Mobile-responsive layout demonstrating strong UI design fundamentals"
+        ],
+        gh: "https://github.com/viswanth5",
+        live: "https://spiderman-store.dev"
       }
     ];
 
@@ -999,10 +1421,14 @@
     }
     requestAnimationFrame(loop);
 
-    /* ================= THEME SYSTEM ================= */
+    /* ================= HINODE & NICHIBETSU ULTRA-LUXURY THEME SYSTEM ================= */
     function initThemeSystem() {
       const toggleBtns = [document.getElementById('themeToggle'), document.getElementById('mThemeToggle')].filter(Boolean);
-      
+      const lux = document.getElementById('luxThemeTransition');
+      let isTransitioning = false;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
@@ -1022,14 +1448,58 @@
         if (window.lucide) lucide.createIcons();
       }
 
+      function triggerLuxTransition(nextTheme, event) {
+        if (reduced || !lux) {
+          applyTheme(nextTheme);
+          return;
+        }
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        if (event && event.clientX) {
+          lux.style.setProperty('--lux-x', `${event.clientX}px`);
+          lux.style.setProperty('--lux-y', `${event.clientY}px`);
+        } else {
+          lux.style.setProperty('--lux-x', '50%');
+          lux.style.setProperty('--lux-y', '50%');
+        }
+
+        const isLightToDark = nextTheme === 'dark';
+        const transitionClass = isLightToDark ? 'l2d' : 'd2l';
+
+        document.documentElement.classList.add('lux-animating-surfaces');
+        lux.className = 'lux-theme-transition';
+        void lux.offsetWidth;
+
+        // Start transition
+        lux.classList.add('lux-active', transitionClass, 'lux-animating');
+
+        // Midpoint theme swap (~280ms) under silk mask
+        setTimeout(() => {
+          applyTheme(nextTheme);
+        }, 280);
+
+        // Dissolve atmospheric overlay softly (500 - 680ms)
+        setTimeout(() => {
+          lux.classList.remove('lux-active');
+        }, 520);
+
+        // Complete cleanup (720ms)
+        setTimeout(() => {
+          lux.className = 'lux-theme-transition';
+          document.documentElement.classList.remove('lux-animating-surfaces');
+          isTransitioning = false;
+        }, 720);
+      }
+
       const currentTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('theme') || 'light';
       applyTheme(currentTheme);
 
       toggleBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
           const cur = document.documentElement.getAttribute('data-theme') || 'light';
           const next = cur === 'light' ? 'dark' : 'light';
-          applyTheme(next);
+          triggerLuxTransition(next, e);
         });
       });
     }
